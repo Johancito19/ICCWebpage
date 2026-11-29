@@ -38,7 +38,7 @@ export const areasEspecializacion = [
 
 export interface NoticiaPublica {
   titulo: string;
-  pie: string;
+  resumen: string;
   alt: string;
   archivo: string;
   ancho: number;
@@ -49,20 +49,19 @@ export interface NoticiaPublica {
 
 export const noticiaDestacada = {
   titulo: "Llevamos años formando profesionales especializados en las ciencias computacionales",
-  resumen: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod nibh in facilisis viverra.",
-  pie: "Foto: estudiantes presentando un proyecto",
+  resumen: "Conoce cómo nuestros estudiantes y egresados impulsan proyectos tecnológicos con impacto real.",
   alt: "Un grupo de estudiantes presenta un proyecto en una computadora portátil.",
   archivo: "noticia-proyecto",
   ancho: 588,
   alto: 352,
   anchoTablet: 704,
   altoMovil: 316,
-} satisfies NoticiaPublica & { resumen: string };
+} satisfies NoticiaPublica;
 
 export const noticiasBreves: NoticiaPublica[] = [
   {
     titulo: "Aprender haciendo",
-    pie: "Foto: trabajo en equipo",
+    resumen: "Proyectos colaborativos en laboratorio que fortalecen la práctica profesional desde los primeros años.",
     alt: "Estudiantes colaboran con sus computadoras en una mesa de trabajo.",
     archivo: "noticia-equipo",
     ancho: 282,
@@ -72,7 +71,7 @@ export const noticiasBreves: NoticiaPublica[] = [
   },
   {
     titulo: "Conversaciones sobre el futuro",
-    pie: "Foto: encuentro académico",
+    resumen: "Encuentros académicos para compartir tendencias, innovación y experiencias en tecnología.",
     alt: "Participantes de un encuentro académico conversan alrededor de una mesa.",
     archivo: "noticia-encuentro",
     ancho: 282,

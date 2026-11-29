@@ -16,16 +16,20 @@ export default function EncabezadoPublico() {
   return (
     <header className="pub-header">
       <div className="pub-container pub-header-row">
-        <Link className="pub-brand" href="/">
+        <Link className="pub-brand" href="/" aria-label="ICC · UNICAH, ir al inicio">
           <Image
-            className="pub-brand-logo"
-            src="/img/shared/logo-unicah%20completo.png"
-            alt="Universidad Católica de Honduras"
-            width={548}
-            height={315}
+            className="pub-brand-emblem"
+            src="/img/publico/emblema-unicah.svg"
+            alt=""
+            width={64}
+            height={64}
             loading="eager"
             unoptimized
           />
+          <span className="pub-brand-text">
+            <span className="pub-brand-faculty">ICC</span>
+            <span className="pub-brand-university">UNICAH</span>
+          </span>
         </Link>
 
         <nav className="pub-navigation" aria-label="Navegación principal">
@@ -41,9 +45,9 @@ export default function EncabezadoPublico() {
                     {label}
                   </Link>
                 ) : (
-                  <span className="pub-navigation-link" role="link" aria-disabled="true">
+                  <button className="pub-navigation-link" type="button">
                     {label}
-                  </span>
+                  </button>
                 )}
               </li>
             ))}
@@ -51,10 +55,10 @@ export default function EncabezadoPublico() {
         </nav>
 
         <div className="pub-header-actions">
-          <span className="btn-amarillo pub-admissions" role="link" aria-disabled="true">
+          <button className="btn-amarillo pub-admissions" type="button">
             Admisiones
             <span className="pub-arrow" aria-hidden="true" />
-          </span>
+          </button>
           <MenuMovil navigation={navigation} />
         </div>
       </div>

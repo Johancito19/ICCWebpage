@@ -3,7 +3,7 @@ import { noticiaDestacada, noticiasBreves, proximosEventos } from "@/data/public
 import type { NoticiaPublica } from "@/data/publico";
 
 function FotoNoticia({ noticia }: { noticia: NoticiaPublica }) {
-  const { alt, archivo, ancho, alto, anchoTablet, altoMovil, pie } = noticia;
+  const { alt, archivo, ancho, alto, anchoTablet, altoMovil } = noticia;
   const source = `/img/publico/${archivo}`;
 
   return (
@@ -23,7 +23,6 @@ function FotoNoticia({ noticia }: { noticia: NoticiaPublica }) {
         />
         <Image src={`${source}.webp`} alt={alt} width={ancho} height={alto} unoptimized />
       </picture>
-      <figcaption>{pie}</figcaption>
     </figure>
   );
 }
@@ -36,7 +35,6 @@ export default function ActualidadIcc() {
       aria-labelledby="actualidad-titulo"
     >
       <div className="pub-container">
-        <p className="pub-eyebrow">Actualidad ICC</p>
         <h2 className="pub-section-title" id="actualidad-titulo">
           Nuestra facultad demuestra estudiantes de ingeniosidad y servicio.
         </h2>
@@ -46,10 +44,10 @@ export default function ActualidadIcc() {
             <FotoNoticia noticia={noticiaDestacada} />
             <h3 className="pub-news-featured-title">{noticiaDestacada.titulo}</h3>
             <p className="pub-news-summary">{noticiaDestacada.resumen}</p>
-            <span className="pub-news-read" role="link" aria-disabled="true">
+            <button className="pub-news-read" type="button">
               Leer historia
               <span className="pub-arrow" aria-hidden="true" />
-            </span>
+            </button>
           </article>
 
           <div className="pub-news-briefs">
@@ -57,6 +55,7 @@ export default function ActualidadIcc() {
               <article key={noticia.archivo}>
                 <FotoNoticia noticia={noticia} />
                 <h3 className="pub-news-brief-title">{noticia.titulo}</h3>
+                <p className="pub-news-brief-summary">{noticia.resumen}</p>
               </article>
             ))}
           </div>
@@ -64,7 +63,7 @@ export default function ActualidadIcc() {
           <aside className="pub-news-events" aria-labelledby="proximos-eventos">
             <h3 className="pub-news-events-title" id="proximos-eventos">Próximos eventos</h3>
             <ul className="pub-event-list">
-              {proximosEventos.map(({ titulo, fecha, tipo }) => (
+              {proximosEventos.map(({ titulo, fecha }) => (
                 <li className="pub-event" key={titulo}>
                   <p className="pub-event-date">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
@@ -74,7 +73,6 @@ export default function ActualidadIcc() {
                     {fecha}
                   </p>
                   <h4 className="pub-event-title">{titulo}</h4>
-                  <p className="pub-event-kind">{tipo} · Ejemplo</p>
                 </li>
               ))}
             </ul>

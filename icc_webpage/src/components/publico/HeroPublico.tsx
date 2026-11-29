@@ -13,21 +13,16 @@ export default function HeroPublico() {
           <p className="pub-hero-subtitle">Programa, conecta y construye en UNICAH.</p>
 
           <div className="pub-hero-actions">
-            <span className="btn-amarillo pub-hero-action" role="link" aria-disabled="true">
+            <button className="btn-amarillo pub-hero-action" type="button">
               Únete ahora
               <span className="pub-arrow" aria-hidden="true" />
-            </span>
+            </button>
             <a className="btn-outline pub-hero-action" href="#nosotros">
               Conoce ICC
               <span className="pub-arrow" aria-hidden="true" />
             </a>
           </div>
         </div>
-
-        <a className="pub-hero-discover" href="#accesos">
-          <span className="pub-arrow" aria-hidden="true" />
-          Descubre ICC
-        </a>
       </div>
     </section>
   );

@@ -59,15 +59,26 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
       >
         <div className="pub-container pub-mobile-menu-content">
           <div className="pub-mobile-menu-head">
-            <Image
-              className="pub-brand-logo pub-mobile-menu-logo"
-              src="/img/shared/logo-unicah%20completo.png"
-              alt="Universidad Católica de Honduras"
-              width={548}
-              height={315}
-              loading="eager"
-              unoptimized
-            />
+            <Link
+              className="pub-brand pub-brand--inverse"
+              href="/"
+              aria-label="ICC · UNICAH, ir al inicio"
+              onNavigate={closeMenu}
+            >
+              <Image
+                className="pub-brand-emblem"
+                src="/img/publico/emblema-unicah-blanco.svg"
+                alt=""
+                width={40}
+                height={40}
+                loading="eager"
+                unoptimized
+              />
+              <span className="pub-brand-text">
+                <span className="pub-brand-faculty">ICC</span>
+                <span className="pub-brand-university">UNICAH</span>
+              </span>
+            </Link>
             <button className="pub-mobile-close" type="button" aria-label="Cerrar menú" onClick={closeMenu}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M1 1l22 22M23 1 1 23" />
@@ -89,9 +100,9 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
                       {label}
                     </Link>
                   ) : (
-                    <span className="pub-mobile-menu-link" role="link" aria-disabled="true">
+                    <button className="pub-mobile-menu-link" type="button" onClick={closeMenu}>
                       {label}
-                    </span>
+                    </button>
                   )}
                 </li>
               ))}
@@ -99,10 +110,14 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
           </nav>
 
           <div className="pub-mobile-menu-bottom">
-            <span className="btn-amarillo pub-mobile-menu-admissions" role="link" aria-disabled="true">
+            <button
+              className="btn-amarillo pub-mobile-menu-admissions"
+              type="button"
+              onClick={closeMenu}
+            >
               Admisiones
               <span className="pub-arrow" aria-hidden="true" />
-            </span>
+            </button>
           </div>
         </div>
       </dialog>

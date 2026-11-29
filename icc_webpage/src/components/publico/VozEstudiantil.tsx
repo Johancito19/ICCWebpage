@@ -3,7 +3,6 @@ export default function VozEstudiantil() {
     <div className="pub-container pub-section">
       <section className="pub-voice" id="voz-estudiantil" aria-labelledby="voz-estudiantil-titulo">
         <div className="pub-voice-copy">
-          <p className="pub-eyebrow">Voz Estudiantil</p>
           <h2 className="pub-section-title" id="voz-estudiantil-titulo">
             Tu perspectiva importa.
             <br />
@@ -31,7 +30,7 @@ export default function VozEstudiantil() {
           </svg>
           <p className="pub-voice-note">Con tu nombre o de forma anónima.</p>
           <div className="pub-voice-cta">
-            <button className="btn-amarillo pub-voice-button" type="button" disabled>
+            <button className="btn-amarillo pub-voice-button" type="button">
               Comparte tu idea
               <span className="pub-arrow" aria-hidden="true" />
             </button>

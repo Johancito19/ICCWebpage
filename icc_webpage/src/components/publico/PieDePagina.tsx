@@ -53,7 +53,7 @@ export default function PieDePagina() {
             <p className="pub-footer-university">Universidad Católica de Honduras</p>
             <address className="pub-footer-contact">
               <p>correo@unicah.edu</p>
-              <p className="pub-footer-phone">+504 0000-0000 · Teléfono de ejemplo</p>
+              <p className="pub-footer-phone">+504 0000-0000</p>
             </address>
           </div>
 
@@ -66,7 +66,7 @@ export default function PieDePagina() {
                     {href ? (
                       <Link className="pub-footer-link" href={href}>{titulo}</Link>
                     ) : (
-                      <span className="pub-footer-link" role="link" aria-disabled="true">{titulo}</span>
+                      <button className="pub-footer-link" type="button">{titulo}</button>
                     )}
                   </li>
                 ))}
@@ -79,11 +79,11 @@ export default function PieDePagina() {
             <ul className="pub-footer-social-list">
               {redes.map(({ nombre, icono }) => (
                 <li key={nombre}>
-                  <span className="pub-footer-social-icon" role="link" aria-label={nombre} aria-disabled="true">
+                  <button className="pub-footer-social-icon" type="button" aria-label={nombre}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
                       <path d={icono} />
                     </svg>
-                  </span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -92,10 +92,9 @@ export default function PieDePagina() {
         </div>
 
         <div className="pub-footer-bottom">
-          <p>ICC · UNICAH — Mockup con contenido de ejemplo</p>
           <ul className="pub-footer-legal">
-            <li><span role="link" aria-disabled="true">Privacidad</span></li>
-            <li><span role="link" aria-disabled="true">Accesibilidad</span></li>
+            <li><button className="pub-footer-link" type="button">Privacidad</button></li>
+            <li><button className="pub-footer-link" type="button">Accesibilidad</button></li>
           </ul>
         </div>
       </div>

@@ -27,7 +27,10 @@ const accesos = [
 
 export default function AccesosRapidos() {
   return (
-    <nav className="pub-container pub-quick-links" id="accesos" aria-label="Accesos rápidos">
+    <nav className="pub-container pub-quick-links" id="accesos" aria-labelledby="accesos-titulo">
+      <h2 className="pub-quick-heading" id="accesos-titulo">
+        En esta página verás...
+      </h2>
       <ul className="pub-quick-list">
         {accesos.map(({ title, description, icon, href }) => {
           const content = (
@@ -58,7 +61,7 @@ export default function AccesosRapidos() {
               {href ? (
                 <a className="pub-quick-card" href={href}>{content}</a>
               ) : (
-                <span className="pub-quick-card" role="link" aria-disabled="true">{content}</span>
+                <button className="pub-quick-card" type="button">{content}</button>
               )}
             </li>
           );

@@ -23,6 +23,16 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: var(--font-raleway), sans-serif;
   font-weight: 400;
@@ -47,12 +57,33 @@ img {
   justify-content: center;
   background-color: var(--color-accent);
   color: var(--color-primary);
+  font-family: inherit;
   font-weight: 600;
   padding: 0.65rem 1.4rem;
   border-radius: var(--radius-pill);
   border: none;
   cursor: pointer;
   text-decoration: none;
+  transition:
+    background-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+.btn-amarillo:hover:not(:disabled) {
+  background-color: #eab000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 20, 82, 0.16);
+}
+
+.btn-amarillo:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 20, 82, 0.12);
+}
+
+.btn-amarillo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 .btn-outline {
@@ -61,12 +92,30 @@ img {
   justify-content: center;
   background-color: transparent;
   color: var(--color-primary);
+  font-family: inherit;
   font-weight: 600;
   padding: 0.65rem 1.4rem;
   border-radius: var(--radius-pill);
   border: 2px solid var(--color-primary);
   cursor: pointer;
   text-decoration: none;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-outline:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-outline:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-outline:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 .tarjeta {

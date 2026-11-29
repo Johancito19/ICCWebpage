@@ -5,22 +5,16 @@ export default function GaleriaAreas() {
   return (
     <section className="pub-section pub-areas" id="areas" aria-labelledby="areas-titulo">
       <div className="pub-container">
-        <p className="pub-eyebrow">Explora la computación</p>
-
         <div className="pub-areas-intro">
           <h2 className="pub-section-title" id="areas-titulo">
             Tenemos espacios para pensar,
             <br />
             con herramientas para crear.
           </h2>
-          <a className="pub-areas-more" href="#galeria-areas">
-            Explorar áreas
-            <span className="pub-arrow" aria-hidden="true" />
-          </a>
         </div>
 
         <ul className="pub-areas-grid" id="galeria-areas">
-          {areasEspecializacion.map(({ titulo, pie, alt, archivo, ancho, alto, anchoTablet }) => {
+          {areasEspecializacion.map(({ titulo, alt, archivo, ancho, alto, anchoTablet }) => {
             const source = `/img/publico/${archivo}`;
 
             return (
@@ -47,14 +41,13 @@ export default function GaleriaAreas() {
                       unoptimized
                     />
                   </picture>
-                  <figcaption>{pie}</figcaption>
                 </figure>
 
                 <h3 className="pub-area-card-title">
-                  <span className="pub-area-card-link" role="link" aria-disabled="true">
+                  <button className="pub-area-card-link" type="button">
                     {titulo}
                     <span className="pub-arrow" aria-hidden="true" />
-                  </span>
+                  </button>
                 </h3>
               </li>
             );

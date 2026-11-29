@@ -26,11 +26,9 @@ export default function QuienesSomos() {
               unoptimized
             />
           </picture>
-          <figcaption>Foto: colaboración en un espacio de estudio</figcaption>
         </figure>
 
         <div className="pub-about-copy">
-          <p className="pub-eyebrow">Quiénes somos</p>
           <h2 className="pub-section-title" id="nosotros-titulo">
             Estudia con gente que también quiere construir.
           </h2>
@@ -43,10 +41,10 @@ export default function QuienesSomos() {
             dolor sit amet.
           </p>
 
-          <span className="pub-about-link" role="link" aria-disabled="true">
+          <button className="pub-about-link" type="button">
             Conoce nuestra facultad
             <span className="pub-arrow" aria-hidden="true" />
-          </span>
+          </button>
         </div>
       </div>
     </section>
