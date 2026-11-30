@@ -1,13 +1,18 @@
+import TextoIluminado from "@/components/publico/TextoIluminado";
+
 export default function VozEstudiantil() {
   return (
     <div className="pub-container pub-section">
       <section className="pub-voice" id="voz-estudiantil" aria-labelledby="voz-estudiantil-titulo">
         <div className="pub-voice-copy">
-          <h2 className="pub-section-title" id="voz-estudiantil-titulo">
-            Tu perspectiva importa.
-            <br />
-            Tu sugerencia puede ser el comienzo.
-          </h2>
+          <TextoIluminado
+            className="pub-section-title"
+            id="voz-estudiantil-titulo"
+            lines={[
+              "Tu perspectiva importa.",
+              "Tu sugerencia puede ser el comienzo.",
+            ]}
+          />
           <p className="pub-voice-description">
             Comparte tus opiniones, propuestas e ideas para la vida en la facultad. Este
             espacio también te invita a participar de forma anónima.

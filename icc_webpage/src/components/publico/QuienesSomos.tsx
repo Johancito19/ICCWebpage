@@ -1,10 +1,11 @@
 import Image from "next/image";
+import FotoRevelada from "@/components/publico/FotoRevelada";
 
 export default function QuienesSomos() {
   return (
     <section className="pub-section" id="nosotros" aria-labelledby="nosotros-titulo">
       <div className="pub-container pub-about">
-        <figure className="pub-about-figure">
+        <FotoRevelada className="pub-about-figure">
           <picture>
             <source
               media="(width < 40rem)"
@@ -26,7 +27,7 @@ export default function QuienesSomos() {
               unoptimized
             />
           </picture>
-        </figure>
+        </FotoRevelada>
 
         <div className="pub-about-copy">
           <h2 className="pub-section-title" id="nosotros-titulo">

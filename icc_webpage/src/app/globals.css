@@ -15,6 +15,17 @@
   --radius-card: 8px;
   --radius-pill: 999px;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  /* Tokens de movimiento calibrados */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-panel: 200ms;
+  --m-close: 120ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -65,19 +76,23 @@ img {
   cursor: pointer;
   text-decoration: none;
   transition:
-    background-color 0.22s ease,
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease;
+    background-color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease),
+    transform var(--m-press) var(--m-ease);
 }
 
-.btn-amarillo:hover:not(:disabled) {
-  background-color: #eab000;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 20, 82, 0.16);
+@media (hover: hover) and (pointer: fine) {
+  .btn-amarillo:hover:not(:disabled) {
+    background-color: #eab000;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 20, 82, 0.14);
+    transition-duration: var(--m-in), var(--m-in), var(--m-press);
+  }
 }
 
 .btn-amarillo:active:not(:disabled) {
-  transform: translateY(0);
+  background-color: #dfa700;
+  transform: translateY(1px) scale(0.985);
   box-shadow: 0 2px 6px rgba(0, 20, 82, 0.12);
 }
 
@@ -100,22 +115,32 @@ img {
   cursor: pointer;
   text-decoration: none;
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    transform var(--m-press) var(--m-ease);
 }
 
-.btn-outline:hover:not(:disabled) {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover:not(:disabled) {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in), var(--m-in), var(--m-press);
+  }
 }
 
 .btn-outline:active:not(:disabled) {
-  transform: translateY(0);
+  transform: translateY(1px) scale(0.985);
 }
 
 .btn-outline:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-amarillo:is(:hover, :active),
+  .btn-outline:is(:hover, :active) {
+    transform: none !important;
+  }
 }
 
 .tarjeta {
