@@ -116,7 +116,6 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
               onClick={closeMenu}
             >
               Admisiones
-              <span className="pub-arrow" aria-hidden="true" />
             </button>
           </div>
         </div>

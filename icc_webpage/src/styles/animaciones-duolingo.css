@@ -1,0 +1,603 @@
+/* ==========================================================================
+   ANIMACIONES ESTILO DUOLINGO — ESCENAS ISOMÉTRICAS 3D LINELESS (ICC · UNICAH)
+   Layout alternado sobre blanco puro (#FFFFFF), sin cajas ni bordes.
+   ========================================================================== */
+
+.dl-page {
+  min-height: 100svh;
+  background: #ffffff;
+  color: #001452;
+  font-family: var(--font-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+
+.dl-topbar {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dl-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #002080;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.dl-back:hover {
+  color: #001452;
+  transform: translateX(-2px);
+}
+
+.dl-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5b6680;
+  letter-spacing: 0.01em;
+}
+
+.dl-rows {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 2rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.dl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.dl-row--reverse .dl-copy {
+  order: 2;
+}
+
+.dl-row--reverse .dl-stage {
+  order: 1;
+}
+
+.dl-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  max-width: 28rem;
+}
+
+.dl-heading {
+  margin: 0;
+  font-family: var(--font-display, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #002080;
+}
+
+.dl-text {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #4b5568;
+}
+
+.dl-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #8a95ad;
+}
+
+.dl-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+/* Escena interactiva flotando directamente sobre #FFFFFF */
+.dl-scene {
+  width: 100%;
+  max-width: 520px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dl-scene:hover {
+  transform: translateY(-4px);
+}
+
+.dl-scene:focus-visible {
+  outline: 2px solid #fdb913;
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+.dl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   ANIMACIONES ORGÁNICAS DE ESCENA (estilo Lottie/Duolingo)
+   ========================================================================== */
+
+.dl-platform-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlPlatformFloat 4.6s ease-in-out infinite;
+}
+
+.dl-board-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlPlatformFloat 4.4s ease-in-out infinite;
+}
+
+.dl-board-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlPlatformFloat 4.8s ease-in-out 0.6s infinite;
+}
+
+/* Líneas de código isométricas que aparecen progresivamente */
+.dl-code-bar-1 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dlCodeType 3.6s ease-in-out infinite;
+}
+
+.dl-code-bar-2 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dlCodeType 3.6s ease-in-out 0.35s infinite;
+}
+
+.dl-code-bar-3 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dlCodeType 3.6s ease-in-out 0.7s infinite;
+}
+
+.dl-code-bar-4 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dlCodeType 3.6s ease-in-out 1.05s infinite;
+}
+
+.dl-iso-progress {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: dlProgressPulse 3.6s ease-in-out infinite;
+}
+
+/* Fichas / monedas 3D flotantes */
+.dl-coin-float-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlCoinFloat 3.4s ease-in-out infinite;
+}
+
+.dl-coin-float-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlCoinFloat 3.1s ease-in-out 0.55s infinite;
+}
+
+/* Hitos dorados en ruta académica */
+.dl-milestone-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlMilestoneBob 2.8s ease-in-out infinite;
+}
+
+.dl-milestone-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlMilestoneBob 2.8s ease-in-out 0.5s infinite;
+}
+
+.dl-milestone-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlMilestoneBob 2.8s ease-in-out 1s infinite;
+}
+
+/* Nubes de velocidad detrás del estudiante */
+.dl-puff-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlPuffDrift 2.4s ease-in-out infinite;
+}
+
+/* Personajes lineless */
+.dl-char-bob {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dlCharBob 3.2s ease-in-out infinite;
+}
+
+.dl-runner-leap {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dlRunnerLeap 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.dl-walker-bob {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dlCharBob 3.6s ease-in-out 0.45s infinite;
+}
+
+.dl-arm-wave {
+  transform-box: fill-box;
+  transform-origin: 15% 75%;
+  animation: dlArmWave 2.6s ease-in-out infinite;
+}
+
+.dl-head-tilt {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dlHeadTilt 4s ease-in-out infinite;
+}
+
+.dl-head-tilt-alt {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dlHeadTiltAlt 4.4s ease-in-out 0.4s infinite;
+}
+
+.dl-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dlBlink 4.8s ease-in-out infinite;
+}
+
+/* Gráficas y onda de ciencia de datos */
+.dl-wave-line {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 0;
+  animation: dlWaveDraw 4.2s ease-in-out infinite;
+}
+
+.dl-chart-bar-1 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dlChartBar 3.2s ease-in-out infinite;
+}
+
+.dl-chart-bar-2 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dlChartBar 3.2s ease-in-out 0.4s infinite;
+}
+
+.dl-chart-bar-3 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dlChartBar 3.2s ease-in-out 0.8s infinite;
+}
+
+/* Destellos geométricos (sutiles en reposo, estallan al hacer clic) */
+.dl-sparks {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.42;
+  animation: dlSparkIdle 3.2s ease-in-out infinite;
+  transition: opacity 200ms ease, transform 250ms ease;
+}
+
+/* Reacción interactiva al hacer clic */
+.dl-scene.is-celebrating .dl-char-bob,
+.dl-scene.is-celebrating .dl-runner-leap,
+.dl-scene.is-celebrating .dl-walker-bob {
+  animation: dlCelebrateJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+.dl-scene.is-celebrating .dl-coin-float-1,
+.dl-scene.is-celebrating .dl-coin-float-2 {
+  animation: dlCelebratePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+.dl-scene.is-celebrating .dl-sparks {
+  opacity: 1;
+  animation: dlSparkBurst 0.65s ease-out 2;
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+
+@keyframes dlPlatformFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dlCodeType {
+  0%,
+  12% {
+    opacity: 0.3;
+    transform: scaleX(0.35);
+  }
+  32%,
+  82% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scaleX(0.35);
+  }
+}
+
+@keyframes dlProgressPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scaleX(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes dlCoinFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2.5deg);
+  }
+}
+
+@keyframes dlMilestoneBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes dlPuffDrift {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(0, 0) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-8px, -4px) scale(1.05);
+  }
+}
+
+@keyframes dlCharBob {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-7px) scaleY(1.015);
+  }
+}
+
+@keyframes dlRunnerLeap {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate(4px, -13px) rotate(2deg);
+  }
+  70% {
+    transform: translate(2px, -3px) rotate(-1deg);
+  }
+}
+
+@keyframes dlArmWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes dlHeadTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(3.5deg);
+  }
+  75% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes dlHeadTiltAlt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-3.5deg);
+  }
+  80% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes dlBlink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes dlWaveDraw {
+  0% {
+    stroke-dashoffset: 60;
+    opacity: 0.7;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -60;
+    opacity: 0.7;
+  }
+}
+
+@keyframes dlChartBar {
+  0%,
+  100% {
+    transform: scaleY(0.88);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes dlSparkIdle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dlCelebrateJump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-18px) scale(1.04);
+  }
+}
+
+@keyframes dlCelebratePop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.12);
+  }
+}
+
+@keyframes dlSparkBurst {
+  0% {
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.28) rotate(12deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE Y ACCESIBILIDAD
+   ========================================================================== */
+
+@media (max-width: 56rem) {
+  .dl-topbar {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .dl-rows {
+    padding: 0.5rem 1.25rem 4rem;
+    gap: 3.75rem;
+  }
+
+  .dl-row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    text-align: center;
+  }
+
+  .dl-row--reverse .dl-copy,
+  .dl-row--reverse .dl-stage {
+    order: initial;
+  }
+
+  .dl-copy {
+    max-width: 34rem;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .dl-scene {
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-platform-float,
+  .dl-board-left,
+  .dl-board-right,
+  .dl-code-bar-1,
+  .dl-code-bar-2,
+  .dl-code-bar-3,
+  .dl-code-bar-4,
+  .dl-iso-progress,
+  .dl-coin-float-1,
+  .dl-coin-float-2,
+  .dl-milestone-1,
+  .dl-milestone-2,
+  .dl-milestone-3,
+  .dl-puff-group,
+  .dl-char-bob,
+  .dl-runner-leap,
+  .dl-walker-bob,
+  .dl-arm-wave,
+  .dl-head-tilt,
+  .dl-head-tilt-alt,
+  .dl-blink,
+  .dl-wave-line,
+  .dl-chart-bar-1,
+  .dl-chart-bar-2,
+  .dl-chart-bar-3,
+  .dl-sparks {
+    animation: none !important;
+  }
+}

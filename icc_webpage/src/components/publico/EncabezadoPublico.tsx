@@ -21,8 +21,8 @@ export default function EncabezadoPublico() {
             className="pub-brand-emblem"
             src="/img/publico/emblema-unicah.svg"
             alt=""
-            width={64}
-            height={64}
+            width={44}
+            height={44}
             loading="eager"
             unoptimized
           />
@@ -57,7 +57,6 @@ export default function EncabezadoPublico() {
         <div className="pub-header-actions">
           <button className="btn-amarillo pub-admissions" type="button">
             Admisiones
-            <span className="pub-arrow" aria-hidden="true" />
           </button>
           <MenuMovil navigation={navigation} />
         </div>
