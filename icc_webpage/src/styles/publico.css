@@ -409,6 +409,7 @@ html:has(.pub-mobile-menu[open]) {
   position: relative;
   overflow: clip;
   isolation: isolate;
+  scroll-margin-top: var(--pub-header-height);
 }
 
 .pub-hero-bg {
@@ -418,7 +419,6 @@ html:has(.pub-mobile-menu[open]) {
   background-image: url("/img/publico/hero-icc.webp");
   background-position: center;
   background-size: cover;
-  animation: pub-hero-media 1100ms var(--m-ease-enter) both;
 }
 
 .pub-hero-scrim {
@@ -435,7 +435,7 @@ html:has(.pub-mobile-menu[open]) {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: 1fr;
   height: calc(100svh - var(--pub-header-height));
   min-height: 32rem;
   padding-block: clamp(2rem, 5vh, 4rem) clamp(2rem, 4vh, 3rem);
@@ -457,25 +457,12 @@ html:has(.pub-mobile-menu[open]) {
   animation-delay: 140ms;
 }
 
-.pub-hero-enter-eyebrow {
-  animation: pub-hero-fade-up 520ms var(--m-ease-enter) 60ms both;
-}
-
 .pub-hero-enter-subtitle {
   animation: pub-hero-fade-up 520ms var(--m-ease-enter) 360ms both;
 }
 
 .pub-hero-enter-actions {
   animation: pub-hero-fade-up 520ms var(--m-ease-enter) 440ms both;
-}
-
-@keyframes pub-hero-media {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1);
-  }
 }
 
 @keyframes pub-hero-line-rise {
@@ -573,10 +560,6 @@ html:has(.pub-mobile-menu[open]) {
     height: calc(100svh - var(--pub-header-height));
     min-height: 30rem;
     padding-block-start: 2rem;
-  }
-
-  .pub-hero .pub-eyebrow {
-    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
   }
 
   .pub-hero .pub-title {
@@ -1017,11 +1000,6 @@ html:has(.pub-mobile-menu[open]) {
     clip-path 900ms var(--m-ease-enter);
 }
 
-.pub-about-armed .pub-about-figure img {
-  transform: scale(1.06);
-  transition: transform 950ms var(--m-ease-enter);
-}
-
 .pub-about-armed .pub-about-copy {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
@@ -1033,10 +1011,6 @@ html:has(.pub-mobile-menu[open]) {
 .pub-about-armed.is-visible .pub-about-figure {
   opacity: 1;
   clip-path: inset(0 round var(--radius-card));
-}
-
-.pub-about-armed.is-visible .pub-about-figure img {
-  transform: scale(1);
 }
 
 .pub-about-armed.is-visible .pub-about-copy {
@@ -1245,14 +1219,6 @@ html:has(.pub-mobile-menu[open]) {
   height: 100%;
   object-fit: cover;
   border-radius: 0;
-  transition: transform var(--m-image-out) var(--m-ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pub-area-card:hover img {
-    transform: scale(1.03);
-    transition-duration: var(--m-image);
-  }
 }
 
 .pub-area-card-title {
@@ -1369,14 +1335,6 @@ html:has(.pub-mobile-menu[open]) {
   width: 100%;
   height: auto;
   border-radius: 0;
-  transition: transform var(--m-image-out) var(--m-ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pub-news-featured:hover .pub-news-photo img {
-    transform: scale(1.03);
-    transition-duration: var(--m-image);
-  }
 }
 
 .pub-news-photo figcaption {
@@ -1844,7 +1802,6 @@ html:has(.pub-mobile-menu[open]) {
 @media (prefers-reduced-motion: reduce) {
   .pub-hero-bg,
   .pub-hero-line-inner,
-  .pub-hero-enter-eyebrow,
   .pub-hero-enter-subtitle,
   .pub-hero-enter-actions {
     animation: none !important;

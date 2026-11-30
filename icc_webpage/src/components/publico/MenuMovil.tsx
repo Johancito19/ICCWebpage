@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type MenuMovilProps = {
-  navigation: ReadonlyArray<{ label: string; href: string | null }>;
+  navigation: ReadonlyArray<{ label: string; href: string }>;
 };
 
 export default function MenuMovil({ navigation }: MenuMovilProps) {
+  const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -22,6 +24,12 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
+  function isCurrent(href: string) {
+    if (href.includes("#")) return false;
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   function openMenu() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
@@ -32,6 +40,13 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
 
   function closeMenu() {
     dialogRef.current?.close();
+  }
+
+  function handleMenuLinkClick(href: string) {
+    closeMenu();
+    if (!href.includes("#") && isCurrent(href)) {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
   }
 
   return (
@@ -63,7 +78,7 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
               className="pub-brand pub-brand--inverse"
               href="/"
               aria-label="ICC · UNICAH, ir al inicio"
-              onNavigate={closeMenu}
+              onClick={() => handleMenuLinkClick("/")}
             >
               <Image
                 className="pub-brand-emblem"
@@ -90,20 +105,14 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
             <ul>
               {navigation.map(({ label, href }) => (
                 <li key={label}>
-                  {href ? (
-                    <Link
-                      className="pub-mobile-menu-link"
-                      href={href}
-                      aria-current={href === "/" ? "page" : undefined}
-                      onNavigate={closeMenu}
-                    >
-                      {label}
-                    </Link>
-                  ) : (
-                    <button className="pub-mobile-menu-link" type="button" onClick={closeMenu}>
-                      {label}
-                    </button>
-                  )}
+                  <Link
+                    className="pub-mobile-menu-link"
+                    href={href}
+                    aria-current={isCurrent(href) ? "page" : undefined}
+                    onClick={() => handleMenuLinkClick(href)}
+                  >
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>

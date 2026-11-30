@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 export default function QuienesSomos() {
@@ -83,10 +84,10 @@ export default function QuienesSomos() {
             dolor sit amet.
           </p>
 
-          <button className="pub-about-link" type="button">
+          <Link className="pub-about-link" href="/nosotros">
             Conoce nuestra facultad
             <span className="pub-arrow" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

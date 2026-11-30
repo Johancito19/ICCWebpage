@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { areasEspecializacion } from "@/data/publico";
 
 export default function GaleriaAreas() {
@@ -44,10 +45,10 @@ export default function GaleriaAreas() {
                 </figure>
 
                 <h3 className="pub-area-card-title">
-                  <button className="pub-area-card-link" type="button">
+                  <Link className="pub-area-card-link" href="/academico#areas-laboratorios">
                     {titulo}
                     <span className="pub-arrow" aria-hidden="true" />
-                  </button>
+                  </Link>
                 </h3>
               </li>
             );

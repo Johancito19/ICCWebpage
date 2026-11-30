@@ -1,11 +1,11 @@
+import Link from "next/link";
+
 export default function HeroPublico() {
   return (
     <section className="pub-hero pub-section--dark" aria-labelledby="inicio">
       <div className="pub-hero-bg" aria-hidden="true" />
       <div className="pub-hero-scrim" aria-hidden="true" />
       <div className="pub-container pub-hero-content">
-        <p className="pub-eyebrow pub-hero-enter-eyebrow">Ingeniería en Ciencias de la Computación</p>
-
         <div className="pub-hero-copy">
           <h1 className="pub-title" id="inicio">
             <span className="pub-hero-line">
@@ -24,10 +24,10 @@ export default function HeroPublico() {
               Únete ahora
               <span className="pub-arrow" aria-hidden="true" />
             </button>
-            <a className="btn-outline pub-hero-action" href="#nosotros">
+            <Link className="btn-outline pub-hero-action" href="/nosotros">
               Conoce ICC
               <span className="pub-arrow" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

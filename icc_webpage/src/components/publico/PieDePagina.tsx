@@ -7,19 +7,19 @@ const grupos = [
     area: "explore",
     enlaces: [
       { titulo: "Inicio", href: "/" },
-      { titulo: "Nosotros", href: "#nosotros" },
-      { titulo: "Académico", href: "#areas" },
-      { titulo: "Vida estudiantil", href: "#actualidad" },
+      { titulo: "Nosotros", href: "/nosotros" },
+      { titulo: "Académico", href: "/academico" },
+      { titulo: "Docentes", href: "/docentes" },
     ],
   },
   {
     titulo: "Conecta",
     area: "connect",
     enlaces: [
-      { titulo: "Vinculación", href: "#vinculacion" },
-      { titulo: "Admisiones", href: null },
-      { titulo: "Voz Estudiantil", href: "#voz-estudiantil" },
-      { titulo: "Contacto", href: null },
+      { titulo: "Asociación", href: "/asociacion" },
+      { titulo: "Voz Estudiantil", href: "/#voz-estudiantil" },
+      { titulo: "Actualidad", href: "/#actualidad" },
+      { titulo: "Vinculación", href: "/#vinculacion" },
     ],
   },
 ];

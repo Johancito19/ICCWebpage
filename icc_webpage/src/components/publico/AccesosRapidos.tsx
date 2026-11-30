@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
@@ -9,7 +10,7 @@ type AccesoItem = {
   id: string;
   title: string;
   description: string;
-  href: string | null;
+  href: string;
   illustration: ReactNode;
 };
 
@@ -18,7 +19,7 @@ const accesos: ReadonlyArray<AccesoItem> = [
     id: "plan",
     title: "Plan de estudios",
     description: "Explora tu ruta académica",
-    href: null,
+    href: "/academico",
     illustration: (
       <svg
         className="pub-quick-artwork-svg"
@@ -43,7 +44,7 @@ const accesos: ReadonlyArray<AccesoItem> = [
     id: "docentes",
     title: "Docentes",
     description: "Principales guía de los estudiantes",
-    href: null,
+    href: "/docentes",
     illustration: (
       <svg
         className="pub-quick-artwork-svg"
@@ -89,7 +90,7 @@ const accesos: ReadonlyArray<AccesoItem> = [
     id: "asociacion",
     title: "Asociación",
     description: "Unión y representación",
-    href: null,
+    href: "/asociacion",
     illustration: (
       <svg
         className="pub-quick-artwork-svg"
@@ -320,15 +321,9 @@ export default function AccesosRapidos() {
                     }}
                     className="pub-quick-item"
                   >
-                    {href ? (
-                      <a className="pub-quick-card" href={href}>
-                        {content}
-                      </a>
-                    ) : (
-                      <button className="pub-quick-card" type="button">
-                        {content}
-                      </button>
-                    )}
+                    <Link className="pub-quick-card" href={href}>
+                      {content}
+                    </Link>
                   </li>
                 );
               })}
