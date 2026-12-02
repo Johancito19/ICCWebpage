@@ -36,7 +36,7 @@ export default function ActualidadIcc() {
     >
       <div className="pub-container">
         <h2 className="pub-section-title" id="actualidad-titulo">
-          Nuestra facultad demuestra estudiantes de ingeniosidad y servicio.
+          Nuestra facultad demuestra estudiantes de ingenio y servicio.
         </h2>
 
         <div className="pub-news-layout">

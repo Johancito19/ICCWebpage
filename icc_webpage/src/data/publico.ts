@@ -1,9 +1,9 @@
-// Valores de referencia del mockup hasta contar con cifras oficiales.
+// Cifras ficticias de referencia hasta contar con datos oficiales de la facultad.
 export const indicadoresIcc = [
-  { nombre: "Estudiantes", valor: "00" },
-  { nombre: "Docentes", valor: "00" },
-  { nombre: "Laboratorios", valor: "00" },
-  { nombre: "Convenios", valor: "00" },
+  { nombre: "Estudiantes", valor: "420+" },
+  { nombre: "Docentes", valor: "24" },
+  { nombre: "Laboratorios", valor: "06" },
+  { nombre: "Convenios", valor: "14" },
 ];
 
 export const areasEspecializacion = [
