@@ -44,10 +44,6 @@ export default function ActualidadIcc() {
             <FotoNoticia noticia={noticiaDestacada} />
             <h3 className="pub-news-featured-title">{noticiaDestacada.titulo}</h3>
             <p className="pub-news-summary">{noticiaDestacada.resumen}</p>
-            <button className="pub-news-read" type="button">
-              Leer historia
-              <span className="pub-arrow" aria-hidden="true" />
-            </button>
           </article>
 
           <div className="pub-news-briefs">
