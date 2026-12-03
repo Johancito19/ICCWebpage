@@ -134,7 +134,7 @@ export const datosGeneralesCarrera: ReadonlyArray<DatoCarrera> = [
 
 export const documentoPlanEstudios = {
   archivo: "plan-estudios-icc-unicah.pdf",
-  detalle: "Versión 2026 · 2.4 MB · Descarga pública",
+  detalle: "Versión 2026 · 1.5 MB · Descarga pública",
 };
 
 export interface AreaLaboratorioDetalle {

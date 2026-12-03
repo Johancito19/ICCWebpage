@@ -17,7 +17,6 @@ export default function AcademicoPage() {
   return (
     <>
       <HeroInterior
-        tall
         breadcrumb={[
           { label: "Inicio", href: "/" },
           { label: "Académico" },
@@ -31,18 +30,6 @@ export default function AcademicoPage() {
         }
         subtitle="Una ruta diseñada para dominar los fundamentos de las ciencias computacionales y construir sistemas reales desde los primeros períodos."
         backgroundImage="/img/publico/area-software.webp"
-        actions={
-          <>
-            <a className="btn-amarillo pub-hero-action" href="#plan-de-estudios">
-              Descargar plan PDF
-              <span className="pub-arrow" aria-hidden="true" />
-            </a>
-            <button className="btn-outline pub-hero-action" type="button">
-              Ver admisiones
-              <span className="pub-arrow" aria-hidden="true" />
-            </button>
-          </>
-        }
       />
 
       <section
