@@ -95,6 +95,15 @@ export const SECCIONES_HOME_ADMIN: SeccionAdministrable[] = [
     estadoTipo: "neutral",
     hrefEditar: "/admin/areas",
   },
+  {
+    id: "asociacion",
+    titulo: "Asociación Estudiantil (AEICC)",
+    subtitulo: "Junta Directiva 2026",
+    ultimaActualizacion: "Hoy, 16:15",
+    estadoTexto: "Publicado",
+    estadoTipo: "publicado",
+    hrefEditar: "/admin/asociacion",
+  },
 ];
 
 /* ==========================================
@@ -205,5 +214,86 @@ export const PLAN_ESTUDIOS_VIGENTE: DocumentoPlanEstudios = {
   nombreArchivo: "plan-estudios-icc-unicah.pdf",
   detalle: "Versión 2026 · 2.4 MB · Descarga pública",
 };
+
+/* ==========================================
+   DATOS: ASOCIACIÓN ESTUDIANTIL AEICC (/admin/asociacion)
+   ========================================== */
+export interface MiembroJuntaAdmin {
+  id: string;
+  iniciales: string;
+  cargo: string;
+  nombre: string;
+  anioCarrera: string;
+  enfoque: string;
+  periodo: string;
+  fotografia: string;
+  fotoPreviewUrl?: string;
+  estadoTexto: string;
+  estadoTipo: TipoEstadoSeccion;
+}
+
+export const JUNTA_AEICC_ADMIN: MiembroJuntaAdmin[] = [
+  {
+    id: "aeicc-1",
+    iniciales: "SH",
+    cargo: "Presidencia",
+    nombre: "Sofía Alejandra Herrera",
+    anioCarrera: "4.° año",
+    enfoque: "Ingeniería de Software",
+    periodo: "Período 2026",
+    fotografia: "sofia-herrera-aeicc.jpg",
+    estadoTexto: "Destacada",
+    estadoTipo: "publicado",
+  },
+  {
+    id: "aeicc-2",
+    iniciales: "DZ",
+    cargo: "Vicepresidencia",
+    nombre: "Diego Alejandro Zelaya",
+    anioCarrera: "4.° año",
+    enfoque: "Ciencia de Datos e IA",
+    periodo: "Período 2026",
+    fotografia: "diego-zelaya-aeicc.jpg",
+    estadoTexto: "Publicado",
+    estadoTipo: "publicado",
+  },
+  {
+    id: "aeicc-3",
+    iniciales: "VP",
+    cargo: "Secretaría General",
+    nombre: "Valeria Michelle Pineda",
+    anioCarrera: "3.° año",
+    enfoque: "Desarrollo Web y UX",
+    periodo: "Período 2026",
+    fotografia: "valeria-pineda-aeicc.jpg",
+    estadoTexto: "Publicado",
+    estadoTipo: "publicado",
+  },
+  {
+    id: "aeicc-4",
+    iniciales: "MF",
+    cargo: "Tesorería y Logística",
+    nombre: "Mateo Sebastián Flores",
+    anioCarrera: "3.° año",
+    enfoque: "Redes y Ciberseguridad",
+    periodo: "Período 2026",
+    fotografia: "mateo-flores-aeicc.jpg",
+    estadoTexto: "Publicado",
+    estadoTipo: "publicado",
+  },
+  {
+    id: "aeicc-5",
+    iniciales: "AM",
+    cargo: "Vocalía Académica y Tutorías",
+    nombre: "Andrés Felipe Morales",
+    anioCarrera: "2.° año",
+    enfoque: "Algoritmos y Programación Competitiva",
+    periodo: "Período 2026",
+    fotografia: "Sin fotografía asignada",
+    estadoTexto: "Borrador",
+    estadoTipo: "neutral",
+  },
+];
+
 
 
