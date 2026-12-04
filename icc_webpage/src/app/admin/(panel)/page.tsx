@@ -1,9 +1,7 @@
 import Link from "next/link";
-import {
-  METRICAS_DASHBOARD,
-  SECCIONES_HOME_ADMIN,
-  TipoEstadoSeccion,
-} from "@/data/admin-base";
+import { SECCIONES_HOME_ADMIN, type TipoEstadoSeccion } from "@/data/admin-base";
+import { requireAdminSession } from "@/lib/auth/dal";
+import { obtenerResumenAdmin } from "@/lib/data/admin";
 
 const CLASE_BADGE_ESTADO: Record<TipoEstadoSeccion, string> = {
   publicado: "adm-badge-publicado",
@@ -11,19 +9,22 @@ const CLASE_BADGE_ESTADO: Record<TipoEstadoSeccion, string> = {
   neutral: "adm-badge-neutral",
 };
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const [sesion, resumen] = await Promise.all([requireAdminSession(), obtenerResumenAdmin()]);
+  const nombreCorto = sesion.nombre.split(/\s+/).slice(0, 2).join(" ");
+
   return (
     <main className="adm-dashboard">
       {/* Encabezado de bienvenida */}
       <div className="adm-dash-header">
         <div className="adm-dash-welcome">
-          <h2 className="adm-dash-title">Bienvenido, Josué Daniel.</h2>
+          <h2 className="adm-dash-title">Bienvenido, {nombreCorto}.</h2>
         </div>
       </div>
 
       {/* 3 Tarjetas de métricas superiores */}
       <section className="adm-metrics-grid" aria-label="Indicadores generales">
-        {METRICAS_DASHBOARD.map((metrica) => (
+        {resumen.metricas.map((metrica) => (
           <article key={metrica.id} className="tarjeta adm-metric-card">
             <div className="adm-metric-accent" aria-hidden="true" />
             <span className="adm-metric-value">{metrica.valor}</span>
@@ -61,7 +62,7 @@ export default function AdminDashboardPage() {
 
               <div className="adm-section-actions">
                 <span className="adm-section-date">
-                  {seccion.ultimaActualizacion}
+                  {resumen.actualizaciones[seccion.id] ?? seccion.ultimaActualizacion}
                 </span>
 
                 <span

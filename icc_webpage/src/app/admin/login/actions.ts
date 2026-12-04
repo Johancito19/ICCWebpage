@@ -1,11 +1,12 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  clearAdminSessionCookie,
-  setAdminSessionCookie,
-} from "@/lib/auth/dal";
+import { clearDemoSessionCookie, setDemoSessionCookie } from "@/lib/auth/dal";
 import { sanitizeAdminRedirect } from "@/lib/auth/session";
+import { supabaseConfigurado } from "@/lib/supabase/config";
+import { COOKIE_SESION_TEMPORAL } from "@/lib/supabase/cookies";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export interface LoginActionState {
   error?: string;
@@ -15,9 +16,10 @@ export interface LoginActionState {
   };
 }
 
+const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function isDemoAuthEnabled(): boolean {
-  // Mientras no exista BD, habilitado en desarrollo o si se define ADMIN_DEMO_AUTH=true.
-  // Al conectar la base de datos, eliminar este bypass y validar siempre contra BD.
+  // Solo se usa cuando Supabase NO está configurado.
   if (process.env.ADMIN_DEMO_AUTH === "false") return false;
   if (process.env.ADMIN_DEMO_AUTH === "true") return true;
   return process.env.NODE_ENV !== "production";
@@ -27,31 +29,80 @@ export async function iniciarSesionAdmin(
   _prevState: LoginActionState | undefined,
   formData: FormData
 ): Promise<LoginActionState> {
-  const correoRaw = String(formData.get("correo") ?? "").trim().toLowerCase();
+  const correo = String(formData.get("correo") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
   const mantenerSesion = formData.get("mantenerSesion") === "on";
   const destino = sanitizeAdminRedirect(String(formData.get("next") ?? ""));
 
+  if (supabaseConfigurado()) {
+    const fieldErrors: LoginActionState["fieldErrors"] = {};
+    if (!CORREO_VALIDO.test(correo)) {
+      fieldErrors.correo = "Ingresa un correo institucional válido.";
+    }
+    if (!password) {
+      fieldErrors.password = "Ingresa tu contraseña.";
+    }
+    if (fieldErrors.correo || fieldErrors.password) {
+      return { fieldErrors };
+    }
+
+    // Guardar la preferencia antes de iniciar sesión para que las cookies
+    // de Supabase se escriban con la duración correcta.
+    const cookieStore = await cookies();
+    if (mantenerSesion) {
+      cookieStore.delete(COOKIE_SESION_TEMPORAL);
+    } else {
+      cookieStore.set(COOKIE_SESION_TEMPORAL, "1", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+      });
+    }
+
+    const supabase = await createSupabaseServerClient({
+      sesionTemporal: !mantenerSesion,
+    });
+    const { error } = await supabase.auth.signInWithPassword({
+      email: correo,
+      password,
+    });
+
+    if (error) {
+      return {
+        error:
+          "Usuario o contraseña incorrectos. Verifica tus datos e intenta nuevamente.",
+      };
+    }
+
+    // Registra el acceso y activa al usuario si venía de una invitación.
+    const { data: perfil } = await supabase.rpc("registrar_acceso");
+
+    if (!perfil || perfil.estado !== "activo") {
+      await supabase.auth.signOut();
+      return {
+        error:
+          perfil?.estado === "suspendido"
+            ? "Tu acceso al panel está suspendido. Contacta a la coordinación de ICC."
+            : "Tu cuenta no tiene acceso al panel administrativo.",
+      };
+    }
+
+    redirect(destino);
+  }
+
+  // ---------- Modo demo (sin Supabase configurado) ----------
   if (!isDemoAuthEnabled()) {
     return {
       error:
-        "La autenticación con base de datos aún no está configurada en este entorno.",
+        "La autenticación aún no está configurada en este entorno (faltan las variables de Supabase).",
     };
   }
 
-  // TODO(BD): Reemplazar este bloque temporal por consulta real de usuario en BD:
-  // 1) Validar formato de correo y contraseña (no vacíos)
-  // 2) Aplicar rate limiting por IP/cuenta
-  // 3) Verificar hash Argon2id / bcrypt en tiempo constante
-  // 4) Comprobar usuario activo y asignar su rol real (COORDINADOR | EDITOR)
-  const correoSesion =
-    correoRaw && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoRaw)
-      ? correoRaw
-      : "coordinacion@unicah.edu";
-
-  await setAdminSessionCookie(
+  await setDemoSessionCookie(
     {
       sub: "admin-temporal",
-      email: correoSesion,
+      email: CORREO_VALIDO.test(correo) ? correo : "coordinacion@unicah.edu",
       nombre: "Josué Daniel Mata",
       rol: "COORDINADOR",
     },
@@ -62,6 +113,13 @@ export async function iniciarSesionAdmin(
 }
 
 export async function cerrarSesionAdmin(): Promise<void> {
-  await clearAdminSessionCookie();
+  if (supabaseConfigurado()) {
+    const supabase = await createSupabaseServerClient();
+    await supabase.auth.signOut();
+    const cookieStore = await cookies();
+    cookieStore.delete(COOKIE_SESION_TEMPORAL);
+  } else {
+    await clearDemoSessionCookie();
+  }
   redirect("/admin/login");
 }

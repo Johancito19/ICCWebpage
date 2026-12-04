@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
 import PerspectivaIcc from "@/components/publico/PerspectivaIcc";
-import {
-  indicadoresNosotros,
-  principiosInstitucionales,
-  type PrincipioInstitucional,
-} from "@/data/interiores";
+import type { PrincipioInstitucional } from "@/data/interiores";
+import { obtenerIndicadores, obtenerPrincipios } from "@/lib/data/publico";
+
+// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Nosotros | Portal ICC · UNICAH",
@@ -70,7 +70,12 @@ function IconoPrincipio({ id }: { id: PrincipioInstitucional["id"] }) {
   );
 }
 
-export default function NosotrosPage() {
+export default async function NosotrosPage() {
+  const [principiosInstitucionales, indicadoresNosotros] = await Promise.all([
+    obtenerPrincipios(),
+    obtenerIndicadores(),
+  ]);
+
   return (
     <>
       <HeroInterior

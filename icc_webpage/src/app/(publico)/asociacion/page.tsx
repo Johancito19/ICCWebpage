@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
-import { juntaDirectivaAeicc } from "@/data/interiores";
+import { obtenerJuntaAeicc } from "@/lib/data/publico";
+
+// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Asociación de Estudiantes (AEICC) | Portal ICC · UNICAH",
@@ -10,7 +13,9 @@ export const metadata: Metadata = {
     "Conoce la Asociación de Estudiantes de Ingeniería en Ciencias de la Computación (AEICC) y su Junta Directiva vigente en UNICAH.",
 };
 
-export default function AsociacionPage() {
+export default async function AsociacionPage() {
+  const juntaDirectivaAeicc = await obtenerJuntaAeicc();
+
   return (
     <>
       <HeroInterior

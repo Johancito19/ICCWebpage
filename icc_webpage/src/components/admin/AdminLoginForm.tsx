@@ -9,11 +9,13 @@ import {
 interface AdminLoginFormProps {
   nextPath: string;
   sesionRequerida: boolean;
+  enlaceInvalido?: boolean;
 }
 
 export default function AdminLoginForm({
   nextPath,
   sesionRequerida,
+  enlaceInvalido = false,
 }: AdminLoginFormProps) {
   const [state, formAction, pending] = useActionState<
     LoginActionState | undefined,
@@ -26,7 +28,12 @@ export default function AdminLoginForm({
         titulo: "No se pudo iniciar sesión",
         mensaje: state.error,
       }
-    : sesionRequerida
+    : enlaceInvalido
+      ? {
+          titulo: "Enlace no válido",
+          mensaje: "El enlace del correo expiró o ya fue usado. Pide uno nuevo a la coordinación.",
+        }
+      : sesionRequerida
       ? {
           titulo: "Sesión requerida",
           mensaje: "Inicia sesión con tu cuenta institucional para continuar.",

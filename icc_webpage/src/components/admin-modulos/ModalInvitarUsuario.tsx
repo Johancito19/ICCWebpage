@@ -5,16 +5,19 @@ import type { UsuarioAdmin } from "@/data/admin-modulos";
 
 type Props = {
   onCerrar: () => void;
-  onInvitar: (usuario: UsuarioAdmin) => void;
+  /** Si devuelve false (error al invitar) el modal queda abierto. */
+  onInvitar: (usuario: UsuarioAdmin) => void | boolean | Promise<boolean>;
+  enviando?: boolean;
 };
 
-export default function ModalInvitarUsuario({ onCerrar, onInvitar }: Props) {
+export default function ModalInvitarUsuario({ onCerrar, onInvitar, enviando = false }: Props) {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [rol, setRol] = useState<"Editor" | "Coordinador">("Editor");
 
-  const enviar = (e: React.FormEvent) => {
+  const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (enviando) return;
 
     if (!nombre.trim() || !correo.trim()) {
       alert("Completa todos los campos.");
@@ -27,7 +30,7 @@ export default function ModalInvitarUsuario({ onCerrar, onInvitar }: Props) {
     }
 
     const nuevoUsuario: UsuarioAdmin = {
-      id: Date.now(),
+      id: `nuevo-${Date.now()}`,
       nombre: nombre.trim(),
       correo: correo.trim(),
       rol,
@@ -35,7 +38,7 @@ export default function ModalInvitarUsuario({ onCerrar, onInvitar }: Props) {
       ultimoAcceso: "Sin acceso aún",
     };
 
-    onInvitar(nuevoUsuario);
+    await onInvitar(nuevoUsuario);
   };
 
   return (
@@ -128,8 +131,8 @@ export default function ModalInvitarUsuario({ onCerrar, onInvitar }: Props) {
               Cancelar
             </button>
 
-            <button type="submit" className="uax-btn uax-btn-yellow">
-              Enviar invitación
+            <button type="submit" className="uax-btn uax-btn-yellow" disabled={enviando}>
+              {enviando ? "Enviando..." : "Enviar invitación"}
             </button>
           </div>
         </form>

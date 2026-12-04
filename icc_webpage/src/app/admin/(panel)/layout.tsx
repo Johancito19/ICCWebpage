@@ -17,7 +17,11 @@ export default async function AdminPanelLayout({
 }) {
   // Defensa en profundidad: verifica criptográficamente la cookie HttpOnly en servidor
   // incluso si el proxy de red fuera omitido.
-  await requireAdminSession();
+  const session = await requireAdminSession();
 
-  return <AdminShellClient>{children}</AdminShellClient>;
+  return (
+    <AdminShellClient usuario={{ nombre: session.nombre, rol: session.rol }}>
+      {children}
+    </AdminShellClient>
+  );
 }

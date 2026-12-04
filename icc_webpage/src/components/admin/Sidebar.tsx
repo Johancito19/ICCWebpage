@@ -3,12 +3,27 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-interface SidebarProps {
-  onAbrirModalSalir: () => void;
+export interface UsuarioSidebar {
+  nombre: string;
+  rol: "COORDINADOR" | "EDITOR";
 }
 
-export default function Sidebar({ onAbrirModalSalir }: SidebarProps) {
+interface SidebarProps {
+  onAbrirModalSalir: () => void;
+  usuario: UsuarioSidebar;
+}
+
+function obtenerIniciales(nombre: string): string {
+  const partes = nombre.trim().split(/\s+/).filter(Boolean);
+  const iniciales = partes.length > 1
+    ? `${partes[0][0]}${partes[1][0]}`
+    : (partes[0] ?? "?").slice(0, 2);
+  return iniciales.toUpperCase();
+}
+
+export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
   const pathname = usePathname();
+  const esCoordinador = usuario.rol === "COORDINADOR";
 
   const esActivo = (href: string, exact = false) => {
     if (exact) return pathname === href;
@@ -134,20 +149,22 @@ export default function Sidebar({ onAbrirModalSalir }: SidebarProps) {
             <span>Asociación Estudiantil</span>
           </Link>
 
-          <Link
-            href="/admin/usuarios"
-            className={`adm-nav-link ${esActivo("/admin/usuarios") ? "adm-nav-link-active" : ""}`}
-          >
-            <svg viewBox="0 0 20 20" fill="none" className="adm-nav-icon">
-              <rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" strokeWidth="1.6" />
-              <path
-                d="M6.8 9V6.5C6.8 4.7 8.2 3.3 10 3.3C11.8 3.3 13.2 4.7 13.2 6.5V9"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              />
-            </svg>
-            <span>Usuarios y Accesos</span>
-          </Link>
+          {esCoordinador && (
+            <Link
+              href="/admin/usuarios"
+              className={`adm-nav-link ${esActivo("/admin/usuarios") ? "adm-nav-link-active" : ""}`}
+            >
+              <svg viewBox="0 0 20 20" fill="none" className="adm-nav-icon">
+                <rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" strokeWidth="1.6" />
+                <path
+                  d="M6.8 9V6.5C6.8 4.7 8.2 3.3 10 3.3C11.8 3.3 13.2 4.7 13.2 6.5V9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              </svg>
+              <span>Usuarios y Accesos</span>
+            </Link>
+          )}
         </nav>
       </div>
 
@@ -155,10 +172,12 @@ export default function Sidebar({ onAbrirModalSalir }: SidebarProps) {
       <div className="adm-sidebar-footer">
         <div className="adm-user-card">
           <div className="adm-user-info">
-            <div className="adm-user-avatar">JD</div>
+            <div className="adm-user-avatar">{obtenerIniciales(usuario.nombre)}</div>
             <div className="adm-user-meta">
-              <span className="adm-user-name">Josué Daniel Mata</span>
-              <span className="adm-user-role">Coordinador ICC</span>
+              <span className="adm-user-name">{usuario.nombre}</span>
+              <span className="adm-user-role">
+                {esCoordinador ? "Coordinador ICC" : "Editor ICC"}
+              </span>
             </div>
           </div>
 

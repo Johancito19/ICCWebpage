@@ -1849,3 +1849,62 @@
   text-transform: uppercase;
   color: var(--color-primary);
 }
+
+/* ==========================================
+   AVISO FLOTANTE (resultado de guardar/eliminar)
+   ========================================== */
+.adm-aviso {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(28rem, calc(100vw - 3rem));
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  animation: adm-aviso-entrada 180ms ease-out;
+}
+
+.adm-aviso-exito {
+  background-color: #ecfdf3;
+  border: 1px solid #abefc6;
+  color: #05603a;
+}
+
+.adm-aviso-error {
+  background-color: #fef3f2;
+  border: 1px solid #fecdca;
+  color: #b42318;
+}
+
+.adm-aviso button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.adm-aviso button:hover {
+  opacity: 1;
+}
+
+@keyframes adm-aviso-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-aviso {
+    animation: none;
+  }
+}

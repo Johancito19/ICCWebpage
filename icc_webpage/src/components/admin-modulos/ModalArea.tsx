@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   AreaAdmin,
   EstadoModulo,
@@ -11,7 +11,12 @@ interface ModalAreaProps {
   abierto: boolean;
   areaEditar: AreaAdmin | null;
   onCerrar: () => void;
-  onGuardar: (area: AreaAdmin) => void;
+  /**
+   * Recibe el área y la foto elegida (si hay). Si devuelve false el modal
+   * queda abierto. El padre debe montar el modal solo cuando está abierto.
+   */
+  onGuardar: (area: AreaAdmin, archivoFoto: File | null) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 export default function ModalArea({
@@ -19,37 +24,24 @@ export default function ModalArea({
   areaEditar,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalAreaProps) {
-  const [nombre, setNombre] = useState("");
-  const [descripcion, setDescripcion] = useState("");
-  const [tamano, setTamano] = useState<TamanoTarjetaArea>("Secundaria");
-  const [estado, setEstado] = useState<EstadoModulo>("Borrador");
-  const [fotografia, setFotografia] = useState("");
-  const [textoAlternativo, setTextoAlternativo] = useState("");
-
-  useEffect(() => {
-    if (!abierto) return;
-
-    if (areaEditar) {
-      setNombre(areaEditar.nombre);
-      setDescripcion(areaEditar.descripcion);
-      setTamano(areaEditar.tamano);
-      setEstado(areaEditar.estado);
-      setFotografia(areaEditar.fotografia);
-      setTextoAlternativo(areaEditar.textoAlternativo);
-    } else {
-      setNombre("");
-      setDescripcion("");
-      setTamano("Secundaria");
-      setEstado("Borrador");
-      setFotografia("");
-      setTextoAlternativo("");
-    }
-  }, [areaEditar, abierto]);
+  const [nombre, setNombre] = useState(areaEditar?.nombre ?? "");
+  const [descripcion, setDescripcion] = useState(areaEditar?.descripcion ?? "");
+  const [tamano, setTamano] = useState<TamanoTarjetaArea>(
+    areaEditar?.tamano ?? "Secundaria"
+  );
+  const [estado, setEstado] = useState<EstadoModulo>(areaEditar?.estado ?? "Borrador");
+  const [fotografia] = useState(areaEditar?.fotografia ?? "");
+  const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
+  const [textoAlternativo, setTextoAlternativo] = useState(
+    areaEditar?.textoAlternativo ?? ""
+  );
 
   if (!abierto) return null;
 
-  const handleGuardar = () => {
+  const handleGuardar = async () => {
+    if (guardando) return;
     if (!nombre.trim() || !descripcion.trim() || !textoAlternativo.trim()) {
       alert("Completa los campos obligatorios.");
       return;
@@ -65,8 +57,8 @@ export default function ModalArea({
       textoAlternativo,
     };
 
-    onGuardar(areaGuardada);
-    onCerrar();
+    const ok = await onGuardar(areaGuardada, archivoFoto);
+    if (ok !== false) onCerrar();
   };
 
   return (
@@ -144,18 +136,22 @@ export default function ModalArea({
             <label>Fotografía del área *</label>
             <div className="admm-upload-box">
               <div>
-                <strong>{fotografia || "Ningún archivo seleccionado"}</strong>
-                <small>JPG o PNG · Máximo 5 MB</small>
+                <strong>
+                  {archivoFoto?.name ||
+                    (fotografia ? fotografia.split("/").pop() : "") ||
+                    "Ningún archivo seleccionado"}
+                </strong>
+                <small>JPG, PNG o WEBP · Máximo 10 MB</small>
               </div>
 
               <label className="admm-upload-button">
                 {areaEditar ? "Cambiar fotografía" : "Subir fotografía"}
                 <input
                   type="file"
-                  accept="image/png,image/jpeg"
+                  accept="image/png,image/jpeg,image/webp"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
-                    if (file) setFotografia(file.name);
+                    if (file) setArchivoFoto(file);
                   }}
                 />
               </label>
@@ -193,9 +189,10 @@ export default function ModalArea({
           <button
             type="button"
             className="admm-btn-primary"
-            onClick={handleGuardar}
+            onClick={() => void handleGuardar()}
+            disabled={guardando}
           >
-            {areaEditar ? "Guardar cambios" : "Agregar área"}
+            {guardando ? "Guardando..." : areaEditar ? "Guardar cambios" : "Agregar área"}
           </button>
         </footer>
       </div>

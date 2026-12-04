@@ -1,13 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { MiembroJuntaAdmin, TipoEstadoSeccion } from "@/data/admin-base";
 
 interface ModalMiembroJuntaProps {
   abierto: boolean;
   miembroEditar: MiembroJuntaAdmin | null;
   onCerrar: () => void;
-  onGuardar: (miembro: MiembroJuntaAdmin) => void;
+  /**
+   * Recibe el integrante y la foto elegida (si hay). Si devuelve false el
+   * modal queda abierto. El padre monta el modal solo cuando está abierto.
+   */
+  onGuardar: (
+    miembro: MiembroJuntaAdmin,
+    archivoFoto: File | null
+  ) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 function obtenerIniciales(nombreCompleto: string): string {
@@ -22,36 +30,20 @@ export default function ModalMiembroJunta({
   miembroEditar,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalMiembroJuntaProps) {
-  const [cargo, setCargo] = useState("Vocalía de Proyectos");
-  const [nombre, setNombre] = useState("");
-  const [anioCarrera, setAnioCarrera] = useState("3.° año");
-  const [enfoque, setEnfoque] = useState("");
-  const [estadoTexto, setEstadoTexto] = useState("Publicado");
-  const [nombreFoto, setNombreFoto] = useState("Ningún archivo seleccionado");
-  const [fotoPreviewUrl, setFotoPreviewUrl] = useState<string | undefined>(
-    undefined
+  const [cargo, setCargo] = useState(miembroEditar?.cargo ?? "Vocalía de Proyectos");
+  const [nombre, setNombre] = useState(miembroEditar?.nombre ?? "");
+  const [anioCarrera, setAnioCarrera] = useState(miembroEditar?.anioCarrera ?? "3.° año");
+  const [enfoque, setEnfoque] = useState(miembroEditar?.enfoque ?? "");
+  const [estadoTexto, setEstadoTexto] = useState(miembroEditar?.estadoTexto ?? "Publicado");
+  const [nombreFoto, setNombreFoto] = useState(
+    miembroEditar?.fotografia ?? "Ningún archivo seleccionado"
   );
-
-  useEffect(() => {
-    if (miembroEditar) {
-      setCargo(miembroEditar.cargo);
-      setNombre(miembroEditar.nombre);
-      setAnioCarrera(miembroEditar.anioCarrera);
-      setEnfoque(miembroEditar.enfoque);
-      setEstadoTexto(miembroEditar.estadoTexto);
-      setNombreFoto(miembroEditar.fotografia);
-      setFotoPreviewUrl(miembroEditar.fotoPreviewUrl);
-    } else {
-      setCargo("Vocalía de Proyectos");
-      setNombre("");
-      setAnioCarrera("3.° año");
-      setEnfoque("");
-      setEstadoTexto("Publicado");
-      setNombreFoto("Ningún archivo seleccionado");
-      setFotoPreviewUrl(undefined);
-    }
-  }, [miembroEditar, abierto]);
+  const [fotoPreviewUrl, setFotoPreviewUrl] = useState<string | undefined>(
+    miembroEditar?.fotoPreviewUrl
+  );
+  const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
 
   if (!abierto) return null;
 
@@ -59,17 +51,19 @@ export default function ModalMiembroJunta({
     const archivo = e.target.files?.[0];
     if (archivo) {
       setNombreFoto(archivo.name);
+      setArchivoFoto(archivo);
       setFotoPreviewUrl(URL.createObjectURL(archivo));
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (guardando) return;
     const nombreFinal = nombre.trim() || "Nuevo Representante Estudiantil";
     const estadoTipo: TipoEstadoSeccion =
       estadoTexto === "Borrador" ? "neutral" : "publicado";
 
-    onGuardar({
+    const ok = await onGuardar({
       id: miembroEditar ? miembroEditar.id : `aeicc-${Date.now()}`,
       iniciales: obtenerIniciales(nombreFinal),
       cargo: cargo.trim() || "Vocalía Estudiantil",
@@ -81,8 +75,8 @@ export default function ModalMiembroJunta({
       fotoPreviewUrl,
       estadoTexto,
       estadoTipo,
-    });
-    onCerrar();
+    }, archivoFoto);
+    if (ok !== false) onCerrar();
   };
 
   return (
@@ -214,7 +208,7 @@ export default function ModalMiembroJunta({
               <div className="adm-file-upload-info">
                 <strong className="adm-file-upload-name">{nombreFoto}</strong>
                 <span className="adm-file-upload-hint">
-                  JPG o PNG cuadrado · Máximo 5 MB
+                  JPG, PNG o WEBP cuadrado · Máximo 10 MB
                 </span>
               </div>
 
@@ -222,7 +216,7 @@ export default function ModalMiembroJunta({
                 Subir fotografía
                 <input
                   type="file"
-                  accept="image/png, image/jpeg"
+                  accept="image/png, image/jpeg, image/webp"
                   onChange={handleSeleccionFoto}
                   className="adm-file-hidden"
                 />
@@ -246,8 +240,8 @@ export default function ModalMiembroJunta({
             >
               Cancelar
             </button>
-            <button type="submit" className="btn-amarillo adm-modal-btn">
-              {miembroEditar ? "Guardar cambios" : "Agregar integrante"}
+            <button type="submit" className="btn-amarillo adm-modal-btn" disabled={guardando}>
+              {guardando ? "Guardando..." : miembroEditar ? "Guardar cambios" : "Agregar integrante"}
             </button>
           </div>
         </form>

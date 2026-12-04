@@ -133,6 +133,7 @@ export default async function AdminLoginPage({
         <AdminLoginForm
           nextPath={nextPath}
           sesionRequerida={sesionRequerida}
+          enlaceInvalido={params.motivo === "enlace"}
         />
         <p className="adm-login-mobile-footer">
           UNICAH · Acceso exclusivo para personal autorizado

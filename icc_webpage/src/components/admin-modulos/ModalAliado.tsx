@@ -7,7 +7,9 @@ interface ModalAliadoProps {
   abierto: boolean;
   posicionDisponible: number;
   onCerrar: () => void;
-  onGuardar: (aliado: AliadoAdmin) => void;
+  /** Recibe el aliado y el logo elegido. Si devuelve false el modal queda abierto. */
+  onGuardar: (aliado: AliadoAdmin, archivoLogo: File | null) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 export default function ModalAliado({
@@ -15,13 +17,16 @@ export default function ModalAliado({
   posicionDisponible,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalAliadoProps) {
   const [nombre, setNombre] = useState("");
   const [logo, setLogo] = useState("");
+  const [archivoLogo, setArchivoLogo] = useState<File | null>(null);
 
   if (!abierto) return null;
 
-  const handleGuardar = () => {
+  const handleGuardar = async () => {
+    if (guardando) return;
     if (!nombre.trim()) {
       alert("Ingresa el nombre del aliado.");
       return;
@@ -29,15 +34,17 @@ export default function ModalAliado({
 
     const aliado: AliadoAdmin = {
       id: `aliado-${Date.now()}`,
-      nombre,
+      nombre: nombre.trim(),
       logo,
       posicion: posicionDisponible,
       estado: "Publicado",
     };
 
-    onGuardar(aliado);
+    const ok = await onGuardar(aliado, archivoLogo);
+    if (ok === false) return;
     setNombre("");
     setLogo("");
+    setArchivoLogo(null);
     onCerrar();
   };
 
@@ -84,7 +91,10 @@ export default function ModalAliado({
                 accept="image/png,image/svg+xml"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
-                  if (file) setLogo(file.name);
+                  if (file) {
+                    setLogo(file.name);
+                    setArchivoLogo(file);
+                  }
                 }}
               />
             </label>
@@ -123,9 +133,10 @@ export default function ModalAliado({
           <button
             type="button"
             className="admm-btn-primary"
-            onClick={handleGuardar}
+            onClick={() => void handleGuardar()}
+            disabled={guardando}
           >
-            Guardar aliado
+            {guardando ? "Guardando..." : "Guardar aliado"}
           </button>
         </footer>
       </div>

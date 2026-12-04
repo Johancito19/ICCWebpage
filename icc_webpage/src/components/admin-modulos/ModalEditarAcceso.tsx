@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { UsuarioAdmin } from "@/data/admin-modulos";
 
 type Props = {
   usuario: UsuarioAdmin;
   onCerrar: () => void;
-  onGuardar: (usuario: UsuarioAdmin) => void;
-  onSuspender: (id: number) => void;
+  onGuardar: (usuario: UsuarioAdmin) => void | Promise<unknown>;
+  onSuspender: (id: string) => void | Promise<unknown>;
+  guardando?: boolean;
 };
 
 export default function ModalEditarAcceso({
@@ -15,15 +16,14 @@ export default function ModalEditarAcceso({
   onCerrar,
   onGuardar,
   onSuspender,
+  guardando = false,
 }: Props) {
+  // El padre monta este modal por usuario, así que el rol inicial se toma aquí.
   const [rol, setRol] = useState<"Editor" | "Coordinador">(usuario.rol);
-
-  useEffect(() => {
-    setRol(usuario.rol);
-  }, [usuario]);
 
   const guardar = (e: React.FormEvent) => {
     e.preventDefault();
+    if (guardando) return;
     onGuardar({
       ...usuario,
       rol,
@@ -32,13 +32,20 @@ export default function ModalEditarAcceso({
 
   const suspender = () => {
     const confirmar = window.confirm(
-      `¿Estás segura de suspender el acceso de ${usuario.nombre}?`
+      `¿Deseas suspender el acceso de ${usuario.nombre}?`
     );
 
-    if (confirmar) {
+    if (confirmar && !guardando) {
       onSuspender(usuario.id);
     }
   };
+
+  const reactivar = () => {
+    if (guardando) return;
+    onGuardar({ ...usuario, rol, estado: "Activo" });
+  };
+
+  const suspendido = usuario.estado === "Suspendido";
 
   return (
     <div
@@ -115,13 +122,14 @@ export default function ModalEditarAcceso({
             <button
               type="button"
               className="uax-btn uax-btn-danger"
-              onClick={suspender}
+              onClick={suspendido ? reactivar : suspender}
+              disabled={guardando}
             >
-              Suspender acceso
+              {suspendido ? "Reactivar acceso" : "Suspender acceso"}
             </button>
 
-            <button type="submit" className="uax-btn uax-btn-yellow">
-              Guardar cambios
+            <button type="submit" className="uax-btn uax-btn-yellow" disabled={guardando}>
+              {guardando ? "Guardando..." : "Guardar cambios"}
             </button>
           </div>
         </form>

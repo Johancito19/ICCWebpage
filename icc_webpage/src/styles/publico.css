@@ -1741,6 +1741,30 @@ html:has(.pub-mobile-menu[open]) {
   font-weight: 500;
 }
 
+/* Aliados reales (desde Supabase) */
+ul.pub-partnership-logos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-partnership-logos li > span {
+  height: 100%;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.pub-partnership-logos img {
+  max-width: 100%;
+  max-height: 3rem;
+  object-fit: contain;
+}
+
+.pub-partnership-logos a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .pub-footer {
   padding-block-start: 4rem;
   background-color: var(--color-black);

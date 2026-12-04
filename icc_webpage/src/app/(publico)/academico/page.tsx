@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import HeroInterior from "@/components/publico/HeroInterior";
 import {
-  areasLaboratoriosDetalle,
-  datosGeneralesCarrera,
-  documentoPlanEstudios,
-} from "@/data/interiores";
+  obtenerAreasDetalle,
+  obtenerDatosCarrera,
+  obtenerPlanEstudios,
+} from "@/lib/data/publico";
+
+// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Académico y Plan de Estudios | Portal ICC · UNICAH",
@@ -13,7 +16,12 @@ export const metadata: Metadata = {
     "Consulta el plan de estudios vigente, datos generales de la carrera y las áreas de especialización y laboratorios de ICC · UNICAH.",
 };
 
-export default function AcademicoPage() {
+export default async function AcademicoPage() {
+  const [areasLaboratoriosDetalle, datosGeneralesCarrera, plan] = await Promise.all([
+    obtenerAreasDetalle(),
+    obtenerDatosCarrera(),
+    obtenerPlanEstudios(),
+  ]);
   return (
     <>
       <HeroInterior
@@ -64,8 +72,8 @@ export default function AcademicoPage() {
                   <path d="M14 2v6h6M8 13h8M8 17h5" />
                 </svg>
                 <div>
-                  <p className="pub-pdf-name">{documentoPlanEstudios.archivo}</p>
-                  <p className="pub-pdf-meta">{documentoPlanEstudios.detalle}</p>
+                  <p className="pub-pdf-name">{plan.nombreArchivo}</p>
+                  <p className="pub-pdf-meta">{plan.detalle}</p>
                 </div>
               </div>
 
@@ -73,8 +81,8 @@ export default function AcademicoPage() {
 
               <a
                 className="pub-int-link"
-                href={`/${documentoPlanEstudios.archivo}`}
-                download={documentoPlanEstudios.archivo}
+                href={plan.url}
+                download={plan.nombreArchivo}
               >
                 Descargar documento oficial
                 <span className="pub-arrow" aria-hidden="true" />
