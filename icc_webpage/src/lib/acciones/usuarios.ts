@@ -31,13 +31,28 @@ async function verificarCoordinador(): Promise<ResultadoAccion<string>> {
   return { ok: true, dato: sesion.sub };
 }
 
+const ES_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+
+/**
+ * Dirección que va en los enlaces de los correos.
+ * Usa NEXT_PUBLIC_SITE_URL; si esa variable apunta a localhost pero el panel
+ * se está usando desde un dominio real, usa el dominio real (si no, el enlace
+ * del correo solo abriría en la compu donde corre el servidor).
+ */
 async function urlDelSitio(): Promise<string> {
-  const configurada = process.env.NEXT_PUBLIC_SITE_URL;
-  if (configurada) return configurada.replace(/\/+$/, "");
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const protocolo = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${protocolo}://${host}`;
+  const protocolo = h.get("x-forwarded-proto") ?? (ES_LOCAL.test(host) ? "http" : "https");
+  const actual = `${protocolo}://${host}`;
+
+  const configurada = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
+  if (!configurada) return actual;
+  const hostConfigurado = configurada.replace(/^https?:\/\//, "");
+  return ES_LOCAL.test(hostConfigurado) && !ES_LOCAL.test(host) ? actual : configurada;
+}
+
+function enlaceDeConfirmacion(sitio: string): string {
+  return `${sitio}/admin/auth/confirmar?next=/admin/activar`;
 }
 
 export async function invitarUsuario(datos: {
@@ -72,7 +87,7 @@ export async function invitarUsuario(datos: {
 
   const { data, error } = await admin.auth.admin.inviteUserByEmail(correo, {
     data: { nombre },
-    redirectTo: `${sitio}/admin/auth/confirmar?next=/admin/activar`,
+    redirectTo: enlaceDeConfirmacion(sitio),
   });
   if (error || !data.user) {
     return {
@@ -159,9 +174,16 @@ export async function reenviarInvitacion(id: string): Promise<ResultadoAccion> {
   const sitio = await urlDelSitio();
   const { error: errorInvitacion } = await admin.auth.admin.inviteUserByEmail(perfil.correo, {
     data: { nombre: perfil.nombre },
-    redirectTo: `${sitio}/admin/auth/confirmar?next=/admin/activar`,
+    redirectTo: enlaceDeConfirmacion(sitio),
   });
-  if (errorInvitacion) return { ok: false, error: mensajeError(errorInvitacion) };
+  if (!errorInvitacion) return { ok: true, dato: undefined };
+
+  // Si ya abrió un enlace antes, Supabase lo da por registrado y no deja
+  // invitarlo otra vez: se le manda un correo para crear su contraseña.
+  const { error: errorRecuperacion } = await admin.auth.resetPasswordForEmail(perfil.correo, {
+    redirectTo: enlaceDeConfirmacion(sitio),
+  });
+  if (errorRecuperacion) return { ok: false, error: mensajeError(errorRecuperacion) };
   return { ok: true, dato: undefined };
 }
 
@@ -177,7 +199,7 @@ export async function solicitarRecuperacionClave(correo: string): Promise<Result
   const supabase = await createSupabaseServerClient();
   const sitio = await urlDelSitio();
   await supabase.auth.resetPasswordForEmail(limpio, {
-    redirectTo: `${sitio}/admin/auth/confirmar?next=/admin/activar`,
+    redirectTo: enlaceDeConfirmacion(sitio),
   });
   return { ok: true, dato: undefined };
 }

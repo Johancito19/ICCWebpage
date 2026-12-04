@@ -115,7 +115,7 @@ export default async function AcademicoPage() {
 
           <ul className="pub-labs-list">
             {areasLaboratoriosDetalle.map((area) => (
-              <li key={area.id}>
+              <li key={area.id} id={`area-${area.id}`}>
                 <article className="pub-lab-card">
                   <div className="pub-lab-media">
                     <Image

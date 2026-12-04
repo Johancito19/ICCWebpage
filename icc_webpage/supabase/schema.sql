@@ -183,6 +183,7 @@ create table if not exists public.docentes (
   es_coordinacion  boolean not null default false,
   descripcion      text,
   horario          text,
+  whatsapp         text check (whatsapp is null or whatsapp ~ '^[0-9]{8,15}$'),
   periodo          text,
   destacado        boolean not null default false,
   orden            smallint not null default 0,
@@ -191,6 +192,10 @@ create table if not exists public.docentes (
   updated_at       timestamptz not null default now(),
   updated_by       uuid references auth.users (id) on delete set null
 );
+
+-- Proyectos creados con una versión anterior de este script
+alter table public.docentes add column if not exists whatsapp text
+  check (whatsapp is null or whatsapp ~ '^[0-9]{8,15}$');
 
 -- Solo una persona en coordinación
 create unique index if not exists docentes_una_coordinacion
@@ -779,6 +784,9 @@ values
    'Sistemas Operativos, Linux, Contenedores y DevOps.', 'Tiempo completo',
    'fernando.castro@unicah.edu', false, null, null, 'Activo · 2026', false, 6, 'publicado')
 on conflict (correo) do nothing;
+
+update public.docentes set whatsapp = '50495000563'
+ where es_coordinacion and whatsapp is null;
 
 insert into public.junta_aeicc
   (cargo, nombre, anio_carrera, enfoque, periodo, destacado, orden, estado)

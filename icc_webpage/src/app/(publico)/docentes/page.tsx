@@ -59,18 +59,16 @@ export default async function DocentesPage() {
 
                 <div className="pub-coord-footer">
                   <div className="pub-coord-meta">
-                    <a
-                      className="pub-coord-email"
-                      href={`mailto:${coordinacionAcademica.correo}`}
-                    >
-                      {coordinacionAcademica.correo}
-                    </a>
                     <p className="pub-coord-hours">{coordinacionAcademica.horario}</p>
                   </div>
 
                   <a
                     className="pub-int-btn-outline"
-                    href={`mailto:${coordinacionAcademica.correo}?subject=Solicitud%20de%20asesor%C3%ADa%20ICC`}
+                    href={`https://wa.me/${coordinacionAcademica.whatsapp}?text=${encodeURIComponent(
+                      "Hola Ing. Jocelynn, me gustaría agendar una asesoría académica de ICC · UNICAH."
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     Agendar asesoría
                     <span className="pub-arrow" aria-hidden="true" />

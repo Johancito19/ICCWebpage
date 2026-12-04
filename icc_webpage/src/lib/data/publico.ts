@@ -135,6 +135,8 @@ export const obtenerIndicadores = cache(() =>
 
 export interface AreaHome {
   id: string;
+  /** Ancla de la tarjeta en /academico ("area-software"). */
+  ancla: string;
   titulo: string;
   pie: string;
   alt: string;
@@ -156,6 +158,7 @@ function dimensionesArea(indice: number) {
 
 const AREAS_HOME_ESTATICAS: AreaHome[] = areasEspecializacion.map((a, i) => ({
   id: a.archivo,
+  ancla: a.archivo,
   titulo: a.titulo,
   pie: a.pie,
   alt: a.alt,
@@ -174,6 +177,7 @@ export const obtenerAreasHome = cache(() =>
     if (error) throw error;
     return (data ?? []).map((a, i) => ({
       id: a.id,
+      ancla: `area-${a.slug}`,
       titulo: a.titulo,
       pie: a.pie_foto ?? "",
       alt: a.imagen_alt ?? "",
@@ -402,7 +406,8 @@ export const obtenerDocentes = cache(() =>
     async () => {
       const { data, error } = await db()
         .from("docentes")
-        .select("id, nombre, cargo, especialidad, correo, es_coordinacion, descripcion, horario")
+        // "*" para no fallar si la columna whatsapp aún no existe en la base.
+        .select("*")
         .eq("estado", "publicado")
         .order("destacado", { ascending: false })
         .order("orden");
@@ -420,6 +425,7 @@ export const obtenerDocentes = cache(() =>
               cargo: coord.cargo,
               descripcion: coord.descripcion ?? "",
               correo: coord.correo ?? "",
+              whatsapp: coord.whatsapp ?? coordinacionAcademica.whatsapp,
               horario: coord.horario ?? "",
             }
           : null,

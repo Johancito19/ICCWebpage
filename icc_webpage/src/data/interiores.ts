@@ -14,6 +14,7 @@ export interface CoordinacionAcademica {
   cargo: string;
   descripcion: string;
   correo: string;
+  whatsapp: string;
   horario: string;
 }
 
@@ -25,6 +26,7 @@ export const coordinacionAcademica: CoordinacionAcademica = {
   descripcion:
     "Responsable de la dirección académica, actualización del plan de estudios y acompañamiento a estudiantes y docentes. Especialista en ingeniería de software y arquitectura web.",
   correo: "coordinacion.icc@unicah.edu",
+  whatsapp: "50495000563",
   horario: "Edificio de Ingenierías · Atención Lunes a Viernes, 08:00 – 17:00",
 };
 

@@ -16,7 +16,7 @@ export default function GaleriaAreas({ areas }: { areas: AreaHome[] }) {
         </div>
 
         <ul className="pub-areas-grid" id="galeria-areas">
-          {areas.map(({ id, titulo, alt, imagen, ancho, alto, anchoTablet }) => {
+          {areas.map(({ id, ancla, titulo, alt, imagen, ancho, alto, anchoTablet }) => {
             const fuentes = fuentesImagen(imagen);
 
             return (
@@ -46,7 +46,11 @@ export default function GaleriaAreas({ areas }: { areas: AreaHome[] }) {
                 </figure>
 
                 <h3 className="pub-area-card-title">
-                  <Link className="pub-area-card-link" href="/academico#areas-laboratorios">
+                  <Link
+                    className="pub-area-card-link"
+                    href={`/academico#${ancla}`}
+                    scroll={false}
+                  >
                     {titulo}
                     <span className="pub-arrow" aria-hidden="true" />
                   </Link>

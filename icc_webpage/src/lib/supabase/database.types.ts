@@ -132,6 +132,8 @@ export type DocenteRow = Auditoria & {
   es_coordinacion: boolean;
   descripcion: string | null;
   horario: string | null;
+  /** Número con código de país, solo dígitos (ej. 50495000563). */
+  whatsapp: string | null;
   periodo: string | null;
   destacado: boolean;
   orden: number;
@@ -275,6 +277,7 @@ export type Database = {
         | "es_coordinacion"
         | "descripcion"
         | "horario"
+        | "whatsapp"
         | "periodo"
         | "destacado"
         | "orden"
