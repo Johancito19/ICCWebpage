@@ -17,12 +17,7 @@ export default function AdminDashboardPage() {
       {/* Encabezado de bienvenida */}
       <div className="adm-dash-header">
         <div className="adm-dash-welcome">
-          <span className="etiqueta-seccion adm-dash-tag">
-            VISTA GENERAL DEL SITIO
-          </span>
-          <h2 className="adm-dash-title">
-            Bienvenido, Josué Daniel. Estado actual de Home ICC · UNICAH
-          </h2>
+          <h2 className="adm-dash-title">Bienvenido, Josué Daniel.</h2>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { cerrarSesionAdmin } from "@/app/admin/login/actions";
 
 interface ModalCerrarSesionProps {
   abierto: boolean;
@@ -11,23 +12,23 @@ export default function ModalCerrarSesion({
   abierto,
   onCerrar,
 }: ModalCerrarSesionProps) {
-  const router = useRouter();
+  const [pending, startTransition] = useTransition();
 
   if (!abierto) return null;
 
   const handleConfirmar = () => {
-    onCerrar();
-    router.push("/admin/login");
+    startTransition(async () => {
+      await cerrarSesionAdmin();
+    });
   };
 
   return (
     <div className="adm-modal-backdrop" role="dialog" aria-modal="true">
       <div className="tarjeta adm-modal-card">
-        <span className="etiqueta-seccion adm-modal-tag">CONFIRMAR ACCIÓN</span>
         <h2 className="adm-modal-title">¿Desea realmente salir del panel?</h2>
         <p className="adm-modal-desc">
-          Tu sesión actual de coordinador se cerrará y volverás a la pantalla de
-          inicio de sesión.
+          Tu sesión actual se cerrará y deberás iniciar sesión nuevamente para
+          volver a ingresar.
         </p>
 
         <div className="adm-modal-actions">
@@ -35,6 +36,7 @@ export default function ModalCerrarSesion({
             type="button"
             className="adm-btn-secondary adm-modal-btn"
             onClick={onCerrar}
+            disabled={pending}
           >
             No, continuar
           </button>
@@ -42,8 +44,9 @@ export default function ModalCerrarSesion({
             type="button"
             className="adm-btn-danger adm-modal-btn"
             onClick={handleConfirmar}
+            disabled={pending}
           >
-            Sí, cerrar sesión
+            {pending ? "Cerrando sesión..." : "Sí, cerrar sesión"}
           </button>
         </div>
       </div>

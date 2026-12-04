@@ -70,7 +70,6 @@ export default function Topbar() {
   return (
     <header className="adm-topbar">
       <div className="adm-topbar-left">
-        <span className="adm-topbar-breadcrumb">{config.breadcrumb}</span>
         <h1 className="adm-topbar-title">{config.titulo}</h1>
       </div>
 

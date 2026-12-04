@@ -151,9 +151,6 @@ export default function AdminAreasPage() {
         <section className="admm-panel">
           <div className="admm-panel-header">
             <div>
-              <span className="admm-section-label">
-                EXPLORA LA COMPUTACIÓN
-              </span>
               <h2>Tarjetas publicadas en la galería de Home ICC · UNICAH</h2>
             </div>
 
@@ -234,9 +231,6 @@ export default function AdminAreasPage() {
         <section className="admm-panel">
           <div className="admm-panel-header">
             <div>
-              <span className="admm-section-label">
-                VINCULACIÓN EMPRESARIAL
-              </span>
               <h2>Logos aliados en Home y solicitudes recibidas</h2>
             </div>
 

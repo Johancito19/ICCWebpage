@@ -185,7 +185,6 @@ export default function AdminNoticiasPage() {
           <section className="am-panel am-publicaciones-panel">
             <div className="am-panel-header">
               <div>
-                <span className="am-section-label">ACTUALIDAD ICC</span>
                 <h2>
                   {filtro === "eventos"
                     ? "Eventos programados"
@@ -320,7 +319,6 @@ export default function AdminNoticiasPage() {
           <aside className="am-panel am-agenda-panel">
             <div className="am-panel-header">
               <div>
-                <span className="am-section-label">AGENDA ACADÉMICA</span>
                 <h2>Próximos eventos en Home</h2>
               </div>
             </div>

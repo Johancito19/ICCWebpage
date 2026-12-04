@@ -77,9 +77,6 @@ function ContenidoAsociacionAdmin() {
       <section className="tarjeta adm-docentes-card">
         <div className="adm-docentes-header">
           <div>
-            <span className="etiqueta-seccion adm-dash-tag">
-              REPRESENTACIÓN ESTUDIANTIL · AEICC
-            </span>
             <h2 className="adm-docentes-title">
               Integrantes de Junta Directiva 2026 visibles en el portal
             </h2>

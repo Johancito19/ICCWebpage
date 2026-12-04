@@ -31,9 +31,6 @@ export default function AdminHeroPage() {
       {/* Columna izquierda: Formulario editable */}
       <section className="tarjeta adm-hero-form-card">
         <div className="adm-hero-block">
-          <span className="etiqueta-seccion adm-dash-tag">
-            SECCIÓN HERO PRINCIPAL
-          </span>
           <h2 className="adm-hero-section-title">
             Textos y botones de portada
           </h2>
@@ -116,9 +113,7 @@ export default function AdminHeroPage() {
 
         {/* Bloque Cifras Clave */}
         <div className="adm-hero-block">
-          <span className="etiqueta-seccion adm-dash-tag">
-            ICC EN PERSPECTIVA · CIFRAS CLAVE
-          </span>
+          <h2 className="adm-hero-section-title">Cifras clave</h2>
           <p className="adm-hero-subhint">
             Indicadores numéricos mostrados en la franja azul institucional
           </p>

@@ -107,10 +107,7 @@ export default function UsuariosPage() {
   return (
     <div className="uax-page">
       <div className="uax-intro">
-        <div className="uax-intro-line" />
-
         <div>
-          <span>ADMINISTRACIÓN DEL EQUIPO</span>
           <h2>Gestiona quién puede acceder al panel</h2>
           <p>
             Invita al equipo y asigna permisos según sus responsabilidades.
@@ -270,7 +267,6 @@ export default function UsuariosPage() {
 
       <div className="uax-roles-grid">
         <div className="uax-role-card">
-          <span className="uax-role-label">ROLES Y PERMISOS</span>
           <h3>Coordinador</h3>
           <h4>Control total del panel</h4>
           <p>
@@ -279,7 +275,6 @@ export default function UsuariosPage() {
         </div>
 
         <div className="uax-role-card">
-          <span className="uax-role-label">ROLES Y PERMISOS</span>
           <h3>Editor</h3>
           <h4>Gestión de contenido</h4>
           <p>

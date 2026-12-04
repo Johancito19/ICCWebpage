@@ -69,9 +69,6 @@ function ContenidoDocentes() {
       <section className="tarjeta adm-docentes-card">
         <div className="adm-docentes-header">
           <div>
-            <span className="etiqueta-seccion adm-dash-tag">
-              ACTUALIDAD ICC
-            </span>
             <h2 className="adm-docentes-title">
               Perfiles docentes visibles en Home ICC
             </h2>
@@ -120,9 +117,6 @@ function ContenidoDocentes() {
       {/* Columna derecha: Plan de Estudios ICC vigente */}
       <aside className="tarjeta adm-plan-card">
         <div className="adm-plan-header">
-          <span className="etiqueta-seccion adm-dash-tag">
-            AGENDA ACADÉMICA
-          </span>
           <h3 className="adm-docentes-title">Plan de Estudios ICC vigente</h3>
           <p className="adm-plan-subtitle">
             Resumen oficial de periodos, asignaturas y documento PDF descargable
