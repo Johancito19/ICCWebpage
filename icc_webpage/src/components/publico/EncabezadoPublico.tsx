@@ -118,9 +118,14 @@ export default function EncabezadoPublico() {
         </nav>
 
         <div className="pub-header-actions">
-          <button className="btn-amarillo pub-admissions" type="button">
+          <a
+            className="btn-amarillo pub-admissions"
+            href="https://registro.app.unicah.net/#/registrarcuenta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Admisiones
-          </button>
+          </a>
           <MenuMovil navigation={navigation} />
         </div>
       </div>

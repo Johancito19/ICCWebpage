@@ -45,7 +45,11 @@ export default function GaleriaAreas() {
                 </figure>
 
                 <h3 className="pub-area-card-title">
-                  <Link className="pub-area-card-link" href="/academico#areas-laboratorios">
+                  <Link
+                    className="pub-area-card-link"
+                    href={`/academico#${archivo}`}
+                    scroll={false}
+                  >
                     {titulo}
                     <span className="pub-arrow" aria-hidden="true" />
                   </Link>

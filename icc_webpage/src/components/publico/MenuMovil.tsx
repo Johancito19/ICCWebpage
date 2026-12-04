@@ -138,13 +138,15 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
           </nav>
 
           <div className="pub-mobile-menu-bottom">
-            <button
+            <a
               className="btn-amarillo pub-mobile-menu-admissions"
-              type="button"
+              href="https://registro.app.unicah.net/#/registrarcuenta"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={closeMenu}
             >
               Admisiones
-            </button>
+            </a>
           </div>
         </div>
       </dialog>
