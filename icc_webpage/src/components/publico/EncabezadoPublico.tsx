@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import type { MouseEvent } from "react";
 import MenuMovil from "@/components/publico/MenuMovil";
 
 const navigation = [
@@ -20,10 +21,29 @@ export default function EncabezadoPublico() {
   const prevPathname = useRef(pathname);
 
   useEffect(() => {
-    if (prevPathname.current === pathname) return;
+    const hash = window.location.hash.slice(1);
+    const changedRoute = prevPathname.current !== pathname;
     prevPathname.current = pathname;
 
-    if (!window.location.hash) {
+    if (hash) {
+      let raf1 = 0;
+      let raf2 = 0;
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          document.getElementById(hash)?.scrollIntoView({
+            behavior: changedRoute ? "smooth" : "instant",
+            block: "start",
+          });
+        });
+      });
+
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
+    }
+
+    if (changedRoute) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }, [pathname]);
@@ -34,8 +54,22 @@ export default function EncabezadoPublico() {
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
-  function handleNavClick(href: string) {
-    if (href.includes("#")) return;
+  function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (href.includes("#")) {
+      const [basePath, hash] = href.split("#");
+      const targetPath = basePath || "/";
+      if (pathname === targetPath && hash) {
+        const target = document.getElementById(hash);
+        if (target) {
+          event.preventDefault();
+          const url = targetPath === "/" ? `/#${hash}` : `${targetPath}#${hash}`;
+          window.history.pushState(null, "", url);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      return;
+    }
+
     if (isCurrent(href)) {
       window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
     }
@@ -48,7 +82,7 @@ export default function EncabezadoPublico() {
           className="pub-brand"
           href="/"
           aria-label="ICC · UNICAH, ir al inicio"
-          onClick={() => handleNavClick("/")}
+          onClick={(event) => handleNavClick(event, "/")}
         >
           <Image
             className="pub-brand-emblem"
@@ -72,8 +106,9 @@ export default function EncabezadoPublico() {
                 <Link
                   className="pub-navigation-link"
                   href={href}
+                  scroll={!href.includes("#")}
                   aria-current={isCurrent(href) ? "page" : undefined}
-                  onClick={() => handleNavClick(href)}
+                  onClick={(event) => handleNavClick(event, href)}
                 >
                   {label}
                 </Link>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 
 type MenuMovilProps = {
   navigation: ReadonlyArray<{ label: string; href: string }>;
@@ -42,9 +43,26 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
     dialogRef.current?.close();
   }
 
-  function handleMenuLinkClick(href: string) {
+  function handleMenuLinkClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
     closeMenu();
-    if (!href.includes("#") && isCurrent(href)) {
+    if (href.includes("#")) {
+      const [basePath, hash] = href.split("#");
+      const targetPath = basePath || "/";
+      if (pathname === targetPath && hash) {
+        const target = document.getElementById(hash);
+        if (target) {
+          event.preventDefault();
+          const url = targetPath === "/" ? `/#${hash}` : `${targetPath}#${hash}`;
+          window.history.pushState(null, "", url);
+          window.requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+      }
+      return;
+    }
+
+    if (isCurrent(href)) {
       window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
     }
   }
@@ -78,7 +96,7 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
               className="pub-brand pub-brand--inverse"
               href="/"
               aria-label="ICC · UNICAH, ir al inicio"
-              onClick={() => handleMenuLinkClick("/")}
+              onClick={(event) => handleMenuLinkClick(event, "/")}
             >
               <Image
                 className="pub-brand-emblem"
@@ -108,8 +126,9 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
                   <Link
                     className="pub-mobile-menu-link"
                     href={href}
+                    scroll={!href.includes("#")}
                     aria-current={isCurrent(href) ? "page" : undefined}
-                    onClick={() => handleMenuLinkClick(href)}
+                    onClick={(event) => handleMenuLinkClick(event, href)}
                   >
                     {label}
                   </Link>

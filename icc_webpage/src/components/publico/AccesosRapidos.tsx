@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 const HEADING_WORDS = ["En", "esta", "página", "verás..."] as const;
 
@@ -271,6 +271,15 @@ export default function AccesosRapidos() {
     };
   }, []);
 
+  const handleHashClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const hash = href.slice(1);
+    const target = document.getElementById(hash);
+    if (!target) return;
+    event.preventDefault();
+    window.history.pushState(null, "", `/#${hash}`);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section
       ref={runwayRef}
@@ -321,9 +330,19 @@ export default function AccesosRapidos() {
                     }}
                     className="pub-quick-item"
                   >
-                    <Link className="pub-quick-card" href={href}>
-                      {content}
-                    </Link>
+                    {href.startsWith("#") ? (
+                      <a
+                        className="pub-quick-card"
+                        href={href}
+                        onClick={(event) => handleHashClick(event, href)}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <Link className="pub-quick-card" href={href}>
+                        {content}
+                      </Link>
+                    )}
                   </li>
                 );
               })}

@@ -1,7 +1,6 @@
 import TextoIluminado from "@/components/publico/TextoIluminado";
 
-// Reemplaza por el correo real que recibirá las sugerencias (ej. coordinacion.icc@unicah.edu)
-const CORREO_DESTINO = "no-reply@unicah.edu";
+const CORREO_DESTINO = "registroscj@unicah.edu";
 
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?${new URLSearchParams({
   view: "cm",
