@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { obtenerDocentes } from "@/lib/data/publico";
 
-// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
 
 export const metadata: Metadata = {

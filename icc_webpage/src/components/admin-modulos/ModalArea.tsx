@@ -11,10 +11,6 @@ interface ModalAreaProps {
   abierto: boolean;
   areaEditar: AreaAdmin | null;
   onCerrar: () => void;
-  /**
-   * Recibe el área y la foto elegida (si hay). Si devuelve false el modal
-   * queda abierto. El padre debe montar el modal solo cuando está abierto.
-   */
   onGuardar: (area: AreaAdmin, archivoFoto: File | null) => void | boolean | Promise<boolean>;
   guardando?: boolean;
 }

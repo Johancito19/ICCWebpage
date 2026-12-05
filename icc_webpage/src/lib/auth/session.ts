@@ -1,7 +1,7 @@
 export const ADMIN_SESSION_COOKIE = "icc_admin_session";
 
-const SESSION_DURATION_SHORT_SEC = 60 * 60 * 8; // 8 horas
-const SESSION_DURATION_LONG_SEC = 60 * 60 * 24 * 7; // 7 días
+const SESSION_DURATION_SHORT_SEC = 60 * 60 * 8;
+const SESSION_DURATION_LONG_SEC = 60 * 60 * 24 * 7;
 
 export type RolAdmin = "COORDINADOR" | "EDITOR";
 
@@ -153,10 +153,6 @@ export async function verifySessionToken(
   }
 }
 
-/**
- * Evita ataques de Open Redirect: solo permite rutas internas bajo /admin
- * distintas de /admin/login.
- */
 export function sanitizeAdminRedirect(nextPath: string | null | undefined): string {
   if (!nextPath || typeof nextPath !== "string") return "/admin";
   const trimmed = nextPath.trim();

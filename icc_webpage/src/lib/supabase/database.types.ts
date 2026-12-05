@@ -1,10 +1,3 @@
-/**
- * Tipos de la base de datos de Supabase (escritos a mano según supabase/schema.sql).
- *
- * Cuando el proyecto esté conectado puedes regenerarlos automáticamente con:
- *   npx supabase gen types typescript --project-id <ID_PROYECTO> > src/lib/supabase/database.types.ts
- */
-
 export type Json =
   | string
   | number
@@ -18,17 +11,12 @@ export type EstadoUsuarioDb = "activo" | "pendiente" | "suspendido";
 export type EstadoPublicacionDb = "publicado" | "borrador";
 export type TamanoTarjetaDb = "principal" | "secundaria";
 
-/** Columnas que la base de datos llena sola. */
 type Auditoria = {
   created_at: string;
   updated_at: string;
   updated_by: string | null;
 };
 
-/**
- * Construye Row / Insert / Update al estilo de `supabase gen types`.
- * `Opcionales` son las columnas con valor por defecto o que aceptan null.
- */
 type Tabla<Row, Opcionales extends keyof Row> = {
   Row: Row;
   Insert: Omit<Row, Opcionales> & Partial<Pick<Row, Opcionales>>;
@@ -132,7 +120,6 @@ export type DocenteRow = Auditoria & {
   es_coordinacion: boolean;
   descripcion: string | null;
   horario: string | null;
-  /** Número con código de país, solo dígitos (ej. 50495000563). */
   whatsapp: string | null;
   periodo: string | null;
   destacado: boolean;

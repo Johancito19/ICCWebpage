@@ -1,7 +1,3 @@
-//   DATOS FICTICIOS: MÓDULOS ADMIN (Valeria)
-
-// 1. NOTICIAS Y EVENTOS
-
 export type EstadoContenidoAdmin = "publicado" | "borrador";
 
 export interface NoticiaAdmin {
@@ -131,8 +127,6 @@ export const EVENTOS_ADMIN: EventoAdmin[] = [
   },
 ];
 
-// 2. ÁREAS, LABORATORIOS Y ALIADOS
-
 export type EstadoModulo = "Publicado" | "Borrador";
 
 export type TamanoTarjetaArea = "Principal (Col 2x)" | "Secundaria";
@@ -215,14 +209,11 @@ export const ALIADOS_ADMIN_INICIALES: AliadoAdmin[] = [
   },
 ];
 
-// 3. USUARIOS Y ACCESOS
-
 export type RolUsuarioAdmin = "Coordinador" | "Editor";
 
 export type EstadoUsuarioAdmin = "Activo" | "Pendiente" | "Suspendido";
 
 export interface UsuarioAdmin {
-  /** UUID del usuario en Supabase (texto). */
   id: string;
   nombre: string;
   correo: string;

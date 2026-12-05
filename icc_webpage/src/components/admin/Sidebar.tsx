@@ -32,7 +32,6 @@ export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
 
   return (
     <aside className="adm-sidebar">
-      {/* Encabezado del Sidebar */}
       <div className="adm-sidebar-header">
         <div className="adm-logo-group">
           <img
@@ -52,7 +51,6 @@ export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
         </div>
       </div>
 
-      {/* Navegación principal */}
       <div className="adm-sidebar-section">
         <span className="adm-sidebar-label">GESTIÓN DE PÁGINA</span>
         <nav className="adm-nav">
@@ -168,7 +166,6 @@ export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
         </nav>
       </div>
 
-      {/* Pie del Sidebar: Perfil del usuario y Cerrar sesión */}
       <div className="adm-sidebar-footer">
         <div className="adm-user-card">
           <div className="adm-user-info">

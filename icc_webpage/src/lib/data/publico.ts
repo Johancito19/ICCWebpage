@@ -27,14 +27,6 @@ import {
   type PrincipioInstitucional,
 } from "@/data/interiores";
 
-/*
- * Capa de lectura del sitio público.
- *
- * Cada función lee de Supabase (solo lo publicado, por RLS). Si Supabase no
- * está configurado o la consulta falla, devuelve el contenido estático de
- * src/data para que el sitio nunca se quede en blanco.
- */
-
 async function conRespaldo<T>(
   nombre: string,
   respaldo: T,

@@ -1,4 +1,3 @@
-// Cifras ficticias de referencia hasta contar con datos oficiales de la facultad.
 export const indicadoresIcc = [
   { nombre: "Estudiantes", valor: "420+" },
   { nombre: "Docentes", valor: "24" },
@@ -81,7 +80,6 @@ export const noticiasBreves: NoticiaPublica[] = [
   },
 ];
 
-// Fechas y categorías de ejemplo tomadas del mockup.
 export const proximosEventos = [
   { titulo: "Un primer paso en código", fecha: "00/00/0000", tipo: "Taller" },
   { titulo: "Hablemos de tecnología", fecha: "00/00/0000", tipo: "Conversatorio" },

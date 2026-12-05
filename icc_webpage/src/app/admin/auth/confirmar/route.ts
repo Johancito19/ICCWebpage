@@ -12,16 +12,6 @@ const TIPOS_VALIDOS: ReadonlySet<string> = new Set([
   "email_change",
 ]);
 
-/**
- * Recibe los enlaces de los correos de Supabase (invitación y recuperación
- * de contraseña) y abre la sesión. Acepta los tres formatos posibles:
- *
- *  1. ?token_hash=…&type=…  → plantilla personalizada (supabase/README.md)
- *  2. ?code=…               → flujo PKCE
- *  3. #access_token=…       → plantilla por defecto de Supabase. El servidor
- *     no ve lo que va después de "#", así que se pasa a /admin/auth/continuar,
- *     que lo lee en el navegador (el navegador conserva el "#" al redirigir).
- */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");

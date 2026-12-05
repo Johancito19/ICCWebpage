@@ -58,11 +58,6 @@ function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-/**
- * Curva orgánica de explosión circular:
- * nace como un puntito definido en el centro, crece suavemente a círculo
- * y acelera de forma fluida hasta pintar toda la franja de esquina a esquina.
- */
 function explosionScale(t: number): number {
   const u = clamp01(t);
   if (u <= 0) return 0;
@@ -72,11 +67,6 @@ function explosionScale(t: number): number {
   return Math.min(1, radial);
 }
 
-/**
- * Curva mecánica estilo tambor Pachinko / 777:
- * acelera rápido al inicio, desacelera progresivamente mostrando los dígitos pasar
- * y cierra con un micro-rebote de encaje (detent overshoot) antes de fijarse.
- */
 function reelPosition(u: number, totalSteps: number): number {
   const t = clamp01(u);
   if (t <= 0) return 0;

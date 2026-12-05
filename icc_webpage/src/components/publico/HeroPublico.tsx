@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { HeroPublicoDatos } from "@/lib/data/publico";
+import { conBase } from "@/lib/imagenes";
 
-/** Divide el titular en dos líneas para la animación de entrada. */
 function dividirTitular(titular: string): [string, string] {
   const palabras = titular.trim().split(/\s+/);
   const corte = Math.ceil(palabras.length / 2);
@@ -16,7 +16,11 @@ export default function HeroPublico({ hero }: { hero: HeroPublicoDatos }) {
       <div
         className="pub-hero-bg"
         aria-hidden="true"
-        style={hero.imagenUrl ? { backgroundImage: `url("${encodeURI(hero.imagenUrl)}")` } : undefined}
+        style={{
+          backgroundImage: `url("${encodeURI(
+            conBase(hero.imagenUrl ?? "/img/publico/hero-icc.webp")
+          )}")`,
+        }}
       />
       <div className="pub-hero-scrim" aria-hidden="true" />
       <div className="pub-container pub-hero-content">

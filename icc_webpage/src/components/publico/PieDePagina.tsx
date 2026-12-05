@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
+import { conBase } from "@/lib/imagenes";
 
 const GMAIL_REGISTRO_URL = `https://mail.google.com/mail/?${new URLSearchParams({
   view: "cm",
@@ -88,7 +89,7 @@ export default function PieDePagina() {
           <div className="pub-footer-details">
             <div className="pub-footer-brand">
               <Image
-                src="/img/publico/escudo-icc-blanco.png"
+                src={conBase("/img/publico/escudo-icc-blanco.png")}
                 alt=""
                 width={88}
                 height={88}

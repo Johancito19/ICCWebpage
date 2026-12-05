@@ -1,6 +1,5 @@
 import { STORAGE_BUCKET, SUPABASE_URL } from "./config";
 
-/** URL pública de un archivo del bucket "portal" a partir de su ruta. */
 export function urlPublicaStorage(ruta: string): string {
   const limpia = ruta.replace(/^\/+/, "");
   return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${limpia}`;

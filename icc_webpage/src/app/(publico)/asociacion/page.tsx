@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
+import { conBase } from "@/lib/imagenes";
 import { obtenerJuntaAeicc } from "@/lib/data/publico";
 
-// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default async function AsociacionPage() {
         <div className="pub-container pub-editorial-split">
           <figure className="pub-editorial-figure">
             <Image
-              src="/img/publico/noticia-equipo.webp"
+              src={conBase("/img/publico/noticia-equipo.webp")}
               alt="Estudiantes colaboran con sus computadoras en jornadas de trabajo en equipo."
               width={588}
               height={420}

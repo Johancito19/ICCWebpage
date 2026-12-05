@@ -29,7 +29,6 @@ export default async function AdminLoginPage({
   const nextPath = sanitizeAdminRedirect(params.next);
   const sesionRequerida = params.motivo === "sesion";
 
-  // Si ya existe sesión verificada en servidor, redirigir directamente al panel.
   const session = await getAdminSession();
   if (session) {
     redirect(nextPath);
@@ -37,7 +36,6 @@ export default async function AdminLoginPage({
 
   return (
     <main className="adm-login-split">
-      {/* Columna izquierda: Identidad institucional sobria */}
       <section className="adm-login-brand">
         <div className="adm-login-brand-bg" aria-hidden="true" />
         <div className="adm-login-brand-scrim" aria-hidden="true" />
@@ -128,7 +126,6 @@ export default async function AdminLoginPage({
         </div>
       </section>
 
-      {/* Columna derecha: Tarjeta de inicio de sesión */}
       <section className="adm-login-panel">
         <AdminLoginForm
           nextPath={nextPath}
