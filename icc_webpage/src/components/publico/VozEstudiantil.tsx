@@ -1,5 +1,15 @@
 import TextoIluminado from "@/components/publico/TextoIluminado";
 
+const CORREO_DESTINO = "registroscj@unicah.edu";
+
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?${new URLSearchParams({
+  view: "cm",
+  fs: "1",
+  to: CORREO_DESTINO,
+  su: "Voz Estudiantil · Sugerencia ICC UNICAH",
+  body: "Hola, comparto mi opinión o propuesta para la facultad:\n\n",
+}).toString()}`;
+
 export default function VozEstudiantil() {
   return (
     <div className="pub-container pub-section">
@@ -14,8 +24,8 @@ export default function VozEstudiantil() {
             ]}
           />
           <p className="pub-voice-description">
-            Comparte tus opiniones, propuestas e ideas para la vida en la facultad. Este
-            espacio también te invita a participar de forma anónima.
+            Comparte tus opiniones, propuestas e ideas para la vida en la facultad. Tu
+            mensaje se enviará directamente al equipo de la carrera.
           </p>
         </div>
 
@@ -33,12 +43,17 @@ export default function VozEstudiantil() {
             <path d="M8 4h15a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H10l-6 5V8a4 4 0 0 1 4-4Z" />
             <path d="M14 26v3a3 3 0 0 0 3 3h13l6 5V19a3 3 0 0 0-3-3h-2" />
           </svg>
-          <p className="pub-voice-note">Con tu nombre o de forma anónima.</p>
+          <p className="pub-voice-note">Envía tu mensaje desde tu correo en Gmail.</p>
           <div className="pub-voice-cta">
-            <button className="btn-amarillo pub-voice-button" type="button">
+            <a
+              className="btn-amarillo pub-voice-button"
+              href={GMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Comparte tu idea
               <span className="pub-arrow" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
       </section>

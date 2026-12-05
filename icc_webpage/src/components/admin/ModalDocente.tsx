@@ -1,13 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { PerfilDocenteAdmin, TipoEstadoSeccion } from "@/data/admin-base";
 
 interface ModalDocenteProps {
   abierto: boolean;
   docenteEditar: PerfilDocenteAdmin | null;
   onCerrar: () => void;
-  onGuardar: (docente: PerfilDocenteAdmin) => void;
+  /**
+   * Recibe el docente, la foto elegida (si hay) y su texto alternativo.
+   * Si devuelve false el modal queda abierto. El padre monta el modal solo
+   * cuando está abierto.
+   */
+  onGuardar: (
+    docente: PerfilDocenteAdmin,
+    archivoFoto: File | null,
+    textoAlternativo: string
+  ) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 export default function ModalDocente({
@@ -15,35 +25,23 @@ export default function ModalDocente({
   docenteEditar,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalDocenteProps) {
-  const [nombreCargo, setNombreCargo] = useState("");
-  const [especialidad, setEspecialidad] = useState("");
-  const [tamanoTarjeta, setTamanoTarjeta] = useState("Secundaria");
-  const [estadoTexto, setEstadoTexto] = useState("Borrador");
-  const [nombreFoto, setNombreFoto] = useState("Ningún archivo seleccionado");
-  const [textoAlternativo, setTextoAlternativo] = useState("");
-
-  useEffect(() => {
-    if (docenteEditar) {
-      setNombreCargo(docenteEditar.nombreCargo);
-      setEspecialidad(docenteEditar.especialidadJornada);
-      setTamanoTarjeta(
-        docenteEditar.estadoTexto === "Destacada"
-          ? "Principal (Coordinación)"
-          : "Secundaria"
-      );
-      setEstadoTexto(docenteEditar.estadoTexto);
-      setNombreFoto("Fotografía institucional registrada");
-      setTextoAlternativo(docenteEditar.nombreCargo);
-    } else {
-      setNombreCargo("");
-      setEspecialidad("");
-      setTamanoTarjeta("Secundaria");
-      setEstadoTexto("Borrador");
-      setNombreFoto("Ningún archivo seleccionado");
-      setTextoAlternativo("");
-    }
-  }, [docenteEditar, abierto]);
+  const [nombreCargo, setNombreCargo] = useState(docenteEditar?.nombreCargo ?? "");
+  const [especialidad, setEspecialidad] = useState(
+    docenteEditar?.especialidadJornada ?? ""
+  );
+  const [tamanoTarjeta, setTamanoTarjeta] = useState(
+    docenteEditar?.estadoTexto === "Destacada" ? "Principal (Coordinación)" : "Secundaria"
+  );
+  const [estadoTexto, setEstadoTexto] = useState(docenteEditar?.estadoTexto ?? "Borrador");
+  const [nombreFoto, setNombreFoto] = useState(
+    docenteEditar ? "Fotografía institucional registrada" : "Ningún archivo seleccionado"
+  );
+  const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
+  const [textoAlternativo, setTextoAlternativo] = useState(
+    docenteEditar?.nombreCargo ?? ""
+  );
 
   if (!abierto) return null;
 
@@ -51,15 +49,17 @@ export default function ModalDocente({
     const archivo = e.target.files?.[0];
     if (archivo) {
       setNombreFoto(archivo.name);
+      setArchivoFoto(archivo);
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (guardando) return;
     const estadoTipo: TipoEstadoSeccion =
       estadoTexto === "Borrador" ? "neutral" : "publicado";
 
-    onGuardar({
+    const ok = await onGuardar({
       id: docenteEditar ? docenteEditar.id : `doc-${Date.now()}`,
       nombreCargo:
         nombreCargo.trim() || "Nuevo Docente ICC · Docente Tiempo Completo",
@@ -69,8 +69,8 @@ export default function ModalDocente({
       periodo: docenteEditar ? docenteEditar.periodo : "Nuevo · 2026",
       estadoTexto,
       estadoTipo,
-    });
-    onCerrar();
+    }, archivoFoto, textoAlternativo);
+    if (ok !== false) onCerrar();
   };
 
   return (
@@ -169,7 +169,7 @@ export default function ModalDocente({
               <div className="adm-file-upload-info">
                 <strong className="adm-file-upload-name">{nombreFoto}</strong>
                 <span className="adm-file-upload-hint">
-                  JPG o PNG · Máximo 5 MB
+                  JPG, PNG o WEBP · Máximo 10 MB
                 </span>
               </div>
 
@@ -177,7 +177,7 @@ export default function ModalDocente({
                 Subir fotografía
                 <input
                   type="file"
-                  accept="image/png, image/jpeg"
+                  accept="image/png, image/jpeg, image/webp"
                   onChange={handleSeleccionFoto}
                   className="adm-file-hidden"
                 />
@@ -215,8 +215,8 @@ export default function ModalDocente({
             >
               Cancelar
             </button>
-            <button type="submit" className="btn-amarillo adm-modal-btn">
-              {docenteEditar ? "Guardar cambios" : "Agregar docente"}
+            <button type="submit" className="btn-amarillo adm-modal-btn" disabled={guardando}>
+              {guardando ? "Guardando..." : docenteEditar ? "Guardar cambios" : "Agregar docente"}
             </button>
           </div>
         </form>

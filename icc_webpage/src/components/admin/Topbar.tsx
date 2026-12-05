@@ -47,6 +47,13 @@ const CONFIG_POR_RUTA: Record<string, TopbarConfig> = {
     textoBotonPrimario: "+ Agregar área",
     hrefBotonPrimario: "/admin/areas",
   },
+  "/admin/asociacion": {
+    breadcrumb: "ICC · UNICAH / VIDA ESTUDIANTIL",
+    titulo: "Gestión de Asociación Estudiantil (AEICC)",
+    placeholderBusqueda: "Buscar integrante o cargo...",
+    textoBotonPrimario: "+ Agregar Integrante",
+    hrefBotonPrimario: "/admin/asociacion?nuevo=1",
+  },
   "/admin/usuarios": {
     breadcrumb: "ICC · UNICAH / ADMINISTRACIÓN",
     titulo: "Usuarios y Accesos",
@@ -63,7 +70,6 @@ export default function Topbar() {
   return (
     <header className="adm-topbar">
       <div className="adm-topbar-left">
-        <span className="adm-topbar-breadcrumb">{config.breadcrumb}</span>
         <h1 className="adm-topbar-title">{config.titulo}</h1>
       </div>
 

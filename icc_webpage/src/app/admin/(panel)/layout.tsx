@@ -1,31 +1,27 @@
-"use client";
+import type { Metadata } from "next";
+import AdminShellClient from "@/components/admin/AdminShellClient";
+import { requireAdminSession } from "@/lib/auth/dal";
 
-import { useState } from "react";
-import Sidebar from "@/components/admin/Sidebar";
-import Topbar from "@/components/admin/Topbar";
-import ModalCerrarSesion from "@/components/admin/ModalCerrarSesion";
-import "@/styles/admin-base.css";
+export const metadata: Metadata = {
+  title: "Panel Administrativo · ICC UNICAH",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
-export default function AdminPanelLayout({
+export default async function AdminPanelLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [modalSalirAbierto, setModalSalirAbierto] = useState(false);
+  // Defensa en profundidad: verifica criptográficamente la cookie HttpOnly en servidor
+  // incluso si el proxy de red fuera omitido.
+  const session = await requireAdminSession();
 
   return (
-    <div className="adm-shell">
-      <Sidebar onAbrirModalSalir={() => setModalSalirAbierto(true)} />
-
-      <div className="adm-main">
-        <Topbar />
-        <div className="adm-content">{children}</div>
-      </div>
-
-      <ModalCerrarSesion
-        abierto={modalSalirAbierto}
-        onCerrar={() => setModalSalirAbierto(false)}
-      />
-    </div>
+    <AdminShellClient usuario={{ nombre: session.nombre, rol: session.rol }}>
+      {children}
+    </AdminShellClient>
   );
 }

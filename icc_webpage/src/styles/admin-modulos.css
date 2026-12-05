@@ -39,9 +39,10 @@
 .am-btn-secondary {
   border: 1px solid transparent;
   border-radius: 999px;
-  padding: 0.7rem 1.2rem;
+  padding: 0.52rem 1.1rem;
+  font-family: inherit;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
   white-space: nowrap;
@@ -138,11 +139,15 @@
 }
 
 .am-publicaciones-panel {
-  min-height: 500px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .am-agenda-panel {
-  min-height: 500px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .am-panel-header {
@@ -174,14 +179,14 @@
 
 .am-panel-header h2 {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: #061b55;
+  color: var(--color-primary-dark);
 }
 
 .am-order-label {
-  font-size: 0.65rem;
-  color: #9299a7;
+  font-size: 0.75rem;
+  color: #94a3b8;
   white-space: nowrap;
 }
 
@@ -189,6 +194,12 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  max-height: clamp(260px, calc(100svh - 260px), 540px);
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .am-publicacion-row {
@@ -225,25 +236,25 @@
 }
 
 .am-publicacion-info h3 {
-  font-size: 0.78rem;
-  color: #061b55;
-  margin: 0 0 0.3rem;
-  line-height: 1.4;
+  font-size: 0.88rem;
+  color: var(--color-primary-dark);
+  margin: 0 0 0.22rem;
+  line-height: 1.35;
   font-weight: 600;
 }
 
 .am-publicacion-info p {
-  font-size: 0.68rem;
-  color: #747d8c;
+  font-size: 0.76rem;
+  color: #6b7280;
   margin: 0;
   line-height: 1.4;
 }
 
 .am-publicacion-categoria {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 0.62rem;
-  color: #8b93a1;
+  margin-top: 0.3rem;
+  font-size: 0.73rem;
+  color: #94a3b8;
 }
 
 .am-publicacion-meta {
@@ -255,18 +266,18 @@
 }
 
 .am-date {
-  font-size: 0.62rem;
-  color: #8b93a1;
+  font-size: 0.75rem;
+  color: #94a3b8;
 }
 
 .am-status {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.35rem 0.55rem;
+  padding: 0.25rem 0.68rem;
   border-radius: 999px;
-  font-size: 0.65rem;
-  font-weight: 500;
+  font-size: 0.73rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -339,6 +350,12 @@
   flex-direction: column;
   gap: 0.65rem;
   margin-bottom: 1rem;
+  max-height: clamp(220px, calc(100svh - 330px), 460px);
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .am-agenda-card {
@@ -860,11 +877,12 @@
 
 .admm-tabs button {
   border: 1px solid #dce2ed;
-  border-radius: 22px;
-  padding: 9px 16px;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
   background: #ffffff;
-  color: #17264d;
-  font-size: 11px;
+  color: var(--color-primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -899,9 +917,9 @@
 
 .admm-panel-header h2 {
   margin: 0;
-  font-size: 13px;
-  color: #071b53;
-  font-weight: 500;
+  font-size: 0.98rem;
+  color: var(--color-primary-dark);
+  font-weight: 600;
 }
 
 .admm-area-grid {
@@ -1353,111 +1371,104 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 20px;
-}
-
-.uax-intro-line {
-  width: 18px;
-  height: 2px;
-  background: #ffb900;
-  margin-top: 8px;
-  flex-shrink: 0;
-}
-
-.uax-intro span {
-  font-size: 10px;
-  font-weight: 500;
+  margin-bottom: 1rem;
 }
 
 .uax-intro h2 {
-  font-size: 19px;
-  font-weight: 500;
-  margin: 5px 0;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin: 0 0 0.25rem;
 }
 
 .uax-intro p {
-  color: #777f8d;
-  font-size: 11px;
+  color: #6b7280;
+  font-size: 0.82rem;
   margin: 0;
 }
 
 .uax-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .uax-stat-card {
   background: white;
-  border: 1px solid #dfe4ed;
-  border-radius: 7px;
-  padding: 14px;
-  min-height: 102px;
+  border: 1px solid #edf1f5;
+  border-radius: 12px;
+  padding: 0.95rem 1.2rem;
 }
 
 .uax-stat-line {
   height: 2px;
   width: 100%;
-  background: #ffb900;
-  margin-bottom: 12px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  margin-bottom: 0.7rem;
 }
 
 .uax-stat-card h3 {
-  font-size: 25px;
+  font-size: 1.75rem;
   font-weight: 600;
-  color: #061b55;
-  margin: 0 0 4px;
+  line-height: 1.1;
+  color: var(--color-primary-dark);
+  margin: 0 0 0.3rem;
 }
 
 .uax-stat-card p {
-  font-size: 11px;
-  color: #343b48;
-  margin: 0 0 9px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 0.25rem;
 }
 
 .uax-stat-detail {
-  font-size: 9px;
-  color: #23936c;
+  font-size: 0.73rem;
+  color: var(--color-success);
 }
 
 .uax-table-card {
   background: white;
-  border: 1px solid #dfe4ed;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 14px;
+  border: 1px solid #edf1f5;
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1rem;
 }
 
 .uax-table-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 15px;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .uax-table-header h3 {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
   margin: 0;
 }
 
 .uax-filters {
   display: flex;
-  gap: 10px;
+  gap: 0.6rem;
   align-items: center;
 }
 
 .uax-filter-pill,
 .uax-filter-select {
-  border: 1px solid #e0e5ef;
+  border: 1px solid #dbe2ea;
   background: white;
-  border-radius: 25px;
+  border-radius: 999px;
   height: 34px;
-  padding: 0 14px;
-  color: #061b55;
-  font-size: 10px;
+  padding: 0 0.85rem;
+  color: var(--color-primary-dark);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .uax-filter-select {
@@ -1465,7 +1476,11 @@
 }
 
 .uax-table-scroll {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: clamp(220px, calc(100svh - 420px), 420px);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .uax-table {
@@ -1479,70 +1494,80 @@
 }
 
 .uax-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f6f8fb;
   text-align: left;
-  padding: 10px 8px;
-  font-size: 9px;
-  font-weight: 500;
-  color: #061b55;
-  border: 1px solid #e1e5ed;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-primary-dark);
+  border-bottom: 1px solid #e5e9f0;
 }
 
 .uax-table td {
-  padding: 9px 8px;
-  font-size: 10px;
-  color: #061b55;
-  border-bottom: 1px solid #f0f1f4;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--color-primary-dark);
+  border-bottom: 1px solid #f0f2f6;
 }
 
 .uax-user-name {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-weight: 500;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
 .uax-user-email {
-  color: #8a8f99;
-  font-size: 9px;
-  margin-top: 3px;
+  color: #6b7280;
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
 }
 
 .uax-you-tag {
-  color: #888;
-  font-size: 9px;
+  color: #6b7280;
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
 .uax-last-access {
-  color: #777f8d !important;
+  color: #6b7280 !important;
+  font-size: 0.75rem !important;
 }
 
 .uax-own-account {
-  color: #7f8590;
-  font-size: 9px;
+  color: #6b7280;
+  font-size: 0.75rem;
 }
 
 .uax-action-btn {
   background: white;
-  border: 1px solid #dce2ed;
-  border-radius: 25px;
-  padding: 8px 15px;
-  font-size: 10px;
-  color: #061b55;
+  border: 1px solid #dbe2ea;
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 0.15s;
 }
 
 .uax-action-btn:hover {
-  background: #f4f6fa;
+  background: #f8fafc;
 }
 
 .uax-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  border-radius: 20px;
-  padding: 5px 9px;
-  font-size: 9px;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.68rem;
+  font-size: 0.73rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 

@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface ModalReemplazarFotoProps {
   abierto: boolean;
   nombreNoticia: string;
   fotografiaActual: string;
   onCerrar: () => void;
-  onGuardar: (nombreArchivo: string) => void;
+  /** Recibe el archivo elegido. Si devuelve false, el modal queda abierto. */
+  onGuardar: (archivo: File) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 export default function ModalReemplazarFoto({
@@ -16,25 +18,21 @@ export default function ModalReemplazarFoto({
   fotografiaActual,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalReemplazarFotoProps) {
-  const [archivo, setArchivo] = useState("");
-
-  useEffect(() => {
-    if (abierto) {
-      setArchivo("");
-    }
-  }, [abierto]);
+  // El padre monta el modal solo cuando está abierto, así empieza vacío.
+  const [archivo, setArchivo] = useState<File | null>(null);
 
   if (!abierto) return null;
 
-  const guardar = () => {
+  const guardar = async () => {
     if (!archivo) {
       alert("Selecciona una fotografía.");
       return;
     }
 
-    onGuardar(archivo);
-    onCerrar();
+    const ok = await onGuardar(archivo);
+    if (ok !== false) onCerrar();
   };
 
   return (
@@ -66,14 +64,14 @@ export default function ModalReemplazarFoto({
           <div className="am-upload-box am-upload-large">
             <div className="am-upload-icon">↑</div>
             <strong>Arrastra la fotografía aquí</strong>
-            <small>JPG o PNG · Máximo 5 MB</small>
+            <small>JPG, PNG o WEBP · Máximo 10 MB</small>
 
             <label className="am-upload-button">
               Seleccionar fotografía
               <input
                 type="file"
-                accept="image/png,image/jpeg"
-                onChange={(e) => setArchivo(e.target.files?.[0]?.name || "")}
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
               />
             </label>
           </div>
@@ -88,7 +86,7 @@ export default function ModalReemplazarFoto({
           {archivo && (
             <div className="am-selected-file">
               <strong>Nuevo archivo seleccionado:</strong>
-              <span>{archivo}</span>
+              <span>{archivo.name}</span>
             </div>
           )}
         </div>
@@ -102,8 +100,13 @@ export default function ModalReemplazarFoto({
             Cancelar
           </button>
 
-          <button type="button" className="am-btn-primary" onClick={guardar}>
-            Guardar fotografía
+          <button
+            type="button"
+            className="am-btn-primary"
+            onClick={() => void guardar()}
+            disabled={guardando}
+          >
+            {guardando ? "Guardando..." : "Guardar fotografía"}
           </button>
         </div>
       </div>

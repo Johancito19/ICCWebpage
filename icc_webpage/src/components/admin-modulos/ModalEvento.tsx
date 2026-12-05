@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { EventoAdmin, EstadoContenidoAdmin } from "@/data/admin-modulos";
 
 interface ModalEventoProps {
   abierto: boolean;
   eventoEditar: EventoAdmin | null;
   onCerrar: () => void;
-  onGuardar: (evento: EventoAdmin) => void;
+  /** Si devuelve false (error al guardar) el modal queda abierto. */
+  onGuardar: (evento: EventoAdmin) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 const ESTADO_INICIAL: EventoAdmin = {
@@ -50,20 +52,14 @@ export default function ModalEvento({
   eventoEditar,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalEventoProps) {
-  const [formulario, setFormulario] = useState<EventoAdmin>(ESTADO_INICIAL);
-
-  useEffect(() => {
-    if (!abierto) return;
-    if (eventoEditar) {
-      setFormulario({
-        ...eventoEditar,
-        fecha: aFormatoInputDate(eventoEditar.fecha),
-      });
-    } else {
-      setFormulario(ESTADO_INICIAL);
-    }
-  }, [abierto, eventoEditar]);
+  // El padre monta el modal solo cuando está abierto: el estado inicial se toma aquí.
+  const [formulario, setFormulario] = useState<EventoAdmin>(() =>
+    eventoEditar
+      ? { ...eventoEditar, fecha: aFormatoInputDate(eventoEditar.fecha) }
+      : ESTADO_INICIAL
+  );
 
   if (!abierto) return null;
 
@@ -74,7 +70,8 @@ export default function ModalEvento({
     }));
   };
 
-  const guardarEvento = (estado: EstadoContenidoAdmin) => {
+  const guardarEvento = async (estado: EstadoContenidoAdmin) => {
+    if (guardando) return;
     if (
       !formulario.nombre.trim() ||
       !formulario.tipo.trim() ||
@@ -95,8 +92,8 @@ export default function ModalEvento({
       estado,
     };
 
-    onGuardar(eventoGuardado);
-    onCerrar();
+    const ok = await onGuardar(eventoGuardado);
+    if (ok !== false) onCerrar();
   };
 
   return (
@@ -134,7 +131,7 @@ export default function ModalEvento({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            guardarEvento("publicado");
+            void guardarEvento("publicado");
           }}
         >
           <div className="am-form-body">
@@ -276,13 +273,18 @@ export default function ModalEvento({
             <button
               type="button"
               className="am-btn-secondary"
-              onClick={() => guardarEvento("borrador")}
+              onClick={() => void guardarEvento("borrador")}
+              disabled={guardando}
             >
               Guardar borrador
             </button>
 
-            <button type="submit" className="am-btn-primary">
-              {eventoEditar ? "Guardar cambios" : "Publicar evento"}
+            <button type="submit" className="am-btn-primary" disabled={guardando}>
+              {guardando
+                ? "Guardando..."
+                : eventoEditar
+                  ? "Guardar cambios"
+                  : "Publicar evento"}
             </button>
           </div>
         </form>

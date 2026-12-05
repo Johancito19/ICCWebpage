@@ -1,28 +1,95 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import type { MouseEvent } from "react";
 import MenuMovil from "@/components/publico/MenuMovil";
 
 const navigation = [
   { label: "Inicio", href: "/" },
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "Académico", href: "#areas" },
-  { label: "Vida estudiantil", href: "#actualidad" },
-  { label: "Vinculación", href: "#vinculacion" },
-  { label: "Docentes", href: null },
-  { label: "Contacto", href: null },
-];
+  { label: "Nosotros", href: "/nosotros" },
+  { label: "Académico", href: "/academico" },
+  { label: "Docentes", href: "/docentes" },
+  { label: "Asociación", href: "/asociacion" },
+  { label: "Voz Estudiantil", href: "/#voz-estudiantil" },
+] as const;
 
 export default function EncabezadoPublico() {
+  const pathname = usePathname();
+  const prevPathname = useRef(pathname);
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    const changedRoute = prevPathname.current !== pathname;
+    prevPathname.current = pathname;
+
+    if (hash) {
+      let raf1 = 0;
+      let raf2 = 0;
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          document.getElementById(hash)?.scrollIntoView({
+            behavior: changedRoute ? "smooth" : "instant",
+            block: "start",
+          });
+        });
+      });
+
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
+    }
+
+    if (changedRoute) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
+  function isCurrent(href: string) {
+    if (href.includes("#")) return false;
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
+  function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (href.includes("#")) {
+      const [basePath, hash] = href.split("#");
+      const targetPath = basePath || "/";
+      if (pathname === targetPath && hash) {
+        const target = document.getElementById(hash);
+        if (target) {
+          event.preventDefault();
+          const url = targetPath === "/" ? `/#${hash}` : `${targetPath}#${hash}`;
+          window.history.pushState(null, "", url);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      return;
+    }
+
+    if (isCurrent(href)) {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }
+
   return (
     <header className="pub-header">
       <div className="pub-container pub-header-row">
-        <Link className="pub-brand" href="/" aria-label="ICC · UNICAH, ir al inicio">
+        <Link
+          className="pub-brand"
+          href="/"
+          aria-label="ICC · UNICAH, ir al inicio"
+          onClick={(event) => handleNavClick(event, "/")}
+        >
           <Image
             className="pub-brand-emblem"
             src="/img/publico/emblema-unicah.svg"
             alt=""
-            width={64}
-            height={64}
+            width={44}
+            height={44}
             loading="eager"
             unoptimized
           />
@@ -36,29 +103,29 @@ export default function EncabezadoPublico() {
           <ul className="pub-navigation-list">
             {navigation.map(({ label, href }) => (
               <li key={label}>
-                {href ? (
-                  <Link
-                    className="pub-navigation-link"
-                    href={href}
-                    aria-current={href === "/" ? "page" : undefined}
-                  >
-                    {label}
-                  </Link>
-                ) : (
-                  <button className="pub-navigation-link" type="button">
-                    {label}
-                  </button>
-                )}
+                <Link
+                  className="pub-navigation-link"
+                  href={href}
+                  scroll={!href.includes("#")}
+                  aria-current={isCurrent(href) ? "page" : undefined}
+                  onClick={(event) => handleNavClick(event, href)}
+                >
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="pub-header-actions">
-          <button className="btn-amarillo pub-admissions" type="button">
+          <a
+            className="btn-amarillo pub-admissions"
+            href="https://registro.app.unicah.net/#/registrarcuenta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Admisiones
-            <span className="pub-arrow" aria-hidden="true" />
-          </button>
+          </a>
           <MenuMovil navigation={navigation} />
         </div>
       </div>

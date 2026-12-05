@@ -7,7 +7,9 @@ interface ModalReemplazarFotoProps {
   abierto: boolean;
   fotoActual: DatosFotografiaPortada;
   onCerrar: () => void;
-  onGuardar: (nuevaFoto: DatosFotografiaPortada) => void;
+  /** Recibe los datos y el archivo elegido (si se eligió uno). */
+  onGuardar: (nuevaFoto: DatosFotografiaPortada, archivo: File | null) => void;
+  guardando?: boolean;
 }
 
 export default function ModalReemplazarFoto({
@@ -15,27 +17,32 @@ export default function ModalReemplazarFoto({
   fotoActual,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalReemplazarFotoProps) {
   const [nombreArchivo, setNombreArchivo] = useState(fotoActual.nombreArchivo);
+  const [archivo, setArchivo] = useState<File | null>(null);
   const [textoAlternativo, setTextoAlternativo] = useState("");
 
   if (!abierto) return null;
 
   const handleSeleccionArchivo = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const archivo = e.target.files?.[0];
-    if (archivo) {
-      setNombreArchivo(archivo.name);
+    const seleccionado = e.target.files?.[0];
+    if (seleccionado) {
+      setArchivo(seleccionado);
+      setNombreArchivo(seleccionado.name);
     }
   };
 
   const handleGuardar = (e: React.FormEvent) => {
     e.preventDefault();
-    onGuardar({
-      nombreArchivo,
-      dimensiones: fotoActual.dimensiones,
-      textoAlternativo: textoAlternativo.trim() || fotoActual.textoAlternativo,
-    });
-    onCerrar();
+    onGuardar(
+      {
+        nombreArchivo,
+        dimensiones: fotoActual.dimensiones,
+        textoAlternativo: textoAlternativo.trim() || fotoActual.textoAlternativo,
+      },
+      archivo
+    );
   };
 
   return (
@@ -114,7 +121,7 @@ export default function ModalReemplazarFoto({
               Arrastra tu nueva fotografía aquí
             </strong>
             <span className="adm-dropzone-hint">
-              JPG o PNG · Máximo 5 MB
+              JPG, PNG o WEBP · Máximo 10 MB
               <br />
               Recomendado: 1440 × 800 px
             </span>
@@ -123,7 +130,7 @@ export default function ModalReemplazarFoto({
               Seleccionar fotografía
               <input
                 type="file"
-                accept="image/png, image/jpeg"
+                accept="image/png, image/jpeg, image/webp"
                 onChange={handleSeleccionArchivo}
                 className="adm-file-hidden"
               />
@@ -159,8 +166,12 @@ export default function ModalReemplazarFoto({
             >
               Cancelar
             </button>
-            <button type="submit" className="btn-amarillo adm-modal-btn">
-              Guardar fotografía
+            <button
+              type="submit"
+              className="btn-amarillo adm-modal-btn"
+              disabled={guardando}
+            >
+              {guardando ? "Guardando..." : "Guardar fotografía"}
             </button>
           </div>
         </form>

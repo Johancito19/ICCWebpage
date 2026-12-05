@@ -1,11 +1,53 @@
+"use client";
+
 import Image from "next/image";
-import FotoRevelada from "@/components/publico/FotoRevelada";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 export default function QuienesSomos() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.88) {
+      return;
+    }
+
+    section.classList.add("pub-about-armed");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          section.classList.add("is-visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16 }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      section.classList.remove("pub-about-armed", "is-visible");
+    };
+  }, []);
+
   return (
-    <section className="pub-section" id="nosotros" aria-labelledby="nosotros-titulo">
+    <section
+      ref={sectionRef}
+      className="pub-section pub-about-section"
+      id="nosotros"
+      aria-labelledby="nosotros-titulo"
+    >
       <div className="pub-container pub-about">
-        <FotoRevelada className="pub-about-figure">
+        <figure className="pub-about-figure">
           <picture>
             <source
               media="(width < 40rem)"
@@ -27,7 +69,7 @@ export default function QuienesSomos() {
               unoptimized
             />
           </picture>
-        </FotoRevelada>
+        </figure>
 
         <div className="pub-about-copy">
           <h2 className="pub-section-title" id="nosotros-titulo">
@@ -42,10 +84,10 @@ export default function QuienesSomos() {
             dolor sit amet.
           </p>
 
-          <button className="pub-about-link" type="button">
+          <Link className="pub-about-link" href="/nosotros">
             Conoce nuestra facultad
             <span className="pub-arrow" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

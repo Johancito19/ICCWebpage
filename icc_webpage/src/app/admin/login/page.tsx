@@ -1,169 +1,143 @@
-"use client";
-
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import AdminLoginForm from "@/components/admin/AdminLoginForm";
+import { getAdminSession } from "@/lib/auth/dal";
+import { sanitizeAdminRedirect } from "@/lib/auth/session";
 import "@/styles/admin-base.css";
 
-export default function AdminLoginPage() {
-  const router = useRouter();
-  const [correo, setCorreo] = useState("");
-  const [password, setPassword] = useState("");
-  const [mantenerSesion, setMantenerSesion] = useState(true);
-  const [error, setError] = useState(false);
+export const metadata: Metadata = {
+  title: "Acceso administrativo · ICC UNICAH",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (
-      !correo.trim() ||
-      !password.trim() ||
-      correo.includes("invalido") ||
-      password.length < 7
-    ) {
-      setError(true);
-      return;
-    }
-    setError(false);
-    router.push("/admin");
-  };
+interface AdminLoginPageProps {
+  searchParams: Promise<{
+    next?: string;
+    motivo?: string;
+  }>;
+}
 
-  const handleReset = () => {
-    setCorreo("");
-    setPassword("");
-    setError(false);
-  };
+export default async function AdminLoginPage({
+  searchParams,
+}: AdminLoginPageProps) {
+  const params = await searchParams;
+  const nextPath = sanitizeAdminRedirect(params.next);
+  const sesionRequerida = params.motivo === "sesion";
+
+  // Si ya existe sesión verificada en servidor, redirigir directamente al panel.
+  const session = await getAdminSession();
+  if (session) {
+    redirect(nextPath);
+  }
 
   return (
     <main className="adm-login-split">
-      {/* Columna izquierda: Identidad institucional */}
+      {/* Columna izquierda: Identidad institucional sobria */}
       <section className="adm-login-brand">
-        <div className="adm-brand-top">
-          <div className="adm-logo-group adm-logo-group-lg">
-            <img
-              src="/img/shared/logo-icc.png"
-              alt="Logo Facultad de Ingeniería en Ciencias de la Computación"
-              className="adm-logo-img adm-logo-icc-lg"
+        <div className="adm-login-brand-bg" aria-hidden="true" />
+        <div className="adm-login-brand-scrim" aria-hidden="true" />
+
+        <div className="adm-login-brand-inner">
+          <Link href="/" className="adm-login-back-mobile">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 12H5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="m11 6-6 6 6 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>Volver al portal</span>
+          </Link>
+
+          <div className="adm-brand-top">
+            <Image
+              src="/img/publico/emblema-unicah-blanco.svg"
+              alt="Emblema oficial UNICAH"
+              width={46}
+              height={46}
+              priority
+              className="adm-brand-emblem-svg"
             />
-            <img
-              src="/img/shared/logo-unicahFA.png"
-              alt="Escudo UNICAH"
-              className="adm-logo-img adm-logo-unicah-lg"
-            />
+            <span className="adm-brand-divider" aria-hidden="true" />
+            <div className="adm-brand-text">
+              <span className="adm-brand-title">ICC / UNICAH</span>
+              <span className="adm-brand-subtitle">
+                Facultad de Ingeniería en Ciencias de la Computación
+              </span>
+              <span className="adm-brand-subtitle-mobile">
+                Panel Administrativo
+              </span>
+            </div>
           </div>
-          <div className="adm-brand-text">
-            <span className="adm-brand-title">ICC / UNICAH</span>
-            <span className="adm-brand-subtitle">
-              FACULTAD DE INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN
-            </span>
-          </div>
-        </div>
 
-        <div className="adm-brand-hero">
-          <span className="adm-tag-amber">PORTAL ADMINISTRATIVO</span>
-          <h1 className="adm-brand-heading">
-            Gestiona el contenido oficial de ICC · UNICAH
-          </h1>
-          <p className="adm-brand-desc">
-            Actualiza titulares del sitio, cifras clave, noticias académicas,
-            agenda de eventos, usuarios, accesos y aliados de vinculación desde
-            un solo lugar.
-          </p>
-          <ul className="adm-brand-list">
-            <li>· Edición en tiempo real sincronizada con la web pública</li>
-            <li>· Control de accesos por rol: Coordinador y Editor</li>
-          </ul>
-        </div>
-
-        <footer className="adm-brand-footer">
-          Universidad Católica de Honduras · Acceso exclusivo para personal autorizado
-        </footer>
-      </section>
-
-      {/* Columna derecha: Tarjeta de autenticación */}
-      <section className="adm-login-panel">
-        <div className="tarjeta adm-login-card">
-          <div className="adm-login-header">
-            <span className="etiqueta-seccion">AUTENTICACIÓN</span>
-            <h2 className="adm-login-title">Iniciar sesión en el panel</h2>
-            <p className="adm-login-subtitle">
-              Ingresa tus credenciales institucionales para administrar la página de ICC.
+          <div className="adm-brand-hero">
+            <h1 className="adm-brand-heading">Acceso administrativo</h1>
+            <p className="adm-brand-desc">
+              Entorno restringido para personal autorizado de la Facultad de
+              Ingeniería en Ciencias de la Computación.
             </p>
           </div>
 
-          {error && (
-            <div className="adm-error-box" role="alert">
-              <strong className="adm-error-title">ERROR DE VALIDACIÓN</strong>
-              <p className="adm-error-msg">
-                Usuario o contraseña incorrectos. Verifica tus datos e intenta nuevamente.
-              </p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="adm-login-form">
-            <div className="adm-form-group">
-              <label htmlFor="correo" className="adm-label">
-                Ingresar Usuario o Correo Institucional
-              </label>
-              <input
-                id="correo"
-                type="email"
-                className="input-base adm-login-input"
-                placeholder={
-                  error ? "usuario_invalido@unicah.edu" : "josue.mata@unicah.edu"
-                }
-                value={correo}
-                onChange={(e) => setCorreo(e.target.value)}
-              />
-            </div>
-
-            <div className="adm-form-group">
-              <label htmlFor="password" className="adm-label">
-                Ingresar Contraseña
-              </label>
-              <input
-                id="password"
-                type="password"
-                className="input-base adm-login-input"
-                placeholder={error ? "••••••" : "•••••••••••"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-
-            <div className="adm-login-row">
-              <label className="adm-checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={mantenerSesion}
-                  onChange={(e) => setMantenerSesion(e.target.checked)}
-                  className="adm-checkbox"
+          <footer className="adm-brand-footer">
+            <Link href="/" className="adm-login-back-link">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 12H5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-                <span>Mantener sesión iniciada</span>
-              </label>
-
-              <button
-                type="button"
-                className="adm-forgot-link"
-                onClick={() => setError((prev) => !prev)}
-              >
-                ¿Olvidaste tu clave?
-              </button>
-            </div>
-
-            <button type="submit" className="btn-amarillo adm-btn-full">
-              Ingresar al Panel
-            </button>
-
-            {error && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="adm-btn-secondary adm-btn-full"
-              >
-                Limpiar y reintentar
-              </button>
-            )}
-          </form>
+                <path
+                  d="m11 6-6 6 6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Volver al portal público</span>
+            </Link>
+          </footer>
         </div>
+      </section>
+
+      {/* Columna derecha: Tarjeta de inicio de sesión */}
+      <section className="adm-login-panel">
+        <AdminLoginForm
+          nextPath={nextPath}
+          sesionRequerida={sesionRequerida}
+          enlaceInvalido={params.motivo === "enlace"}
+        />
+        <p className="adm-login-mobile-footer">
+          UNICAH · Acceso exclusivo para personal autorizado
+        </p>
       </section>
     </main>
   );

@@ -1,37 +1,49 @@
 import AccesosRapidos from "@/components/publico/AccesosRapidos";
 import ActualidadIcc from "@/components/publico/ActualidadIcc";
-import EncabezadoPublico from "@/components/publico/EncabezadoPublico";
 import GaleriaAreas from "@/components/publico/GaleriaAreas";
 import HeroPublico from "@/components/publico/HeroPublico";
 import PerspectivaIcc from "@/components/publico/PerspectivaIcc";
-import PieDePagina from "@/components/publico/PieDePagina";
 import QuienesSomos from "@/components/publico/QuienesSomos";
 import Vinculacion from "@/components/publico/Vinculacion";
 import VozEstudiantil from "@/components/publico/VozEstudiantil";
-import "@/styles/publico.css";
+import {
+  obtenerActualidad,
+  obtenerAliados,
+  obtenerAreasHome,
+  obtenerHero,
+  obtenerIndicadores,
+} from "@/lib/data/publico";
 
-export default function HomePublico() {
+// Respaldo: la página se regenera como máximo cada 5 minutos. Los cambios
+// hechos desde el panel la regeneran de inmediato (revalidatePath).
+export const revalidate = 300;
+
+export default async function HomePublico() {
+  const [hero, indicadores, areas, actualidad, aliados] = await Promise.all([
+    obtenerHero(),
+    obtenerIndicadores(),
+    obtenerAreasHome(),
+    obtenerActualidad(),
+    obtenerAliados(),
+  ]);
+
   return (
-    <div className="pub-home">
-      <EncabezadoPublico />
-      <main>
-        <HeroPublico />
+    <>
+      <HeroPublico hero={hero} />
 
-        <AccesosRapidos />
+      <AccesosRapidos />
 
-        <QuienesSomos />
+      <QuienesSomos />
 
-        <PerspectivaIcc />
+      <PerspectivaIcc items={indicadores} />
 
-        <GaleriaAreas />
+      <GaleriaAreas areas={areas} />
 
-        <ActualidadIcc />
+      <ActualidadIcc actualidad={actualidad} />
 
-        <VozEstudiantil />
+      <VozEstudiantil />
 
-        <Vinculacion />
-      </main>
-      <PieDePagina />
-    </div>
+      <Vinculacion aliados={aliados} />
+    </>
   );
 }

@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { areasEspecializacion } from "@/data/publico";
+import Link from "next/link";
+import type { AreaHome } from "@/lib/data/publico";
+import { fuentesImagen } from "@/lib/imagenes";
 
-export default function GaleriaAreas() {
+export default function GaleriaAreas({ areas }: { areas: AreaHome[] }) {
   return (
     <section className="pub-section pub-areas" id="areas" aria-labelledby="areas-titulo">
       <div className="pub-container">
@@ -14,27 +16,27 @@ export default function GaleriaAreas() {
         </div>
 
         <ul className="pub-areas-grid" id="galeria-areas">
-          {areasEspecializacion.map(({ titulo, alt, archivo, ancho, alto, anchoTablet }) => {
-            const source = `/img/publico/${archivo}`;
+          {areas.map(({ id, ancla, titulo, alt, imagen, ancho, alto, anchoTablet }) => {
+            const fuentes = fuentesImagen(imagen);
 
             return (
-              <li className="pub-area-card" key={archivo}>
+              <li className="pub-area-card" key={id}>
                 <figure>
                   <picture>
                     <source
                       media="(width < 40rem)"
-                      srcSet={`${source}-movil.webp`}
+                      srcSet={fuentes.movil}
                       width={346}
                       height={316}
                     />
                     <source
                       media="(width < 64rem)"
-                      srcSet={`${source}-tablet.webp`}
+                      srcSet={fuentes.tablet}
                       width={anchoTablet}
                       height={alto}
                     />
                     <Image
-                      src={`${source}.webp`}
+                      src={fuentes.escritorio}
                       alt={alt}
                       width={ancho}
                       height={alto}
@@ -44,10 +46,14 @@ export default function GaleriaAreas() {
                 </figure>
 
                 <h3 className="pub-area-card-title">
-                  <button className="pub-area-card-link" type="button">
+                  <Link
+                    className="pub-area-card-link"
+                    href={`/academico#${ancla}`}
+                    scroll={false}
+                  >
                     {titulo}
                     <span className="pub-arrow" aria-hidden="true" />
-                  </button>
+                  </Link>
                 </h3>
               </li>
             );

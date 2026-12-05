@@ -7,7 +7,12 @@ interface ModalPlanEstudioProps {
   abierto: boolean;
   planActual: DocumentoPlanEstudios;
   onCerrar: () => void;
-  onGuardar: (nuevoPlan: DocumentoPlanEstudios) => void;
+  /** Recibe el plan y el PDF elegido. Si devuelve false el modal queda abierto. */
+  onGuardar: (
+    nuevoPlan: DocumentoPlanEstudios,
+    archivo: File | null
+  ) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 export default function ModalPlanEstudio({
@@ -15,28 +20,33 @@ export default function ModalPlanEstudio({
   planActual,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalPlanEstudioProps) {
   const [nombreDocumento, setNombreDocumento] = useState("");
   const [nombreArchivo, setNombreArchivo] = useState(planActual.nombreArchivo);
+  const [archivo, setArchivo] = useState<File | null>(null);
 
   if (!abierto) return null;
 
   const handleSeleccionArchivo = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const archivo = e.target.files?.[0];
-    if (archivo) {
-      setNombreArchivo(archivo.name);
+    const seleccionado = e.target.files?.[0];
+    if (seleccionado) {
+      setNombreArchivo(seleccionado.name);
+      setArchivo(seleccionado);
     }
   };
 
-  const handleGuardar = (e: React.FormEvent) => {
+  const handleGuardar = async (e: React.FormEvent) => {
     e.preventDefault();
-    onGuardar({
+    if (guardando) return;
+    const ok = await onGuardar({
       etiqueta: planActual.etiqueta,
       nombreArchivo: nombreDocumento.trim()
         ? `${nombreDocumento.trim()}.pdf`
         : nombreArchivo,
       detalle: planActual.detalle,
-    });
+    }, archivo);
+    if (ok === false) return;
     setNombreDocumento("");
     onCerrar();
   };
@@ -97,7 +107,7 @@ export default function ModalPlanEstudio({
             </svg>
             <strong className="adm-dropzone-title">Arrastra el archivo</strong>
             <span className="adm-dropzone-hint">
-              Archivo PDF · Máximo 5-10 MB
+              Archivo PDF · Máximo 10 MB
             </span>
 
             <label className="adm-btn-secondary adm-dropzone-btn">
@@ -109,6 +119,9 @@ export default function ModalPlanEstudio({
                 className="adm-file-hidden"
               />
             </label>
+            {archivo && (
+              <span className="adm-dropzone-hint">Seleccionado: {archivo.name}</span>
+            )}
           </div>
 
           <div className="adm-modal-photo-footer">
@@ -119,8 +132,8 @@ export default function ModalPlanEstudio({
             >
               Cancelar
             </button>
-            <button type="submit" className="btn-amarillo adm-modal-btn">
-              Guardar cambios
+            <button type="submit" className="btn-amarillo adm-modal-btn" disabled={guardando}>
+              {guardando ? "Guardando..." : "Guardar cambios"}
             </button>
           </div>
         </form>

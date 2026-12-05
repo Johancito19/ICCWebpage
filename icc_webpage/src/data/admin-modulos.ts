@@ -1,4 +1,4 @@
-﻿//   DATOS FICTICIOS: MÓDULOS ADMIN (Valeria)
+//   DATOS FICTICIOS: MÓDULOS ADMIN (Valeria)
 
 // 1. NOTICIAS Y EVENTOS
 
@@ -222,7 +222,8 @@ export type RolUsuarioAdmin = "Coordinador" | "Editor";
 export type EstadoUsuarioAdmin = "Activo" | "Pendiente" | "Suspendido";
 
 export interface UsuarioAdmin {
-  id: number;
+  /** UUID del usuario en Supabase (texto). */
+  id: string;
   nombre: string;
   correo: string;
   rol: RolUsuarioAdmin;
@@ -232,7 +233,7 @@ export interface UsuarioAdmin {
 
 export const USUARIOS_ADMIN_INICIALES: UsuarioAdmin[] = [
   {
-    id: 1,
+    id: "1",
     nombre: "Josué Daniel Mata",
     correo: "josue.mata@unicah.edu",
     rol: "Coordinador",
@@ -240,7 +241,7 @@ export const USUARIOS_ADMIN_INICIALES: UsuarioAdmin[] = [
     ultimoAcceso: "Hoy, 14:20",
   },
   {
-    id: 2,
+    id: "2",
     nombre: "María José López",
     correo: "maria.lopez@unicah.edu",
     rol: "Editor",
@@ -248,7 +249,7 @@ export const USUARIOS_ADMIN_INICIALES: UsuarioAdmin[] = [
     ultimoAcceso: "Hoy, 09:45",
   },
   {
-    id: 3,
+    id: "3",
     nombre: "Carlos Mejía",
     correo: "carlos.mejia@unicah.edu",
     rol: "Editor",
@@ -256,7 +257,7 @@ export const USUARIOS_ADMIN_INICIALES: UsuarioAdmin[] = [
     ultimoAcceso: "Sin acceso aún",
   },
   {
-    id: 4,
+    id: "4",
     nombre: "Ana Rodríguez",
     correo: "ana.rodriguez@unicah.edu",
     rol: "Editor",

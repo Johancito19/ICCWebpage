@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NoticiaAdmin, EstadoContenidoAdmin } from "@/data/admin-modulos";
 
 interface ModalNoticiaProps {
   abierto: boolean;
   noticiaEditar: NoticiaAdmin | null;
   onCerrar: () => void;
-  onGuardar: (noticia: NoticiaAdmin) => void;
+  /**
+   * Recibe la noticia y la foto elegida (si hay). Si devuelve false
+   * (error al guardar) el modal queda abierto para corregir.
+   * El padre debe montar el modal solo cuando está abierto.
+   */
+  onGuardar: (noticia: NoticiaAdmin, archivoFoto: File | null) => void | boolean | Promise<boolean>;
+  guardando?: boolean;
 }
 
 const ESTADO_INICIAL: NoticiaAdmin = {
@@ -50,20 +56,17 @@ export default function ModalNoticia({
   noticiaEditar,
   onCerrar,
   onGuardar,
+  guardando = false,
 }: ModalNoticiaProps) {
-  const [formulario, setFormulario] = useState<NoticiaAdmin>(ESTADO_INICIAL);
-
-  useEffect(() => {
-    if (!abierto) return;
-    if (noticiaEditar) {
-      setFormulario({
-        ...noticiaEditar,
-        fechaPublicacion: aFormatoInputDate(noticiaEditar.fechaPublicacion),
-      });
-    } else {
-      setFormulario(ESTADO_INICIAL);
-    }
-  }, [abierto, noticiaEditar]);
+  const [formulario, setFormulario] = useState<NoticiaAdmin>(() =>
+    noticiaEditar
+      ? {
+          ...noticiaEditar,
+          fechaPublicacion: aFormatoInputDate(noticiaEditar.fechaPublicacion),
+        }
+      : ESTADO_INICIAL
+  );
+  const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
 
   if (!abierto) return null;
 
@@ -77,7 +80,8 @@ export default function ModalNoticia({
     }));
   };
 
-  const guardarNoticia = (estado: EstadoContenidoAdmin) => {
+  const guardarNoticia = async (estado: EstadoContenidoAdmin) => {
+    if (guardando) return;
     if (
       !formulario.titulo.trim() ||
       !formulario.resumen.trim() ||
@@ -96,12 +100,13 @@ export default function ModalNoticia({
       estado,
     };
 
-    onGuardar(noticiaGuardada);
-    onCerrar();
+    const ok = await onGuardar(noticiaGuardada, archivoFoto);
+    if (ok !== false) onCerrar();
   };
 
   const handleFoto = (archivo?: File) => {
     if (!archivo) return;
+    setArchivoFoto(archivo);
     actualizarCampo("fotografia", archivo.name);
   };
 
@@ -140,7 +145,7 @@ export default function ModalNoticia({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            guardarNoticia("publicado");
+            void guardarNoticia("publicado");
           }}
         >
           <div className="am-form-body">
@@ -215,14 +220,14 @@ export default function ModalNoticia({
                   <strong>
                     {formulario.fotografia || "Ningún archivo seleccionado"}
                   </strong>
-                  <small>JPG o PNG · Máximo 5 MB</small>
+                  <small>JPG, PNG o WEBP · Máximo 10 MB</small>
                 </div>
 
                 <label className="am-upload-button">
                   Subir fotografía
                   <input
                     type="file"
-                    accept="image/png,image/jpeg"
+                    accept="image/png,image/jpeg,image/webp"
                     onChange={(e) => handleFoto(e.target.files?.[0])}
                   />
                 </label>
@@ -288,13 +293,18 @@ export default function ModalNoticia({
             <button
               type="button"
               className="am-btn-secondary"
-              onClick={() => guardarNoticia("borrador")}
+              onClick={() => void guardarNoticia("borrador")}
+              disabled={guardando}
             >
               Guardar borrador
             </button>
 
-            <button type="submit" className="am-btn-primary">
-              {noticiaEditar ? "Guardar cambios" : "Publicar noticia"}
+            <button type="submit" className="am-btn-primary" disabled={guardando}>
+              {guardando
+                ? "Guardando..."
+                : noticiaEditar
+                  ? "Guardar cambios"
+                  : "Publicar noticia"}
             </button>
           </div>
         </form>
