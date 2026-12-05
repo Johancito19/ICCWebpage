@@ -7,10 +7,6 @@ interface ModalMiembroJuntaProps {
   abierto: boolean;
   miembroEditar: MiembroJuntaAdmin | null;
   onCerrar: () => void;
-  /**
-   * Recibe el integrante y la foto elegida (si hay). Si devuelve false el
-   * modal queda abierto. El padre monta el modal solo cuando está abierto.
-   */
   onGuardar: (
     miembro: MiembroJuntaAdmin,
     archivoFoto: File | null

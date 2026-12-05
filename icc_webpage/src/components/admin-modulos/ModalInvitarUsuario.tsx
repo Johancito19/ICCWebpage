@@ -5,7 +5,6 @@ import type { UsuarioAdmin } from "@/data/admin-modulos";
 
 type Props = {
   onCerrar: () => void;
-  /** Si devuelve false (error al invitar) el modal queda abierto. */
   onInvitar: (usuario: UsuarioAdmin) => void | boolean | Promise<boolean>;
   enviando?: boolean;
 };

@@ -1,5 +1,3 @@
-// Datos ficticios Panel Admin Base (Daniel)
-
 export interface MetricaDashboard {
   id: string;
   valor: string;
@@ -106,9 +104,6 @@ export const SECCIONES_HOME_ADMIN: SeccionAdministrable[] = [
   },
 ];
 
-/* ==========================================
-   DATOS INICIALES: EDITOR DE HERO Y CIFRAS (/admin/hero)
-   ========================================== */
 export interface DatosHeroEditor {
   antetitulo: string;
   subtitulo: string;
@@ -152,9 +147,6 @@ export const FOTO_PORTADA_INICIAL: DatosFotografiaPortada = {
     "Estudiantes de Ingeniería en Ciencias de la Computación en laboratorio UNICAH",
 };
 
-/* ==========================================
-   DATOS: DOCENTES Y PLAN DE ESTUDIOS (/admin/docentes)
-   ========================================== */
 export interface PerfilDocenteAdmin {
   id: string;
   nombreCargo: string;
@@ -215,9 +207,6 @@ export const PLAN_ESTUDIOS_VIGENTE: DocumentoPlanEstudios = {
   detalle: "Versión 2026 · 2.4 MB · Descarga pública",
 };
 
-/* ==========================================
-   DATOS: ASOCIACIÓN ESTUDIANTIL AEICC (/admin/asociacion)
-   ========================================== */
 export interface MiembroJuntaAdmin {
   id: string;
   iniciales: string;
@@ -294,6 +283,3 @@ export const JUNTA_AEICC_ADMIN: MiembroJuntaAdmin[] = [
     estadoTipo: "neutral",
   },
 ];
-
-
-

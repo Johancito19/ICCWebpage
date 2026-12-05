@@ -1,8 +1,11 @@
-/**
- * Las imágenes originales del sitio viven en /public/img/publico con tres
- * variantes: "<nombre>.webp", "<nombre>-tablet.webp" y "<nombre>-movil.webp".
- * Las imágenes subidas desde el panel (Supabase Storage) son un solo archivo.
- */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export function conBase(ruta: string): string {
+  if (!BASE_PATH || !ruta.startsWith("/")) return ruta;
+  if (ruta === BASE_PATH || ruta.startsWith(`${BASE_PATH}/`)) return ruta;
+  return `${BASE_PATH}${ruta}`;
+}
+
 export interface FuentesImagen {
   escritorio: string;
   tablet: string;
@@ -16,12 +19,13 @@ export function fuentesImagen(url: string): FuentesImagen {
   if (local && !local[1].endsWith("-tablet") && !local[1].endsWith("-movil")) {
     const base = `/img/publico/${local[1]}`;
     return {
-      escritorio: `${base}.webp`,
-      tablet: `${base}-tablet.webp`,
-      movil: `${base}-movil.webp`,
+      escritorio: conBase(`${base}.webp`),
+      tablet: conBase(`${base}-tablet.webp`),
+      movil: conBase(`${base}-movil.webp`),
     };
   }
-  return { escritorio: url, tablet: url, movil: url };
+  const resuelta = conBase(url);
+  return { escritorio: resuelta, tablet: resuelta, movil: resuelta };
 }
 
 const TITULOS_ACADEMICOS = /^(ing|m\.?sc|msc|dr|dra|lic|licda|mtr[oa]|ph\.?d|arq)\.?$/i;

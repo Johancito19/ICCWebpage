@@ -15,8 +15,6 @@ export default async function AdminPanelLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Defensa en profundidad: verifica criptográficamente la cookie HttpOnly en servidor
-  // incluso si el proxy de red fuera omitido.
   const session = await requireAdminSession();
 
   return (

@@ -24,7 +24,6 @@ interface GestorNoticiasProps {
   supabaseActivo: boolean;
 }
 
-/** Reemplaza el elemento con el mismo id o lo agrega. */
 function reemplazarOAgregar<T extends { id: string }>(
   lista: T[],
   elemento: T,
@@ -48,7 +47,6 @@ export default function GestorNoticias({
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
   const ocupado = pendiente || subiendo;
 
-  /** Sube la foto a Storage (si Supabase está activo). Devuelve URL, nombre o null si falla. */
   const prepararFoto = async (archivo: File): Promise<string | null> => {
     if (!supabaseActivo) return archivo.name;
     setSubiendo(true);
@@ -118,7 +116,6 @@ export default function GestorNoticias({
       (guardada) =>
         setNoticias((prev) =>
           reemplazarOAgregar(
-            // Solo una destacada: las demás pierden la marca.
             guardada.destacada
               ? prev.map((n) => (n.id === noticia.id ? n : { ...n, destacada: false }))
               : prev,

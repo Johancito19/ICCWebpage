@@ -1,13 +1,8 @@
-/* Estilos compartidos para las páginas interiores del MPA público ICC · UNICAH */
-
 .pub-about-link,
 .pub-area-card-link {
   text-decoration: none;
 }
 
-/* ==========================================
-   HERO INTERIOR CON FOTOGRAFÍA Y OVERLAY
-   ========================================== */
 .pub-int-hero {
   position: relative;
   overflow: clip;
@@ -129,9 +124,6 @@
   margin-block-start: 0.375rem;
 }
 
-/* ==========================================
-   ENLACES EDITORIALES Y BOTONES SECUNDARIOS
-   ========================================== */
 .pub-int-link {
   display: inline-flex;
   align-items: center;
@@ -223,9 +215,6 @@
   background-color: #dde1ea;
 }
 
-/* ==========================================
-   PÁGINA: DOCENTES (/docentes)
-   ========================================== */
 .pub-doc-stack {
   display: flex;
   flex-direction: column;
@@ -470,9 +459,6 @@
   color: var(--color-primary);
 }
 
-/* ==========================================
-   PÁGINA: ASOCIACIÓN (/asociacion)
-   ========================================== */
 .pub-editorial-split {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -606,9 +592,6 @@
   line-height: 1.5;
 }
 
-/* ==========================================
-   PÁGINA: ACADÉMICO Y PLAN (/academico)
-   ========================================== */
 .pub-plan-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
@@ -751,9 +734,6 @@
   line-height: 1.6;
 }
 
-/* ==========================================
-   PÁGINA: NOSOTROS (/nosotros)
-   ========================================== */
 .pub-mvv-head {
   display: flex;
   flex-direction: column;
@@ -799,9 +779,6 @@
   line-height: 1.6;
 }
 
-/* ==========================================
-   RESPONSIVE: TABLET (< 64rem) Y MÓVIL (< 40rem)
-   ========================================== */
 @media (width < 64rem) {
   .pub-int-hero-inner {
     min-height: 18.5rem;

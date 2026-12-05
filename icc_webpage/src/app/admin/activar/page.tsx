@@ -11,9 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Página a la que llegan los enlaces de invitación y de recuperación. */
 export default async function ActivarPage() {
-  // Siempre se renderiza por petición (depende de la sesión).
   await connection();
   if (!supabaseConfigurado()) redirect("/admin/login");
 

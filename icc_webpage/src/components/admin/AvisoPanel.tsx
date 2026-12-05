@@ -8,12 +8,6 @@ export interface Aviso {
   mensaje: string;
 }
 
-/**
- * Ejecuta Server Actions del panel y muestra un aviso con el resultado.
- *
- *   const { ejecutar, pendiente, aviso, cerrarAviso } = useAccionPanel();
- *   ejecutar(() => guardarNoticia(n), (dato) => setNoticias(...), "Noticia guardada");
- */
 export function useAccionPanel() {
   const [pendiente, startTransition] = useTransition();
   const [aviso, setAviso] = useState<Aviso | null>(null);
@@ -57,7 +51,6 @@ export function useAccionPanel() {
   return { ejecutar, pendiente, aviso, mostrarError, cerrarAviso };
 }
 
-/** Aviso flotante en la esquina inferior derecha. Se cierra solo. */
 export function AvisoPanel({
   aviso,
   onCerrar,

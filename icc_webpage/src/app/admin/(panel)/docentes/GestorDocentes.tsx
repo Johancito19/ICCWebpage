@@ -26,13 +26,11 @@ const CLASE_BADGE_DOCENTE: Record<TipoEstadoSeccion, string> = {
 interface GestorDocentesProps {
   docentesIniciales: PerfilDocenteAdmin[];
   planInicial: DocumentoPlanEstudios;
-  /** true cuando se llega con ?nuevo=1 (botón del Topbar). */
   abrirNuevo: boolean;
   esCoordinador: boolean;
   supabaseActivo: boolean;
 }
 
-/** "Versión 2026 · 1.5 MB · Descarga pública" */
 function detallePdf(archivo: File): string {
   const mb = (archivo.size / (1024 * 1024)).toFixed(1);
   return `Versión ${new Date().getFullYear()} · ${mb} MB · Descarga pública`;
@@ -151,7 +149,6 @@ export default function GestorDocentes({
 
   return (
     <main className="adm-docentes-grid">
-      {/* Columna izquierda: Perfiles docentes visibles en Home ICC */}
       <section className="tarjeta adm-docentes-card">
         <div className="adm-docentes-header">
           <div>
@@ -211,7 +208,6 @@ export default function GestorDocentes({
         </div>
       </section>
 
-      {/* Columna derecha: Plan de Estudios ICC vigente */}
       <aside className="tarjeta adm-plan-card">
         <div className="adm-plan-header">
           <h3 className="adm-docentes-title">Plan de Estudios ICC vigente</h3>

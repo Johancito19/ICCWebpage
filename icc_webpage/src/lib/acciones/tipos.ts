@@ -1,4 +1,3 @@
-/** Resultado de una Server Action del panel. */
 export type ResultadoAccion<T = undefined> =
   | { ok: true; dato: T }
   | { ok: false; error: string };
@@ -8,7 +7,6 @@ interface ErrorPostgrest {
   message?: string;
 }
 
-/** Traduce errores de Supabase/Postgres a mensajes para el panel. */
 export function mensajeError(error: ErrorPostgrest | null | undefined): string {
   switch (error?.code) {
     case "42501":

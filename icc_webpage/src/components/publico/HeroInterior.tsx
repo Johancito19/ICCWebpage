@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { conBase } from "@/lib/imagenes";
 
 type BreadcrumbItem = {
   label: string;
@@ -32,7 +33,7 @@ export default function HeroInterior({
     >
       <div
         className="pub-int-hero-bg"
-        style={{ backgroundImage: `url("${backgroundImage}")` }}
+        style={{ backgroundImage: `url("${conBase(backgroundImage)}")` }}
         aria-hidden="true"
       />
       <div className="pub-int-hero-scrim" aria-hidden="true" />

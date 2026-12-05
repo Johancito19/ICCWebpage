@@ -19,7 +19,6 @@ const CLASE_BADGE: Record<TipoEstadoSeccion, string> = {
 
 interface GestorAsociacionProps {
   juntaInicial: MiembroJuntaAdmin[];
-  /** true cuando se llega con ?nuevo=1 (botón del Topbar). */
   abrirNuevo: boolean;
   esCoordinador: boolean;
   supabaseActivo: boolean;
@@ -43,7 +42,6 @@ export default function GestorAsociacion({
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
   const ocupado = pendiente || subiendo;
 
-  // Si ya estabas en esta página y llega "?nuevo=1" desde el Topbar, abrir el modal.
   const [nuevoAnterior, setNuevoAnterior] = useState(abrirNuevo);
   if (abrirNuevo !== nuevoAnterior) {
     setNuevoAnterior(abrirNuevo);
@@ -53,7 +51,6 @@ export default function GestorAsociacion({
     }
   }
 
-  // Limpia "?nuevo=1" de la URL.
   useEffect(() => {
     if (abrirNuevo) router.replace("/admin/asociacion");
   }, [abrirNuevo, router]);

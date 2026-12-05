@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import HeroInterior from "@/components/publico/HeroInterior";
+import { conBase } from "@/lib/imagenes";
 import {
   obtenerAreasDetalle,
   obtenerDatosCarrera,
   obtenerPlanEstudios,
 } from "@/lib/data/publico";
 
-// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -81,7 +81,7 @@ export default async function AcademicoPage() {
 
               <a
                 className="pub-int-link"
-                href={plan.url}
+                href={conBase(plan.url)}
                 download={plan.nombreArchivo}
               >
                 Descargar documento oficial
@@ -119,7 +119,7 @@ export default async function AcademicoPage() {
                 <article className="pub-lab-card">
                   <div className="pub-lab-media">
                     <Image
-                      src={area.imagen}
+                      src={conBase(area.imagen)}
                       alt={area.alt}
                       width={440}
                       height={270}

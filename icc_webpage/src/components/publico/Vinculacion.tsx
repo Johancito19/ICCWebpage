@@ -3,7 +3,6 @@ import type { AliadoPublico } from "@/lib/data/publico";
 const ESPACIOS_LOGO = 6;
 
 export default function Vinculacion({ aliados = [] }: { aliados?: AliadoPublico[] }) {
-  // Mientras no haya aliados publicados se mantienen los espacios del diseño.
   if (aliados.length === 0) {
     return (
       <section className="pub-container pub-partnership" id="vinculacion" aria-label="Aliados de vinculación">
@@ -22,7 +21,6 @@ export default function Vinculacion({ aliados = [] }: { aliados?: AliadoPublico[
         <ul className="pub-partnership-logos">
           {aliados.map((aliado) => {
             const contenido = aliado.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={aliado.logoUrl} alt={aliado.nombre} loading="lazy" />
             ) : (
               aliado.nombre

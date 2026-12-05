@@ -37,19 +37,6 @@ import type { Database } from "@/lib/supabase/database.types";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { mensajeError, type ResultadoAccion } from "./tipos";
 
-/*
- * Server Actions del contenido del panel.
- *
- * Reciben y devuelven los mismos tipos que ya usan las pantallas del admin.
- * Uso típico en un componente de cliente:
- *
- *   const r = await guardarNoticia(noticia);
- *   if (!r.ok) return alert(r.error);
- *   setNoticias((prev) => reemplazarOAgregar(prev, r.dato));
- *
- * Sin Supabase configurado devuelven el mismo objeto (modo demo, solo estado local).
- */
-
 type Tablas = Database["public"]["Tables"];
 type TablaEditable = "noticias" | "eventos" | "areas" | "aliados" | "docentes" | "junta_aeicc";
 
@@ -59,7 +46,6 @@ interface ErrorDb {
 }
 type RespuestaDb<T> = PromiseLike<{ data: T | null; error: ErrorDb | null }>;
 
-/** Vista mínima del query builder para poder escribir helpers genéricos. */
 interface ConstructorTabla<R, I> {
   insert(fila: I): { select(): { single(): RespuestaDb<R> } };
   update(fila: Partial<I>): { eq(col: string, val: string): { select(): { single(): RespuestaDb<R> } } };
@@ -74,7 +60,6 @@ async function tabla<T extends TablaEditable>(nombre: T) {
   >;
 }
 
-/** Publica los cambios en el sitio público. */
 function revalidarSitio() {
   revalidatePath("/", "layout");
 }
@@ -95,7 +80,6 @@ async function guardar<T extends TablaEditable, Salida>(
   const t = await tabla(nombre);
 
   if (esIdDeBaseDeDatos(id)) {
-    // Al editar no se cambia el slug (mantiene enlaces estables).
     const cambios: Partial<Tablas[T]["Insert"]> & { slug?: string } = { ...fila };
     if (opciones.tieneSlug) delete cambios.slug;
     const { data, error } = await t.update(cambios).eq("id", id).select().single();
@@ -106,7 +90,6 @@ async function guardar<T extends TablaEditable, Salida>(
 
   let { data, error } = await t.insert(fila).select().single();
 
-  // Slug repetido: reintentar con un sufijo único.
   if (error?.code === "23505" && opciones.tieneSlug && error.message?.includes("slug")) {
     const conSlug = fila as Tablas[T]["Insert"] & { slug: string };
     ({ data, error } = await t

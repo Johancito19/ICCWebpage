@@ -31,7 +31,6 @@ const accesos: ReadonlyArray<AccesoItem> = [
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        {/* Libreta académica monocromática refinada */}
         <rect x="28" y="18" width="68" height="84" rx="8" />
         <line x1="42" y1="18" x2="42" y2="102" />
         <path d="M22 34H33M22 50H33M22 66H33M22 82H33" />
@@ -56,7 +55,6 @@ const accesos: ReadonlyArray<AccesoItem> = [
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        {/* Sombrero académico (birrete) monocromático refinado */}
         <path d="M14 52L60 30L106 52L60 74L14 52Z" />
         <path d="M32 61V84C46 95 74 95 88 84V61" />
         <path d="M60 52L98 59V83" />
@@ -80,7 +78,6 @@ const accesos: ReadonlyArray<AccesoItem> = [
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        {/* Globito de texto monocromático refinado */}
         <path d="M100 76C100 82.6274 94.6274 88 88 88H43L22 102V34C22 27.3726 27.3726 22 34 22H88C94.6274 22 100 27.3726 100 34V76Z" />
         <path d="M40 47H82M40 61H68" />
       </svg>
@@ -102,14 +99,10 @@ const accesos: ReadonlyArray<AccesoItem> = [
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        {/* Tres figuras de usuario monocromáticas con base cerrada */}
-        {/* Usuario central */}
         <circle cx="60" cy="40" r="11.5" />
         <path d="M37 87C37 73.7452 47.2975 63 60 63C72.7025 63 83 73.7452 83 87C83 90.866 79.866 94 76 94H44C40.134 94 37 90.866 37 87Z" />
-        {/* Usuario izquierdo */}
         <circle cx="29" cy="49" r="8.5" />
         <path d="M38.5 94H18C14.6863 94 12 91.3137 12 88V86.5C12 76.835 19.6112 69 29 69C33.4 69 37.4 70.6 40.4 73.3" />
-        {/* Usuario derecho */}
         <circle cx="91" cy="49" r="8.5" />
         <path d="M81.5 94H102C105.314 94 108 91.3137 108 88V86.5C108 76.835 100.389 69 91 69C86.6 69 82.6 70.6 79.6 73.3" />
       </svg>

@@ -18,7 +18,6 @@ export default function ModalEditarAcceso({
   onSuspender,
   guardando = false,
 }: Props) {
-  // El padre monta este modal por usuario, así que el rol inicial se toma aquí.
   const [rol, setRol] = useState<"Editor" | "Coordinador">(usuario.rol);
 
   const guardar = (e: React.FormEvent) => {

@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Paso intermedio para enlaces de correo que traen la sesión después de "#". */
 export default function ContinuarPage() {
   return (
     <main className="adm-login-split">

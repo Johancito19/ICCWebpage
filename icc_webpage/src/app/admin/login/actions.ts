@@ -19,11 +19,6 @@ export interface LoginActionState {
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * Usuario de pruebas del modo demo (sin Supabase): solo esta cuenta entra.
- * En modo demo no se guarda nada; los cambios del panel se pierden al recargar.
- * La contraseña se compara por su hash SHA-256 para no dejarla escrita en el código.
- */
 const USUARIO_PRUEBAS = {
   correo: "admin@unicah.edu",
   hashClave: "1947c38222f13b109a2c6513dbece9267aa1bce06558f2fdd016b56c58acef04",
@@ -37,7 +32,6 @@ function esUsuarioPruebas(correo: string, password: string): boolean {
 }
 
 function isDemoAuthEnabled(): boolean {
-  // Solo se usa cuando Supabase NO está configurado.
   if (process.env.ADMIN_DEMO_AUTH === "false") return false;
   if (process.env.ADMIN_DEMO_AUTH === "true") return true;
   return process.env.NODE_ENV !== "production";
@@ -64,8 +58,6 @@ export async function iniciarSesionAdmin(
       return { fieldErrors };
     }
 
-    // Guardar la preferencia antes de iniciar sesión para que las cookies
-    // de Supabase se escriban con la duración correcta.
     const cookieStore = await cookies();
     if (mantenerSesion) {
       cookieStore.delete(COOKIE_SESION_TEMPORAL);
@@ -93,7 +85,6 @@ export async function iniciarSesionAdmin(
       };
     }
 
-    // Registra el acceso y activa al usuario si venía de una invitación.
     const { data: perfil } = await supabase.rpc("registrar_acceso");
 
     if (!perfil || perfil.estado !== "activo") {
@@ -109,7 +100,6 @@ export async function iniciarSesionAdmin(
     redirect(destino);
   }
 
-  // ---------- Modo demo (sin Supabase configurado) ----------
   if (!isDemoAuthEnabled()) {
     return {
       error:

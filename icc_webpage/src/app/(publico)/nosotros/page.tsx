@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
+import { conBase } from "@/lib/imagenes";
 import PerspectivaIcc from "@/components/publico/PerspectivaIcc";
 import type { PrincipioInstitucional } from "@/data/interiores";
 import { obtenerIndicadores, obtenerPrincipios } from "@/lib/data/publico";
 
-// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -124,7 +124,7 @@ export default async function NosotrosPage() {
 
           <figure className="pub-editorial-figure">
             <Image
-              src="/img/publico/hero-icc.webp"
+              src={conBase("/img/publico/hero-icc.webp")}
               alt="Estudiantes de Ingeniería en Ciencias de la Computación trabajando en laboratorio UNICAH."
               width={532}
               height={420}
