@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { clearDemoSessionCookie, setDemoSessionCookie } from "@/lib/auth/dal";
@@ -17,6 +18,23 @@ export interface LoginActionState {
 }
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Usuario de pruebas del modo demo (sin Supabase): solo esta cuenta entra.
+ * En modo demo no se guarda nada; los cambios del panel se pierden al recargar.
+ * La contraseña se compara por su hash SHA-256 para no dejarla escrita en el código.
+ */
+const USUARIO_PRUEBAS = {
+  correo: "admin@unicah.edu",
+  hashClave: "1947c38222f13b109a2c6513dbece9267aa1bce06558f2fdd016b56c58acef04",
+  nombre: "Usuario de Pruebas",
+} as const;
+
+function esUsuarioPruebas(correo: string, password: string): boolean {
+  const hash = createHash("sha256").update(password).digest();
+  const esperado = Buffer.from(USUARIO_PRUEBAS.hashClave, "hex");
+  return correo === USUARIO_PRUEBAS.correo && timingSafeEqual(hash, esperado);
+}
 
 function isDemoAuthEnabled(): boolean {
   // Solo se usa cuando Supabase NO está configurado.
@@ -99,11 +117,17 @@ export async function iniciarSesionAdmin(
     };
   }
 
+  if (!esUsuarioPruebas(correo, password)) {
+    return {
+      error: `Credenciales incorrectas. En modo de pruebas el usuario es ${USUARIO_PRUEBAS.correo}.`,
+    };
+  }
+
   await setDemoSessionCookie(
     {
-      sub: "admin-temporal",
-      email: CORREO_VALIDO.test(correo) ? correo : "coordinacion@unicah.edu",
-      nombre: "Josué Daniel Mata",
+      sub: "admin-pruebas",
+      email: USUARIO_PRUEBAS.correo,
+      nombre: USUARIO_PRUEBAS.nombre,
       rol: "COORDINADOR",
     },
     mantenerSesion
