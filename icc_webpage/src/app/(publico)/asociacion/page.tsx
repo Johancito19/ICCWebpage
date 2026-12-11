@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { obtenerJuntaAeicc } from "@/lib/data/publico";
+import { esUrlImagen } from "@/lib/imagenes";
 
 // Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
@@ -88,33 +89,53 @@ export default async function AsociacionPage() {
           </div>
 
           <ul className="pub-junta-grid">
-            {juntaDirectivaAeicc.map((miembro) => (
-              <li key={miembro.cargo}>
-                <article className="pub-junta-card">
-                  <div className="pub-junta-portrait" aria-hidden="true">
-                    <div className="pub-junta-avatar">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <circle cx="12" cy="8.5" r="4" />
-                        <path d="M4.5 20c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6" />
-                      </svg>
+            {juntaDirectivaAeicc.map((miembro) => {
+              const tieneFoto = esUrlImagen(miembro.fotoUrl);
+              return (
+                <li key={`${miembro.cargo}-${miembro.nombre}`}>
+                  <article className="pub-junta-card">
+                    <div
+                      className={
+                        tieneFoto
+                          ? "pub-junta-portrait pub-junta-portrait--photo"
+                          : "pub-junta-portrait"
+                      }
+                      aria-hidden={!tieneFoto || undefined}
+                    >
+                      {tieneFoto ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          className="pub-junta-photo"
+                          src={miembro.fotoUrl!}
+                          alt={miembro.nombre}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="pub-junta-avatar">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <circle cx="12" cy="8.5" r="4" />
+                            <path d="M4.5 20c0-3.6 3.3-6 7.5-6s7.5 2.4 7.5 6" />
+                          </svg>
+                        </div>
+                      )}
                     </div>
-                  </div>
 
-                  <div className="pub-junta-body">
-                    <p className="pub-junta-role">{miembro.cargo}</p>
-                    <h3 className="pub-junta-name">{miembro.nombre}</h3>
-                    <p className="pub-junta-detail">{miembro.detalle}</p>
-                  </div>
-                </article>
-              </li>
-            ))}
+                    <div className="pub-junta-body">
+                      <p className="pub-junta-role">{miembro.cargo}</p>
+                      <h3 className="pub-junta-name">{miembro.nombre}</h3>
+                      <p className="pub-junta-detail">{miembro.detalle}</p>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { obtenerDocentes } from "@/lib/data/publico";
+import { esUrlImagen } from "@/lib/imagenes";
 
 // Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
@@ -37,12 +38,29 @@ export default async function DocentesPage() {
         <div className="pub-container pub-doc-stack">
           {coordinacionAcademica && (
             <article className="pub-coord-card" aria-labelledby="coordinacion-nombre">
-              <div className="pub-coord-portrait">
-                <div className="pub-coord-monogram" aria-hidden="true">
-                  {coordinacionAcademica.iniciales}
-                </div>
-                <p className="pub-coord-label">{coordinacionAcademica.etiqueta}</p>
-                <p className="pub-coord-photo-note">Fotografía oficial pendiente</p>
+              <div
+                className={
+                  esUrlImagen(coordinacionAcademica.fotoUrl)
+                    ? "pub-coord-portrait pub-coord-portrait--photo"
+                    : "pub-coord-portrait"
+                }
+              >
+                {esUrlImagen(coordinacionAcademica.fotoUrl) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className="pub-coord-photo"
+                    src={coordinacionAcademica.fotoUrl}
+                    alt={coordinacionAcademica.fotoAlt || coordinacionAcademica.nombre}
+                  />
+                ) : (
+                  <>
+                    <div className="pub-coord-monogram" aria-hidden="true">
+                      {coordinacionAcademica.iniciales}
+                    </div>
+                    <p className="pub-coord-label">{coordinacionAcademica.etiqueta}</p>
+                    <p className="pub-coord-photo-note">Fotografía oficial pendiente</p>
+                  </>
+                )}
               </div>
 
               <div className="pub-coord-body">
@@ -85,25 +103,47 @@ export default async function DocentesPage() {
           </div>
 
           <ul className="pub-doc-grid">
-            {claustroDocentes.map((docente) => (
-              <li key={docente.id}>
-                <article className="pub-doc-card">
-                  <div className="pub-doc-portrait" aria-hidden="true">
-                    <div className="pub-doc-monogram">{docente.iniciales}</div>
-                    <span className="pub-doc-photo-note">Fotografía institucional</span>
-                  </div>
-
-                  <div className="pub-doc-body">
-                    <div className="pub-doc-identity">
-                      <h3 className="pub-doc-name">{docente.nombre}</h3>
-                      <p className="pub-doc-role">{docente.cargo}</p>
+            {claustroDocentes.map((docente) => {
+              const tieneFoto = esUrlImagen(docente.fotoUrl);
+              return (
+                <li key={docente.id}>
+                  <article className="pub-doc-card">
+                    <div
+                      className={
+                        tieneFoto
+                          ? "pub-doc-portrait pub-doc-portrait--photo"
+                          : "pub-doc-portrait"
+                      }
+                      aria-hidden={!tieneFoto || undefined}
+                    >
+                      {tieneFoto ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          className="pub-doc-photo"
+                          src={docente.fotoUrl!}
+                          alt={docente.fotoAlt || docente.nombre}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <>
+                          <div className="pub-doc-monogram">{docente.iniciales}</div>
+                          <span className="pub-doc-photo-note">Fotografía institucional</span>
+                        </>
+                      )}
                     </div>
 
-                    <p className="pub-doc-spec">{docente.especialidad}</p>
-                  </div>
-                </article>
-              </li>
-            ))}
+                    <div className="pub-doc-body">
+                      <div className="pub-doc-identity">
+                        <h3 className="pub-doc-name">{docente.nombre}</h3>
+                        <p className="pub-doc-role">{docente.cargo}</p>
+                      </div>
+
+                      <p className="pub-doc-spec">{docente.especialidad}</p>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

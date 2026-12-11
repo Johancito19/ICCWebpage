@@ -36,11 +36,13 @@ export default function ModalDocente({
   );
   const [estadoTexto, setEstadoTexto] = useState(docenteEditar?.estadoTexto ?? "Borrador");
   const [nombreFoto, setNombreFoto] = useState(
-    docenteEditar ? "Fotografía institucional registrada" : "Ningún archivo seleccionado"
+    docenteEditar?.fotoUrl
+      ? "Fotografía institucional registrada"
+      : "Ningún archivo seleccionado"
   );
   const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
   const [textoAlternativo, setTextoAlternativo] = useState(
-    docenteEditar?.nombreCargo ?? ""
+    docenteEditar?.fotoAlt ?? docenteEditar?.nombreCargo ?? ""
   );
 
   if (!abierto) return null;
@@ -69,6 +71,8 @@ export default function ModalDocente({
       periodo: docenteEditar ? docenteEditar.periodo : "Nuevo · 2026",
       estadoTexto,
       estadoTipo,
+      fotoUrl: docenteEditar?.fotoUrl,
+      fotoAlt: textoAlternativo.trim() || docenteEditar?.fotoAlt,
     }, archivoFoto, textoAlternativo);
     if (ok !== false) onCerrar();
   };

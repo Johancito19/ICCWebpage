@@ -13,6 +13,7 @@ import {
   guardarNoticia as guardarNoticiaAccion,
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal } from "@/lib/supabase/subir";
+import { esUrlImagen } from "@/lib/imagenes";
 import "@/styles/admin-modulos.css";
 
 type FiltroNoticias = "todas" | "destacadas" | "eventos";
@@ -50,7 +51,7 @@ export default function GestorNoticias({
 
   /** Sube la foto a Storage (si Supabase está activo). Devuelve URL, nombre o null si falla. */
   const prepararFoto = async (archivo: File): Promise<string | null> => {
-    if (!supabaseActivo) return archivo.name;
+    if (!supabaseActivo) return URL.createObjectURL(archivo);
     setSubiendo(true);
     const subida = await subirArchivoPortal(archivo, "noticias");
     setSubiendo(false);
@@ -282,7 +283,16 @@ export default function GestorNoticias({
                 {publicacionesVisibles.map((noticia) => (
                   <article key={noticia.id} className="am-publicacion-row">
                     <div className="am-publicacion-thumb">
-                      <span>{noticia.fotografia ? "IMG" : "ICC"}</span>
+                      {esUrlImagen(noticia.fotografia) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={noticia.fotografia}
+                          alt={noticia.textoAlternativo || noticia.titulo}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span>{noticia.fotografia ? "IMG" : "ICC"}</span>
+                      )}
                     </div>
 
                     <div className="am-publicacion-info">

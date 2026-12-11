@@ -162,6 +162,8 @@ export interface PerfilDocenteAdmin {
   periodo: string;
   estadoTexto: string;
   estadoTipo: TipoEstadoSeccion;
+  fotoUrl?: string;
+  fotoAlt?: string;
 }
 
 export interface DocumentoPlanEstudios {

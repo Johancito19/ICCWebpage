@@ -14,6 +14,7 @@ import {
   reordenarAreas,
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal, type CarpetaPortal } from "@/lib/supabase/subir";
+import { esUrlImagen } from "@/lib/imagenes";
 
 type TabAreas = "areas" | "docentes" | "plan" | "aliados";
 
@@ -41,7 +42,7 @@ export default function GestorAreas({
     archivo: File,
     carpeta: CarpetaPortal
   ): Promise<string | null> => {
-    if (!supabaseActivo) return archivo.name;
+    if (!supabaseActivo) return URL.createObjectURL(archivo);
     setSubiendo(true);
     const subida = await subirArchivoPortal(archivo, carpeta);
     setSubiendo(false);
@@ -245,7 +246,16 @@ export default function GestorAreas({
                     : ""
                 }`}
               >
-                <div className="admm-area-image" />
+                <div className="admm-area-image">
+                  {esUrlImagen(area.fotografia) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={area.fotografia}
+                      alt={area.textoAlternativo || area.nombre}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
 
                 <div className="admm-area-card-meta">
                   <span>{area.tamano}</span>
@@ -262,7 +272,12 @@ export default function GestorAreas({
                 </div>
 
                 <h3>{area.nombre}</h3>
-                <p className="admm-area-photo">Foto: {area.fotografia}</p>
+                <p className="admm-area-photo">
+                  Foto:{" "}
+                  {esUrlImagen(area.fotografia)
+                    ? area.textoAlternativo || "Fotografía cargada"
+                    : area.fotografia || "Sin fotografía"}
+                </p>
 
                 {reordenando ? (
                   <div style={{ display: "flex", gap: "8px" }}>

@@ -16,6 +16,7 @@ import {
   guardarPlanEstudios,
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal, type CarpetaPortal } from "@/lib/supabase/subir";
+import { esUrlImagen } from "@/lib/imagenes";
 
 const CLASE_BADGE_DOCENTE: Record<TipoEstadoSeccion, string> = {
   publicado: "adm-badge-publicado",
@@ -97,18 +98,28 @@ export default function GestorDocentes({
     textoAlternativo: string
   ): Promise<boolean> => {
     let foto: { url: string; textoAlternativo: string } | null = null;
+    let docenteConFoto = docenteGuardado;
+
     if (archivoFoto) {
-      const url = await subir(archivoFoto, "docentes");
-      if (url === false) return false;
-      if (url) foto = { url, textoAlternativo };
+      if (supabaseActivo) {
+        const url = await subir(archivoFoto, "docentes");
+        if (url === false) return false;
+        if (url) {
+          foto = { url, textoAlternativo };
+          docenteConFoto = { ...docenteGuardado, fotoUrl: url, fotoAlt: textoAlternativo };
+        }
+      } else {
+        const preview = URL.createObjectURL(archivoFoto);
+        docenteConFoto = { ...docenteGuardado, fotoUrl: preview, fotoAlt: textoAlternativo };
+      }
     }
 
     return ejecutar(
-      () => guardarDocenteAccion(docenteGuardado, foto),
+      () => guardarDocenteAccion(docenteConFoto, foto),
       (guardado) =>
         setDocentes((prev) => {
-          const existe = prev.some((d) => d.id === docenteGuardado.id);
-          if (existe) return prev.map((d) => (d.id === docenteGuardado.id ? guardado : d));
+          const existe = prev.some((d) => d.id === docenteConFoto.id);
+          if (existe) return prev.map((d) => (d.id === docenteConFoto.id ? guardado : d));
           return [...prev, guardado];
         }),
       "Perfil docente guardado."
@@ -169,7 +180,12 @@ export default function GestorDocentes({
           {docentes.map((docente) => (
             <article key={docente.id} className="adm-docente-row">
               <div className="adm-docente-left">
-                <div className="adm-docente-thumb" aria-hidden="true" />
+                <div className="adm-docente-thumb" aria-hidden="true">
+                  {esUrlImagen(docente.fotoUrl) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={docente.fotoUrl} alt="" />
+                  )}
+                </div>
                 <div className="adm-docente-info">
                   <h3 className="adm-docente-name">{docente.nombreCargo}</h3>
                   <p className="adm-docente-desc">
