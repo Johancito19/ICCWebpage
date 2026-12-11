@@ -261,7 +261,6 @@ export default function PerspectivaIcc({
               ? 1.18
               : 1.14;
 
-      // Espaciado amplio y simétrico en la fase blanca para recorrido fluido hacia las 4 columnas
       let showcaseScale = desiredScale;
       let showcaseGap = bandW >= 1280 ? 116 : bandW >= 960 ? 84 : 52;
 
@@ -327,7 +326,6 @@ export default function PerspectivaIcc({
       const stageHeight = stage.offsetHeight || metrics.bandH;
       const travel = Math.max(1, runway.offsetHeight - stageHeight);
 
-      // Comienza suavemente justo cuando la franja sube hacia el centro de la pantalla
       const startTop =
         metrics.stickyTop + Math.min(200, window.innerHeight * 0.25);
       const endTop = metrics.stickyTop - travel;
@@ -337,7 +335,6 @@ export default function PerspectivaIcc({
     };
 
     const render = (p: number, liveVelocity: number) => {
-      // Fase 1: aparición uno por uno + giro Pachinko 777 en fondo blanco (p in [0.02, 0.62])
       const seqStart = 0.02;
       const seqEnd = 0.62;
       const slotSpan = (seqEnd - seqStart) / itemCount;
@@ -368,7 +365,6 @@ export default function PerspectivaIcc({
         lockPulses[i] = pulse;
       }
 
-      // Posiciones ópticamente centradas en la franja blanca (leftMargin === rightMargin)
       const showcaseCenterX: number[] = new Array(itemCount).fill(
         metrics.bandW / 2,
       );
@@ -421,7 +417,6 @@ export default function PerspectivaIcc({
         layoutRow(half, itemCount, row1Y);
       }
 
-      // Fase 2: explosión circular desde el centro (puntito -> círculo -> pinta toda la sección)
       const blastT = remap(p, 0.66, 0.87);
       const circleScale = explosionScale(blastT);
       const currentRadius = metrics.maxRadius * circleScale;
@@ -430,7 +425,6 @@ export default function PerspectivaIcc({
       veil.style.opacity = veilAlpha.toFixed(4);
       veil.style.transform = `translate3d(-50%, -50%, 0) scale(${circleScale.toFixed(5)})`;
 
-      // Sutil aro dorado expansivo acompañando el frente de la onda circular
       const ringProgress = remap(blastT, 0.04, 0.78);
       const ringOpacity =
         blastT > 0.03 && blastT < 0.8
@@ -440,7 +434,6 @@ export default function PerspectivaIcc({
       ring.style.opacity = ringOpacity.toFixed(4);
       ring.style.transform = `translate3d(-50%, -50%, 0) scale(${ringScale.toFixed(5)})`;
 
-      // Fase 3: acoplamiento fluido de las cifras a sus columnas definitivas
       const dock = easeInOutCubic(remap(p, 0.68, 0.85));
 
       const blurMotion = clamp01(liveVelocity * 26);
@@ -468,7 +461,6 @@ export default function PerspectivaIcc({
           valueEl.style.opacity = opacity.toFixed(4);
           valueEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
 
-          // Cada número invierte a blanco en el instante exacto en que la onda circular lo alcanza
           const distFromCenter = Math.hypot(
             currCenterX - metrics.bandW / 2,
             currCenterY - metrics.bandH / 2,
@@ -477,7 +469,6 @@ export default function PerspectivaIcc({
             currentRadius >= distFromCenter - 8 ? "dark" : "light";
         }
 
-        // Micro-barra dorada UNICAH bajo cada número durante el giro; desaparece al nacer la explosión
         const accentEl = accentRefs.current[i];
         if (accentEl) {
           const accentFadeOut = 1 - easeOutCubic(remap(p, 0.64, 0.72));
@@ -488,7 +479,6 @@ export default function PerspectivaIcc({
           accentEl.style.transform = `scaleX(${accentScale.toFixed(4)})`;
         }
 
-        // Tambores 777 (cascada izquierda -> derecha)
         const itemStrips = stripRefs.current[i] ?? [];
         const itemWindows = windowRefs.current[i] ?? [];
         const itemSuffixes = suffixRefs.current[i] ?? [];
@@ -531,7 +521,6 @@ export default function PerspectivaIcc({
           }
         });
 
-        // Divisores y etiquetas entran justo después de que la onda pinta la sección
         const ruleEl = ruleRefs.current[i];
         if (ruleEl) {
           const rStart = 0.81 + i * 0.014;

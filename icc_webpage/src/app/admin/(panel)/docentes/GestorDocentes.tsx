@@ -56,8 +56,6 @@ export default function GestorDocentes({
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
   const ocupado = pendiente || subiendo;
 
-  // Si ya estabas en esta página y llega "?nuevo=1" desde el Topbar, abrir el modal.
-  // (Patrón de React para ajustar estado cuando cambia una prop, sin efecto.)
   const [nuevoAnterior, setNuevoAnterior] = useState(abrirNuevo);
   if (abrirNuevo !== nuevoAnterior) {
     setNuevoAnterior(abrirNuevo);
@@ -67,12 +65,10 @@ export default function GestorDocentes({
     }
   }
 
-  // Limpia "?nuevo=1" de la URL (el modal ya se abrió con el estado inicial).
   useEffect(() => {
     if (abrirNuevo) router.replace("/admin/docentes");
   }, [abrirNuevo, router]);
 
-  /** Sube el archivo a Storage. Devuelve la URL, o null si falla o no hay Supabase. */
   const subir = async (archivo: File, carpeta: CarpetaPortal): Promise<string | null | false> => {
     if (!supabaseActivo) return null;
     setSubiendo(true);
@@ -116,9 +112,14 @@ export default function GestorDocentes({
       () => guardarDocenteAccion(docenteConFoto, foto),
       (guardado) =>
         setDocentes((prev) => {
-          const existe = prev.some((d) => d.id === docenteConFoto.id);
-          if (existe) return prev.map((d) => (d.id === docenteConFoto.id ? guardado : d));
-          return [...prev, guardado];
+          const base = guardado.esCoordinacion
+            ? prev.map((d) =>
+                d.id === docenteConFoto.id ? d : { ...d, esCoordinacion: false }
+              )
+            : prev;
+          const existe = base.some((d) => d.id === docenteConFoto.id);
+          if (existe) return base.map((d) => (d.id === docenteConFoto.id ? guardado : d));
+          return [...base, guardado];
         }),
       "Perfil docente guardado."
     );
@@ -179,7 +180,6 @@ export default function GestorDocentes({
               <div className="adm-docente-left">
                 <div className="adm-docente-thumb" aria-hidden="true">
                   {esUrlImagen(docente.fotoUrl) && (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={docente.fotoUrl} alt="" />
                   )}
                 </div>

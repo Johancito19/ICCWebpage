@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { obtenerDocentes } from "@/lib/data/publico";
-import { esUrlImagen } from "@/lib/imagenes";
+import { conBase, esUrlImagen } from "@/lib/imagenes";
 
 export const revalidate = 300;
 
@@ -45,10 +45,9 @@ export default async function DocentesPage() {
                 }
               >
                 {esUrlImagen(coordinacionAcademica.fotoUrl) ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     className="pub-coord-photo"
-                    src={coordinacionAcademica.fotoUrl}
+                    src={conBase(coordinacionAcademica.fotoUrl)}
                     alt={coordinacionAcademica.fotoAlt || coordinacionAcademica.nombre}
                   />
                 ) : (
@@ -79,17 +78,19 @@ export default async function DocentesPage() {
                     <p className="pub-coord-hours">{coordinacionAcademica.horario}</p>
                   </div>
 
-                  <a
-                    className="pub-int-btn-outline"
-                    href={`https://wa.me/${coordinacionAcademica.whatsapp}?text=${encodeURIComponent(
-                      "Hola Ing. Jocelynn, me gustaría agendar una asesoría académica de ICC · UNICAH."
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Agendar asesoría
-                    <span className="pub-arrow" aria-hidden="true" />
-                  </a>
+                  {coordinacionAcademica.whatsapp && (
+                    <a
+                      className="pub-int-btn-outline"
+                      href={`https://wa.me/${coordinacionAcademica.whatsapp}?text=${encodeURIComponent(
+                        `Hola ${coordinacionAcademica.nombre}, me gustaría agendar una asesoría académica de ICC · UNICAH.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Agendar asesoría
+                      <span className="pub-arrow" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -116,10 +117,9 @@ export default async function DocentesPage() {
                       aria-hidden={!tieneFoto || undefined}
                     >
                       {tieneFoto ? (
-                        // eslint-disable-next-line @next/next/no-img-element
                         <img
                           className="pub-doc-photo"
-                          src={docente.fotoUrl!}
+                          src={conBase(docente.fotoUrl!)}
                           alt={docente.fotoAlt || docente.nombre}
                           loading="lazy"
                         />

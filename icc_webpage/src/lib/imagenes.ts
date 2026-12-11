@@ -36,7 +36,6 @@ export function esUrlImagen(url: string | null | undefined): url is string {
 
 const TITULOS_ACADEMICOS = /^(ing|m\.?sc|msc|dr|dra|lic|licda|mtr[oa]|ph\.?d|arq)\.?$/i;
 
-/** "M.Sc. María José López" → "ML" */
 export function inicialesNombre(nombre: string): string {
   const partes = nombre
     .trim()

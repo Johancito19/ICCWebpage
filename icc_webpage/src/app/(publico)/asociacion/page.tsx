@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
-import { conBase } from "@/lib/imagenes";
+import { conBase, esUrlImagen } from "@/lib/imagenes";
 import { obtenerJuntaAeicc } from "@/lib/data/publico";
-import { esUrlImagen } from "@/lib/imagenes";
 
 export const revalidate = 300;
 
@@ -103,10 +102,9 @@ export default async function AsociacionPage() {
                       aria-hidden={!tieneFoto || undefined}
                     >
                       {tieneFoto ? (
-                        // eslint-disable-next-line @next/next/no-img-element
                         <img
                           className="pub-junta-photo"
-                          src={miembro.fotoUrl!}
+                          src={conBase(miembro.fotoUrl!)}
                           alt={miembro.nombre}
                           loading="lazy"
                         />

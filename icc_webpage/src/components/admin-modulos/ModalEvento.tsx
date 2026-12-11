@@ -53,7 +53,6 @@ export default function ModalEvento({
   onGuardar,
   guardando = false,
 }: ModalEventoProps) {
-  // El padre monta el modal solo cuando está abierto: el estado inicial se toma aquí.
   const [formulario, setFormulario] = useState<EventoAdmin>(() =>
     eventoEditar
       ? { ...eventoEditar, fecha: aFormatoInputDate(eventoEditar.fecha) }

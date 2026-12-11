@@ -32,11 +32,6 @@ function noIndexar(res: NextResponse): NextResponse {
   return res;
 }
 
-/**
- * Supabase: refresca la sesión (cookies) en cada petición al panel y
- * redirige al login si no hay usuario. El rol y el estado del perfil se
- * validan después en servidor (src/lib/auth/dal.ts).
- */
 async function proxySupabase(request: NextRequest): Promise<NextResponse> {
   const sesionTemporal =
     request.cookies.get(COOKIE_SESION_TEMPORAL)?.value === "1";
@@ -63,13 +58,10 @@ async function proxySupabase(request: NextRequest): Promise<NextResponse> {
     },
   });
 
-  // No poner código entre createServerClient y getUser().
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // El login y el flujo de invitación deciden por sí mismos qué mostrar
-  // (así un usuario suspendido no entra en un bucle de redirecciones).
   const { pathname } = request.nextUrl;
   if (
     pathname === "/admin/login" ||
@@ -81,7 +73,6 @@ async function proxySupabase(request: NextRequest): Promise<NextResponse> {
 
   if (!user) {
     const redirect = redirigirALogin(request);
-    // Conservar las cookies que Supabase haya actualizado.
     response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
     return noIndexar(redirect);
   }
@@ -89,7 +80,6 @@ async function proxySupabase(request: NextRequest): Promise<NextResponse> {
   return noIndexar(response);
 }
 
-/** Modo demo (sin Supabase): cookie firmada con HMAC. */
 async function proxyDemo(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
   if (pathname === "/admin/activar" || pathname.startsWith("/admin/auth/")) {

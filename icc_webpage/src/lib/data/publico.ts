@@ -46,22 +46,16 @@ function db() {
   return createSupabasePublicClient();
 }
 
-/** "2026-11-24" → "24/11/2026" */
 function formatearFecha(fechaIso: string): string {
   const [anio, mes, dia] = fechaIso.split("-");
   return anio && mes && dia ? `${dia}/${mes}/${anio}` : fechaIso;
 }
 
 function hoyIso(): string {
-  // Fecha local de Honduras (UTC-6) para decidir qué eventos son próximos.
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Tegucigalpa" }).format(
     new Date()
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Home                                                                */
-/* ------------------------------------------------------------------ */
 
 export interface HeroPublicoDatos {
   antetitulo: string;
@@ -71,7 +65,6 @@ export interface HeroPublicoDatos {
   botonPrimarioHref: string;
   botonSecundario: string;
   botonSecundarioHref: string;
-  /** Foto subida desde el panel; null = la imagen del diseño (CSS). */
   imagenUrl: string | null;
 }
 
@@ -127,7 +120,6 @@ export const obtenerIndicadores = cache(() =>
 
 export interface AreaHome {
   id: string;
-  /** Ancla de la tarjeta en /academico ("area-software"). */
   ancla: string;
   titulo: string;
   pie: string;
@@ -138,7 +130,6 @@ export interface AreaHome {
   anchoTablet: number;
 }
 
-// Tamaños del diseño: la primera tarjeta es grande, las demás pequeñas.
 const DIMENSIONES_AREA = [
   { ancho: 588, alto: 416, anchoTablet: 704 },
   { ancho: 282, alto: 320, anchoTablet: 340 },
@@ -164,7 +155,7 @@ export const obtenerAreasHome = cache(() =>
       .from("areas")
       .select("id, slug, titulo, pie_foto, imagen_url, imagen_alt, tamano, orden")
       .eq("estado", "publicado")
-      .order("tamano") // 'principal' primero
+      .order("tamano")
       .order("orden");
     if (error) throw error;
     return (data ?? []).map((a, i) => ({
@@ -299,10 +290,6 @@ export const obtenerAliados = cache(() =>
     }));
   })
 );
-
-/* ------------------------------------------------------------------ */
-/* Páginas interiores                                                  */
-/* ------------------------------------------------------------------ */
 
 export const obtenerPrincipios = cache(() =>
   conRespaldo<ReadonlyArray<PrincipioInstitucional>>(

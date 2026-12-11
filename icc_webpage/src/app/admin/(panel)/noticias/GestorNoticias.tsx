@@ -281,7 +281,6 @@ export default function GestorNoticias({
                   <article key={noticia.id} className="am-publicacion-row">
                     <div className="am-publicacion-thumb">
                       {esUrlImagen(noticia.fotografia) ? (
-                        // eslint-disable-next-line @next/next/no-img-element
                         <img
                           src={noticia.fotografia}
                           alt={noticia.textoAlternativo || noticia.titulo}

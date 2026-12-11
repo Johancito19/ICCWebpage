@@ -259,7 +259,6 @@ export async function obtenerResumenAdmin(): Promise<ResumenAdmin> {
   });
 }
 
-/** Solo Coordinador. */
 export async function obtenerUsuariosAdmin(): Promise<UsuarioPanel[]> {
   await requireCoordinador();
   if (!supabaseConfigurado()) {

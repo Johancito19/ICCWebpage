@@ -26,9 +26,13 @@ export default function ModalDocente({
   const [especialidad, setEspecialidad] = useState(
     docenteEditar?.especialidadJornada ?? ""
   );
-  const [tamanoTarjeta, setTamanoTarjeta] = useState(
-    docenteEditar?.estadoTexto === "Destacada" ? "Principal (Coordinación)" : "Secundaria"
+  const [esCoordinacion, setEsCoordinacion] = useState(
+    Boolean(docenteEditar?.esCoordinacion)
   );
+  const [correo, setCorreo] = useState(docenteEditar?.correo ?? "");
+  const [whatsapp, setWhatsapp] = useState(docenteEditar?.whatsapp ?? "");
+  const [horario, setHorario] = useState(docenteEditar?.horario ?? "");
+  const [descripcion, setDescripcion] = useState(docenteEditar?.descripcion ?? "");
   const [estadoTexto, setEstadoTexto] = useState(docenteEditar?.estadoTexto ?? "Borrador");
   const [nombreFoto, setNombreFoto] = useState(
     docenteEditar?.fotoUrl
@@ -66,6 +70,11 @@ export default function ModalDocente({
       periodo: docenteEditar ? docenteEditar.periodo : "Nuevo · 2026",
       estadoTexto,
       estadoTipo,
+      esCoordinacion,
+      correo: correo.trim() || undefined,
+      whatsapp: esCoordinacion ? whatsapp.trim() || undefined : undefined,
+      horario: esCoordinacion ? horario.trim() || undefined : undefined,
+      descripcion: esCoordinacion ? descripcion.trim() || undefined : undefined,
       fotoUrl: docenteEditar?.fotoUrl,
       fotoAlt: textoAlternativo.trim() || docenteEditar?.fotoAlt,
     }, archivoFoto, textoAlternativo);
@@ -130,18 +139,16 @@ export default function ModalDocente({
           <div className="adm-hero-grid-2">
             <div className="adm-form-group">
               <label htmlFor="tamano-tarjeta-doc" className="adm-label">
-                Tamaño de tarjeta
+                Ubicación en /docentes
               </label>
               <select
                 id="tamano-tarjeta-doc"
                 className="input-base adm-login-input"
-                value={tamanoTarjeta}
-                onChange={(e) => setTamanoTarjeta(e.target.value)}
+                value={esCoordinacion ? "coordinacion" : "claustro"}
+                onChange={(e) => setEsCoordinacion(e.target.value === "coordinacion")}
               >
-                <option value="Secundaria">Secundaria</option>
-                <option value="Principal (Coordinación)">
-                  Principal (Coordinación)
-                </option>
+                <option value="claustro">Claustro docente</option>
+                <option value="coordinacion">Coordinación Académica (Principal)</option>
               </select>
             </div>
 
@@ -161,6 +168,68 @@ export default function ModalDocente({
               </select>
             </div>
           </div>
+
+          <div className="adm-form-group">
+            <label htmlFor="correo-docente" className="adm-label">
+              Correo institucional
+            </label>
+            <input
+              id="correo-docente"
+              type="email"
+              className="input-base adm-login-input"
+              placeholder="Ej. docente@unicah.edu"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+            />
+          </div>
+
+          {esCoordinacion && (
+            <>
+              <div className="adm-hero-grid-2">
+                <div className="adm-form-group">
+                  <label htmlFor="whatsapp-docente" className="adm-label">
+                    WhatsApp de coordinación
+                  </label>
+                  <input
+                    id="whatsapp-docente"
+                    type="text"
+                    className="input-base adm-login-input"
+                    placeholder="Ej. 50495000563"
+                    value={whatsapp}
+                    onChange={(e) => setWhatsapp(e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-form-group">
+                  <label htmlFor="horario-docente" className="adm-label">
+                    Horario y ubicación
+                  </label>
+                  <input
+                    id="horario-docente"
+                    type="text"
+                    className="input-base adm-login-input"
+                    placeholder="Ej. Edificio de Ingenierías · Lun a Vie 08:00 – 17:00"
+                    value={horario}
+                    onChange={(e) => setHorario(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="adm-form-group">
+                <label htmlFor="descripcion-docente" className="adm-label">
+                  Descripción de Coordinación
+                </label>
+                <textarea
+                  id="descripcion-docente"
+                  rows={2}
+                  className="input-base adm-login-input adm-textarea"
+                  placeholder="Resumen del rol de dirección académica y acompañamiento a estudiantes."
+                  value={descripcion}
+                  onChange={(e) => setDescripcion(e.target.value)}
+                />
+              </div>
+            </>
+          )}
 
           <div className="adm-form-group">
             <span className="adm-label">Fotografía institucional *</span>

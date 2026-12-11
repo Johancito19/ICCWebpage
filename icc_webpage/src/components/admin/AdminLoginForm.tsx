@@ -5,6 +5,7 @@ import {
   iniciarSesionAdmin,
   type LoginActionState,
 } from "@/app/admin/login/actions";
+import { solicitarRecuperacionClave } from "@/lib/acciones/usuarios";
 
 interface AdminLoginFormProps {
   nextPath: string;
@@ -22,6 +23,164 @@ export default function AdminLoginForm({
     FormData
   >(iniciarSesionAdmin, undefined);
   const [mostrarClave, setMostrarClave] = useState(false);
+  const [modoRecuperar, setModoRecuperar] = useState(false);
+  const [correoRecuperar, setCorreoRecuperar] = useState("");
+  const [enviandoRecuperar, setEnviandoRecuperar] = useState(false);
+  const [estadoRecuperar, setEstadoRecuperar] = useState<{
+    tipo: "exito" | "error";
+    mensaje: string;
+  } | null>(null);
+
+  const handleRecuperar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (enviandoRecuperar) return;
+    setEstadoRecuperar(null);
+    setEnviandoRecuperar(true);
+    try {
+      const res = await solicitarRecuperacionClave(correoRecuperar);
+      if (res.ok) {
+        setEstadoRecuperar({
+          tipo: "exito",
+          mensaje:
+            "Si el correo tiene acceso al panel, recibirás un enlace para crear una nueva contraseña.",
+        });
+      } else {
+        setEstadoRecuperar({ tipo: "error", mensaje: res.error });
+      }
+    } catch {
+      setEstadoRecuperar({
+        tipo: "error",
+        mensaje: "No se pudo enviar la solicitud. Intenta nuevamente.",
+      });
+    } finally {
+      setEnviandoRecuperar(false);
+    }
+  };
+
+  if (modoRecuperar) {
+    return (
+      <div className="adm-login-card">
+        <div className="adm-login-header">
+          <h2 className="adm-login-title">Recuperar contraseña</h2>
+          <p className="adm-login-subtitle">
+            Ingresa tu correo institucional para recibir un enlace de restablecimiento.
+          </p>
+        </div>
+
+        {estadoRecuperar && (
+          <div
+            className={`adm-login-alert ${
+              estadoRecuperar.tipo === "exito" ? "adm-login-alert-success" : ""
+            }`}
+            role={estadoRecuperar.tipo === "error" ? "alert" : "status"}
+            aria-live="polite"
+          >
+            <div className="adm-login-alert-body">
+              <strong className="adm-login-alert-title">
+                {estadoRecuperar.tipo === "exito"
+                  ? "Solicitud enviada"
+                  : "Revisa tu correo"}
+              </strong>
+              <p className="adm-login-alert-msg">{estadoRecuperar.mensaje}</p>
+            </div>
+          </div>
+        )}
+
+        <form onSubmit={handleRecuperar} className="adm-login-form" noValidate>
+          <div className="adm-form-group">
+            <label htmlFor="correo-recuperar" className="adm-label">
+              Correo institucional
+            </label>
+            <div className="adm-input-wrap">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="adm-input-icon"
+                aria-hidden="true"
+              >
+                <rect
+                  x="2"
+                  y="4"
+                  width="20"
+                  height="16"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                />
+                <path
+                  d="M22 6.5L12.97 12.22C12.38 12.59 11.62 12.59 11.03 12.22L2 6.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <input
+                id="correo-recuperar"
+                name="correoRecuperar"
+                type="email"
+                autoComplete="username"
+                placeholder="usuario@unicah.edu"
+                className="adm-login-field"
+                value={correoRecuperar}
+                onChange={(e) => setCorreoRecuperar(e.target.value)}
+                required
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={enviandoRecuperar}
+            className="btn-amarillo adm-login-submit"
+          >
+            <span>{enviandoRecuperar ? "Enviando..." : "Enviar enlace"}</span>
+          </button>
+
+          <div className="adm-login-row">
+            <button
+              type="button"
+              className="adm-login-link"
+              onClick={() => {
+                setModoRecuperar(false);
+                setEstadoRecuperar(null);
+              }}
+            >
+              Volver a iniciar sesión
+            </button>
+          </div>
+        </form>
+
+        <div className="adm-login-card-footer">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="adm-shield-icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.5 4.3-1.3 7.5-5.6 7.5-10.5V5.8L12 2.5z"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
+            />
+            <path
+              d="m9 12.2 2 2 4-4.2"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>Acceso exclusivo para personal autorizado de ICC · UNICAH</span>
+        </div>
+      </div>
+    );
+  }
 
   const errorBanner = state?.error
     ? {
@@ -257,6 +416,17 @@ export default function AdminLoginForm({
             />
             <span>Mantener sesión</span>
           </label>
+
+          <button
+            type="button"
+            className="adm-login-link"
+            onClick={() => {
+              setModoRecuperar(true);
+              setEstadoRecuperar(null);
+            }}
+          >
+            ¿Olvidaste tu contraseña?
+          </button>
         </div>
 
         <button

@@ -118,10 +118,6 @@ async function eliminar(nombre: TablaEditable, id: string): Promise<ResultadoAcc
   return { ok: true, dato: undefined };
 }
 
-/* ------------------------------------------------------------------ */
-/* Hero y cifras                                                       */
-/* ------------------------------------------------------------------ */
-
 export async function guardarHero(hero: DatosHeroEditor): Promise<ResultadoAccion<DatosHeroEditor>> {
   const sesion = await verificarSesion();
   if (!sesion.ok) return sesion;
@@ -134,7 +130,6 @@ export async function guardarHero(hero: DatosHeroEditor): Promise<ResultadoAccio
   return { ok: true, dato: hero };
 }
 
-/** Guarda la fotografía de portada (URL ya subida a Storage) y su texto alternativo. */
 export async function guardarFotoHero(foto: {
   url: string | null;
   textoAlternativo: string;
@@ -171,17 +166,12 @@ export async function guardarCifras(
   return { ok: true, dato: cifras };
 }
 
-/* ------------------------------------------------------------------ */
-/* Noticias y eventos                                                  */
-/* ------------------------------------------------------------------ */
-
 export async function guardarNoticia(noticia: NoticiaAdmin): Promise<ResultadoAccion<NoticiaAdmin>> {
   const sesion = await verificarSesion();
   if (!sesion.ok) return sesion;
   if (!supabaseConfigurado()) return { ok: true, dato: noticia };
 
   if (noticia.destacada) {
-    // Solo puede haber una destacada: quitar la marca a las demás.
     const supabase = await createSupabaseServerClient();
     let q = supabase.from("noticias").update({ destacada: false }).eq("destacada", true);
     if (esIdDeBaseDeDatos(noticia.id)) q = q.neq("id", noticia.id);
@@ -207,10 +197,6 @@ export async function eliminarEvento(id: string) {
   return eliminar("eventos", id);
 }
 
-/* ------------------------------------------------------------------ */
-/* Áreas y aliados                                                     */
-/* ------------------------------------------------------------------ */
-
 export async function guardarArea(area: AreaAdmin): Promise<ResultadoAccion<AreaAdmin>> {
   const sesion = await verificarSesion();
   if (!sesion.ok) return sesion;
@@ -222,7 +208,6 @@ export async function eliminarArea(id: string) {
   return eliminar("areas", id);
 }
 
-/** Guarda el orden de las tarjetas de áreas (ids en el orden deseado). */
 export async function reordenarAreas(ids: string[]): Promise<ResultadoAccion> {
   const sesion = await verificarSesion();
   if (!sesion.ok) return sesion;
@@ -252,18 +237,33 @@ export async function eliminarAliado(id: string) {
   return eliminar("aliados", id);
 }
 
-/* ------------------------------------------------------------------ */
-/* Docentes y junta AEICC                                              */
-/* ------------------------------------------------------------------ */
-
 export async function guardarDocente(
   docente: PerfilDocenteAdmin,
-  /** Foto ya subida a Storage (opcional). */
   foto?: { url: string; textoAlternativo: string } | null
 ): Promise<ResultadoAccion<PerfilDocenteAdmin>> {
   const sesion = await verificarSesion();
   if (!sesion.ok) return sesion;
+
+  const whatsappLimpio = docente.whatsapp ? docente.whatsapp.replace(/\D/g, "") : "";
+  if (docente.esCoordinacion && whatsappLimpio && !/^[0-9]{8,15}$/.test(whatsappLimpio)) {
+    return {
+      ok: false,
+      error: "El número de WhatsApp debe tener entre 8 y 15 dígitos (ej. 50495000563).",
+    };
+  }
+
   if (!supabaseConfigurado()) return { ok: true, dato: docente };
+
+  if (docente.esCoordinacion) {
+    const supabase = await createSupabaseServerClient();
+    let q = supabase
+      .from("docentes")
+      .update({ es_coordinacion: false })
+      .eq("es_coordinacion", true);
+    if (esIdDeBaseDeDatos(docente.id)) q = q.neq("id", docente.id);
+    const { error } = await q;
+    if (error) return { ok: false, error: mensajeError(error) };
+  }
 
   const fila = docenteADb(docente);
   if (foto?.url) {
@@ -273,7 +273,6 @@ export async function guardarDocente(
   return guardar("docentes", docente.id, fila, docenteDesdeDb);
 }
 
-/** Plan de estudios (solo Coordinador). `url` = PDF ya subido a Storage, o null para no cambiarlo. */
 export async function guardarPlanEstudios(plan: {
   nombreArchivo: string;
   url: string | null;
