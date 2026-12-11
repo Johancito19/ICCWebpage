@@ -7,11 +7,6 @@ interface ModalNoticiaProps {
   abierto: boolean;
   noticiaEditar: NoticiaAdmin | null;
   onCerrar: () => void;
-  /**
-   * Recibe la noticia y la foto elegida (si hay). Si devuelve false
-   * (error al guardar) el modal queda abierto para corregir.
-   * El padre debe montar el modal solo cuando está abierto.
-   */
   onGuardar: (noticia: NoticiaAdmin, archivoFoto: File | null) => void | boolean | Promise<boolean>;
   guardando?: boolean;
 }

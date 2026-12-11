@@ -3,7 +3,6 @@ import HeroInterior from "@/components/publico/HeroInterior";
 import { obtenerDocentes } from "@/lib/data/publico";
 import { esUrlImagen } from "@/lib/imagenes";
 
-// Se regenera al publicar desde el panel; respaldo cada 5 minutos.
 export const revalidate = 300;
 
 export const metadata: Metadata = {

@@ -80,7 +80,6 @@ export default function EditorHero({
 
   return (
     <main className="adm-hero-editor">
-      {/* Columna izquierda: Formulario editable */}
       <section className="tarjeta adm-hero-form-card">
         <div className="adm-hero-block">
           <h2 className="adm-hero-section-title">
@@ -163,7 +162,6 @@ export default function EditorHero({
 
         <hr className="adm-hero-divider" />
 
-        {/* Bloque Cifras Clave */}
         <div className="adm-hero-block">
           <h2 className="adm-hero-section-title">Cifras clave</h2>
           <p className="adm-hero-subhint">
@@ -241,7 +239,6 @@ export default function EditorHero({
         </div>
       </section>
 
-      {/* Columna derecha: Vista previa en vivo */}
       <aside className="tarjeta adm-hero-preview-card">
         <div className="adm-preview-header">
           <h3 className="adm-preview-title">
@@ -252,7 +249,6 @@ export default function EditorHero({
           </p>
         </div>
 
-        {/* Mini-preview del Hero */}
         <div className="adm-preview-hero-box">
           <span className="adm-preview-kicker">— {hero.antetitulo}</span>
           <h4 className="adm-preview-heading">{hero.titular}</h4>
@@ -268,7 +264,6 @@ export default function EditorHero({
           </div>
         </div>
 
-        {/* Mini-preview de ICC en perspectiva */}
         <div className="adm-preview-stats-box">
           <span className="adm-preview-kicker">— ICC en perspectiva</span>
           <div className="adm-preview-stats-grid">
@@ -299,7 +294,6 @@ export default function EditorHero({
           </div>
         </div>
 
-        {/* Bloque fotografía de portada actual */}
         <div className="adm-preview-photo-box">
           <strong className="adm-preview-photo-title">
             Fotografía de portada actual

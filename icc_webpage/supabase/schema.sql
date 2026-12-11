@@ -1,34 +1,3 @@
--- =====================================================================
---  Portal ICC · UNICAH — Esquema completo para Supabase
---  Pegar completo en: Supabase → SQL Editor → New query → Run
---
---  Es idempotente: se puede volver a ejecutar sin perder datos
---  (usa IF NOT EXISTS, CREATE OR REPLACE y ON CONFLICT DO NOTHING).
---
---  Contenido:
---    1. Tipos (enums)
---    2. Tablas
---    3. Funciones de roles y utilidades
---    4. Triggers (updated_at, bitácora, perfiles)
---    5. Seguridad a nivel de fila (RLS)
---    6. Permisos de la API
---    7. Storage (bucket "portal" para imágenes y PDF)
---    8. Datos iniciales (el contenido que hoy está en src/data)
---    9. Crear el primer Coordinador (paso manual, al final)
---
---  Roles del panel:
---    COORDINADOR → todo: contenido, borrar, usuarios y contenido
---                  institucional (misión, plan de estudios, datos de carrera).
---    EDITOR      → crea y edita contenido (hero, cifras, noticias, eventos,
---                  áreas, aliados, docentes, junta AEICC). No borra ni
---                  administra usuarios.
---  Visitante (anon) → solo lee lo publicado y puede enviar sugerencias.
--- =====================================================================
-
-
--- =====================================================================
--- 1. TIPOS
--- =====================================================================
 do $$ begin
   create type public.rol_admin as enum ('COORDINADOR', 'EDITOR');
 exception when duplicate_object then null; end $$;
@@ -45,12 +14,6 @@ do $$ begin
   create type public.tamano_tarjeta as enum ('principal', 'secundaria');
 exception when duplicate_object then null; end $$;
 
-
--- =====================================================================
--- 2. TABLAS
--- =====================================================================
-
--- Perfiles del panel (1 a 1 con auth.users)
 create table if not exists public.perfiles (
   id             uuid primary key references auth.users (id) on delete cascade,
   nombre         text not null,
@@ -63,7 +26,6 @@ create table if not exists public.perfiles (
   updated_by     uuid references auth.users (id) on delete set null
 );
 
--- Hero de la página de inicio (una sola fila, id = 1)
 create table if not exists public.contenido_hero (
   id                     smallint primary key default 1 check (id = 1),
   antetitulo             text not null,
@@ -80,7 +42,6 @@ create table if not exists public.contenido_hero (
   updated_by             uuid references auth.users (id) on delete set null
 );
 
--- Cifras clave (Estudiantes, Docentes, Laboratorios, Convenios)
 create table if not exists public.indicadores (
   id          uuid primary key default gen_random_uuid(),
   clave       text not null unique,
@@ -93,7 +54,6 @@ create table if not exists public.indicadores (
   updated_by  uuid references auth.users (id) on delete set null
 );
 
--- Áreas y laboratorios (Home + /academico)
 create table if not exists public.areas (
   id              uuid primary key default gen_random_uuid(),
   slug            text not null unique,
@@ -113,7 +73,6 @@ create table if not exists public.areas (
   updated_by      uuid references auth.users (id) on delete set null
 );
 
--- Noticias
 create table if not exists public.noticias (
   id                 uuid primary key default gen_random_uuid(),
   slug               text not null unique,
@@ -132,13 +91,11 @@ create table if not exists public.noticias (
   updated_by         uuid references auth.users (id) on delete set null
 );
 
--- Solo una noticia destacada a la vez
 create unique index if not exists noticias_una_destacada
   on public.noticias (destacada) where destacada;
 create index if not exists noticias_publicadas_idx
   on public.noticias (estado, fecha_publicacion desc);
 
--- Eventos (agenda)
 create table if not exists public.eventos (
   id                  uuid primary key default gen_random_uuid(),
   nombre              text not null,
@@ -157,7 +114,6 @@ create table if not exists public.eventos (
 
 create index if not exists eventos_agenda_idx on public.eventos (estado, fecha);
 
--- Aliados de vinculación (logos)
 create table if not exists public.aliados (
   id          uuid primary key default gen_random_uuid(),
   nombre      text not null unique,
@@ -170,7 +126,6 @@ create table if not exists public.aliados (
   updated_by  uuid references auth.users (id) on delete set null
 );
 
--- Docentes y coordinación académica
 create table if not exists public.docentes (
   id               uuid primary key default gen_random_uuid(),
   nombre           text not null,
@@ -193,15 +148,12 @@ create table if not exists public.docentes (
   updated_by       uuid references auth.users (id) on delete set null
 );
 
--- Proyectos creados con una versión anterior de este script
 alter table public.docentes add column if not exists whatsapp text
   check (whatsapp is null or whatsapp ~ '^[0-9]{8,15}$');
 
--- Solo una persona en coordinación
 create unique index if not exists docentes_una_coordinacion
   on public.docentes (es_coordinacion) where es_coordinacion;
 
--- Junta directiva AEICC
 create table if not exists public.junta_aeicc (
   id            uuid primary key default gen_random_uuid(),
   cargo         text not null,
@@ -219,7 +171,6 @@ create table if not exists public.junta_aeicc (
   unique (cargo, nombre)
 );
 
--- Misión, visión y valores
 create table if not exists public.principios (
   id           text primary key check (id in ('mision', 'vision', 'valores')),
   titulo       text not null,
@@ -230,7 +181,6 @@ create table if not exists public.principios (
   updated_by   uuid references auth.users (id) on delete set null
 );
 
--- Datos generales de la carrera (/academico)
 create table if not exists public.datos_carrera (
   id          uuid primary key default gen_random_uuid(),
   etiqueta    text not null unique,
@@ -241,7 +191,6 @@ create table if not exists public.datos_carrera (
   updated_by  uuid references auth.users (id) on delete set null
 );
 
--- Documentos descargables (plan de estudios, etc.)
 create table if not exists public.documentos (
   id              uuid primary key default gen_random_uuid(),
   clave           text not null unique,
@@ -254,7 +203,6 @@ create table if not exists public.documentos (
   updated_by      uuid references auth.users (id) on delete set null
 );
 
--- Voz Estudiantil: sugerencias enviadas desde la web pública
 create table if not exists public.sugerencias (
   id          uuid primary key default gen_random_uuid(),
   nombre      text check (nombre is null or char_length(nombre) <= 120),
@@ -264,7 +212,6 @@ create table if not exists public.sugerencias (
   created_at  timestamptz not null default now()
 );
 
--- Bitácora de cambios del panel (se llena sola con triggers)
 create table if not exists public.bitacora (
   id           bigint generated always as identity primary key,
   tabla        text not null,
@@ -276,12 +223,6 @@ create table if not exists public.bitacora (
 
 create index if not exists bitacora_tabla_idx on public.bitacora (tabla, created_at desc);
 
-
--- =====================================================================
--- 3. FUNCIONES DE ROLES Y UTILIDADES
--- =====================================================================
-
--- Rol del usuario actual (null si no es un perfil activo)
 create or replace function public.rol_actual()
 returns public.rol_admin
 language sql stable security definer set search_path = ''
@@ -300,8 +241,6 @@ returns boolean
 language sql stable security definer set search_path = ''
 as $$ select public.rol_actual() = 'COORDINADOR' $$;
 
--- Se llama al iniciar sesión: guarda el último acceso y activa
--- a los usuarios invitados (pendiente → activo). No reactiva suspendidos.
 create or replace function public.registrar_acceso()
 returns public.perfiles
 language plpgsql security definer set search_path = ''
@@ -320,8 +259,6 @@ begin
 end
 $$;
 
--- Las funciones de rol se usan dentro de las políticas RLS, que también
--- evalúa el visitante anónimo (para él devuelven null/false).
 revoke execute on function public.rol_actual()       from public;
 revoke execute on function public.es_admin()         from public;
 revoke execute on function public.es_coordinador()   from public;
@@ -331,12 +268,6 @@ grant  execute on function public.es_admin()         to anon, authenticated;
 grant  execute on function public.es_coordinador()   to anon, authenticated;
 grant  execute on function public.registrar_acceso() to authenticated;
 
-
--- =====================================================================
--- 4. TRIGGERS
--- =====================================================================
-
--- updated_at / updated_by automáticos
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql set search_path = ''
@@ -348,7 +279,6 @@ begin
 end
 $$;
 
--- Bitácora de cambios
 create or replace function public.registrar_bitacora()
 returns trigger
 language plpgsql security definer set search_path = ''
@@ -388,10 +318,6 @@ begin
   end loop;
 end $$;
 
--- Crear perfil automáticamente al crear/invitar un usuario en Auth.
--- El rol se toma de app_metadata (solo lo puede poner el servidor con la
--- service role), nunca de user_metadata, para evitar que alguien se
--- registre como COORDINADOR.
 create or replace function public.manejar_nuevo_usuario()
 returns trigger
 language plpgsql security definer set search_path = ''
@@ -417,7 +343,6 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.manejar_nuevo_usuario();
 
--- Mantener el correo del perfil igual al de Auth
 create or replace function public.sincronizar_correo_usuario()
 returns trigger
 language plpgsql security definer set search_path = ''
@@ -435,10 +360,6 @@ create trigger on_auth_user_email_updated
   after update of email on auth.users
   for each row execute function public.sincronizar_correo_usuario();
 
--- Un coordinador no puede quitarse su propio rol ni suspenderse
--- (evita quedarse sin nadie que administre el panel).
--- Única excepción: la activación de un invitado (pendiente → activo)
--- que hace registrar_acceso() al primer inicio de sesión.
 create or replace function public.proteger_perfil_propio()
 returns trigger
 language plpgsql set search_path = ''
@@ -463,10 +384,6 @@ create trigger trg_perfiles_proteger
   before update on public.perfiles
   for each row execute function public.proteger_perfil_propio();
 
-
--- =====================================================================
--- 5. SEGURIDAD A NIVEL DE FILA (RLS)
--- =====================================================================
 alter table public.perfiles        enable row level security;
 alter table public.contenido_hero  enable row level security;
 alter table public.indicadores     enable row level security;
@@ -482,9 +399,6 @@ alter table public.documentos      enable row level security;
 alter table public.sugerencias     enable row level security;
 alter table public.bitacora        enable row level security;
 
--- Contenido con estado (publicado/borrador):
---   todos leen lo publicado; el panel lee todo;
---   Editor y Coordinador crean/editan; solo Coordinador borra.
 do $$
 declare
   t text;
@@ -514,7 +428,6 @@ begin
   end loop;
 end $$;
 
--- Contenido sin estado que edita el Editor: hero e indicadores
 do $$
 declare
   t text;
@@ -543,7 +456,6 @@ begin
   end loop;
 end $$;
 
--- Contenido institucional: solo Coordinador escribe
 do $$
 declare
   t text;
@@ -562,8 +474,6 @@ begin
   end loop;
 end $$;
 
--- Perfiles: cada quien ve el suyo; el Coordinador ve y edita a todos.
--- Altas y bajas se hacen desde el servidor (service role) al invitar/eliminar.
 drop policy if exists perfiles_lectura on public.perfiles;
 drop policy if exists perfiles_editar  on public.perfiles;
 create policy perfiles_lectura on public.perfiles for select to authenticated
@@ -571,7 +481,6 @@ create policy perfiles_lectura on public.perfiles for select to authenticated
 create policy perfiles_editar on public.perfiles for update to authenticated
   using ((select public.es_coordinador())) with check ((select public.es_coordinador()));
 
--- Sugerencias: cualquiera envía; solo el panel lee y gestiona.
 drop policy if exists sugerencias_enviar on public.sugerencias;
 drop policy if exists sugerencias_leer   on public.sugerencias;
 drop policy if exists sugerencias_editar on public.sugerencias;
@@ -585,15 +494,10 @@ create policy sugerencias_editar on public.sugerencias for update to authenticat
 create policy sugerencias_borrar on public.sugerencias for delete to authenticated
   using ((select public.es_coordinador()));
 
--- Bitácora: solo lectura para el panel
 drop policy if exists bitacora_leer on public.bitacora;
 create policy bitacora_leer on public.bitacora for select to authenticated
   using ((select public.es_admin()));
 
-
--- =====================================================================
--- 6. PERMISOS DE LA API (RLS decide qué filas)
--- =====================================================================
 grant usage on schema public to anon, authenticated;
 
 grant select on
@@ -613,15 +517,9 @@ grant insert on public.sugerencias to anon, authenticated;
 grant select, update, delete on public.sugerencias to authenticated;
 grant select on public.bitacora to authenticated;
 
-
--- =====================================================================
--- 7. STORAGE: bucket público "portal"
---    Carpetas sugeridas: hero/, noticias/, areas/, aliados/, docentes/,
---    junta/, documentos/
--- =====================================================================
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
-  'portal', 'portal', true, 10485760,  -- 10 MB
+  'portal', 'portal', true, 10485760,
   array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml', 'application/pdf']
 )
 on conflict (id) do update
@@ -634,8 +532,6 @@ drop policy if exists portal_subir         on storage.objects;
 drop policy if exists portal_actualizar    on storage.objects;
 drop policy if exists portal_borrar        on storage.objects;
 
--- La lectura pública de archivos no necesita política (bucket público);
--- esta permite al panel listar y reemplazar archivos.
 create policy portal_lectura_panel on storage.objects for select to authenticated
   using (bucket_id = 'portal' and (select public.es_admin()));
 create policy portal_subir on storage.objects for insert to authenticated
@@ -645,13 +541,6 @@ create policy portal_actualizar on storage.objects for update to authenticated
   with check (bucket_id = 'portal' and (select public.es_admin()));
 create policy portal_borrar on storage.objects for delete to authenticated
   using (bucket_id = 'portal' and (select public.es_admin()));
-
-
--- =====================================================================
--- 8. DATOS INICIALES (contenido actual del sitio)
---    Las imágenes apuntan a /public del proyecto. Al subir nuevas
---    imágenes desde el panel, se guardará la URL de Storage.
--- =====================================================================
 
 insert into public.contenido_hero
   (id, antetitulo, titular, subtitulo, boton_primario, boton_primario_href,
@@ -818,20 +707,3 @@ insert into public.documentos (clave, etiqueta, nombre_archivo, archivo_url, det
   ('plan_estudios', 'Documento PDF Oficial', 'plan-estudios-icc-unicah.pdf',
    '/plan-estudios-icc-unicah.pdf', 'Versión 2026 · 1.5 MB · Descarga pública')
 on conflict (clave) do nothing;
-
-
--- =====================================================================
--- 9. PRIMER COORDINADOR (paso manual)
---
---  a) Supabase → Authentication → Users → "Add user" → "Create new user"
---     con tu correo y contraseña (marca "Auto Confirm User").
---  b) Ejecuta esto cambiando el correo:
---
---     update public.perfiles
---        set rol = 'COORDINADOR', estado = 'activo', nombre = 'Tu Nombre'
---      where correo = 'tu.correo@unicah.edu';
---
---  c) Recomendado: Authentication → Sign In / Providers → Email →
---     desactiva "Allow new users to sign up". Los usuarios nuevos se
---     invitan desde el panel (/admin/usuarios).
--- =====================================================================

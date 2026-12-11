@@ -7,7 +7,6 @@ interface ModalAliadoProps {
   abierto: boolean;
   posicionDisponible: number;
   onCerrar: () => void;
-  /** Recibe el aliado y el logo elegido. Si devuelve false el modal queda abierto. */
   onGuardar: (aliado: AliadoAdmin, archivoLogo: File | null) => void | boolean | Promise<boolean>;
   guardando?: boolean;
 }

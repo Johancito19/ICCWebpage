@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { MouseEvent } from "react";
 import MenuMovil from "@/components/publico/MenuMovil";
+import { conBase } from "@/lib/imagenes";
 
 const navigation = [
   { label: "Inicio", href: "/" },
@@ -86,7 +87,7 @@ export default function EncabezadoPublico() {
         >
           <Image
             className="pub-brand-emblem"
-            src="/img/publico/emblema-unicah.svg"
+            src={conBase("/img/publico/emblema-unicah.svg")}
             alt=""
             width={44}
             height={44}

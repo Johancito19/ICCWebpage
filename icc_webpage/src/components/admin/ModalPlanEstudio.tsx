@@ -7,7 +7,6 @@ interface ModalPlanEstudioProps {
   abierto: boolean;
   planActual: DocumentoPlanEstudios;
   onCerrar: () => void;
-  /** Recibe el plan y el PDF elegido. Si devuelve false el modal queda abierto. */
   onGuardar: (
     nuevoPlan: DocumentoPlanEstudios,
     archivo: File | null
@@ -141,4 +140,3 @@ export default function ModalPlanEstudio({
     </div>
   );
 }
-

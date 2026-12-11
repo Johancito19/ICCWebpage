@@ -5,12 +5,7 @@ import type { Database } from "./database.types";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./config";
 import { ajustarOpcionesCookie, COOKIE_SESION_TEMPORAL } from "./cookies";
 
-/**
- * Cliente de Supabase para Server Components, Server Actions y Route Handlers.
- * Usa la sesión del usuario (cookies), así que respeta las políticas RLS.
- */
 export async function createSupabaseServerClient(opciones?: {
-  /** Forzar sesión temporal (sin maxAge). Por defecto se lee de la cookie. */
   sesionTemporal?: boolean;
 }) {
   const cookieStore = await cookies();
@@ -33,8 +28,6 @@ export async function createSupabaseServerClient(opciones?: {
             )
           );
         } catch {
-          // Llamado desde un Server Component: no se pueden escribir cookies.
-          // No pasa nada, el proxy (src/proxy.ts) ya refresca la sesión.
         }
       },
     },

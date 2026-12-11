@@ -7,7 +7,6 @@
   --color-black: #000000;
   --color-white: #ffffff;
 
-  /* Colores de estado del panel */
   --color-success: #0a8a4a;
   --color-warning: #c77700;
   --color-error: #c0191c;
@@ -16,7 +15,6 @@
   --radius-pill: 999px;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
 
-  /* Tokens de movimiento calibrados */
   --m-in: 150ms;
   --m-out: 120ms;
   --m-press: 90ms;
@@ -61,7 +59,6 @@ img {
   max-width: 100%;
 }
 
-/* Componentes base compartidos */
 .btn-amarillo {
   display: inline-flex;
   align-items: center;

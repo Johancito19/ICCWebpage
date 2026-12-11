@@ -15,11 +15,6 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { mensajeError, type ResultadoAccion } from "./tipos";
 
-/*
- * Gestión de usuarios del panel. Solo Coordinador.
- * Invitar y eliminar usan la clave secreta (SUPABASE_SECRET_KEY) en servidor.
- */
-
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function verificarCoordinador(): Promise<ResultadoAccion<string>> {
@@ -33,12 +28,6 @@ async function verificarCoordinador(): Promise<ResultadoAccion<string>> {
 
 const ES_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 
-/**
- * Dirección que va en los enlaces de los correos.
- * Usa NEXT_PUBLIC_SITE_URL; si esa variable apunta a localhost pero el panel
- * se está usando desde un dominio real, usa el dominio real (si no, el enlace
- * del correo solo abriría en la compu donde corre el servidor).
- */
 async function urlDelSitio(): Promise<string> {
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
@@ -98,7 +87,6 @@ export async function invitarUsuario(datos: {
     };
   }
 
-  // El trigger crea el perfil como EDITOR/pendiente; aquí se asigna el rol elegido.
   const { data: perfil, error: errorPerfil } = await admin
     .from("perfiles")
     .update({ nombre, rol: rolADb(datos.rol) })
@@ -145,7 +133,6 @@ export async function eliminarUsuario(id: string): Promise<ResultadoAccion> {
   if (id === permiso.dato) return { ok: false, error: "No puedes eliminar tu propia cuenta." };
   if (!supabaseConfigurado()) return { ok: true, dato: undefined };
 
-  // Borrar el usuario de Auth elimina también su perfil (ON DELETE CASCADE).
   const admin = createSupabaseAdminClient();
   const { error } = await admin.auth.admin.deleteUser(id);
   if (error) return { ok: false, error: mensajeError(error) };
@@ -154,7 +141,6 @@ export async function eliminarUsuario(id: string): Promise<ResultadoAccion> {
   return { ok: true, dato: undefined };
 }
 
-/** Vuelve a enviar el correo de invitación a un usuario pendiente. */
 export async function reenviarInvitacion(id: string): Promise<ResultadoAccion> {
   const permiso = await verificarCoordinador();
   if (!permiso.ok) return permiso;
@@ -178,8 +164,6 @@ export async function reenviarInvitacion(id: string): Promise<ResultadoAccion> {
   });
   if (!errorInvitacion) return { ok: true, dato: undefined };
 
-  // Si ya abrió un enlace antes, Supabase lo da por registrado y no deja
-  // invitarlo otra vez: se le manda un correo para crear su contraseña.
   const { error: errorRecuperacion } = await admin.auth.resetPasswordForEmail(perfil.correo, {
     redirectTo: enlaceDeConfirmacion(sitio),
   });
@@ -187,10 +171,6 @@ export async function reenviarInvitacion(id: string): Promise<ResultadoAccion> {
   return { ok: true, dato: undefined };
 }
 
-/**
- * "¿Olvidaste tu clave?": envía un correo para crear una nueva contraseña.
- * Siempre responde ok para no revelar qué correos existen.
- */
 export async function solicitarRecuperacionClave(correo: string): Promise<ResultadoAccion> {
   const limpio = correo.trim().toLowerCase();
   if (!CORREO_VALIDO.test(limpio)) return { ok: false, error: "Ingresa un correo válido." };

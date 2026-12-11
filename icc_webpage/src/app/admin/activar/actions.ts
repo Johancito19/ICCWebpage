@@ -27,7 +27,6 @@ export async function crearContrasena(
     return { error: "No se pudo guardar la contraseña. Solicita un nuevo enlace." };
   }
 
-  // Marca el acceso y activa al usuario invitado.
   const { data: perfil } = await supabase.rpc("registrar_acceso");
   if (!perfil || perfil.estado !== "activo") {
     await supabase.auth.signOut();

@@ -16,7 +16,6 @@ import {
 
 interface GestorUsuariosProps {
   usuariosIniciales: UsuarioAdmin[];
-  /** id del usuario con sesión (para marcar "Tú" y bloquear su fila). */
   miId: string;
 }
 

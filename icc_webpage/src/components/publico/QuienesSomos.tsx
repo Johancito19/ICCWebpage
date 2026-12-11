@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { conBase } from "@/lib/imagenes";
 
 export default function QuienesSomos() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -51,18 +52,18 @@ export default function QuienesSomos() {
           <picture>
             <source
               media="(width < 40rem)"
-              srcSet="/img/publico/quienes-somos-movil.webp"
+              srcSet={conBase("/img/publico/quienes-somos-movil.webp")}
               width={346}
               height={316}
             />
             <source
               media="(width < 64rem)"
-              srcSet="/img/publico/quienes-somos-tablet.webp"
+              srcSet={conBase("/img/publico/quienes-somos-tablet.webp")}
               width={704}
               height={480}
             />
             <Image
-              src="/img/publico/quienes-somos.webp"
+              src={conBase("/img/publico/quienes-somos.webp")}
               alt="Cuatro estudiantes conversan alrededor de una mesa con una computadora portátil."
               width={588}
               height={480}

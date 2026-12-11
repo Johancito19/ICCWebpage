@@ -42,15 +42,6 @@ import {
   type UsuarioPanel,
 } from "./mapeos";
 
-/*
- * Lecturas del panel (incluye borradores). Requieren sesión.
- * Sin Supabase configurado devuelven los datos ficticios de src/data.
- *
- * Uso en una página del panel (Server Component):
- *   const noticias = await obtenerNoticiasAdmin();
- *   return <NoticiasCliente noticiasIniciales={noticias} />;
- */
-
 async function leer<T>(respaldo: T, consulta: () => Promise<T>): Promise<T> {
   await requireAdminSession();
   if (!supabaseConfigurado()) return respaldo;
@@ -184,7 +175,6 @@ export async function obtenerJuntaAdmin(): Promise<MiembroJuntaAdmin[]> {
 
 export interface ResumenAdmin {
   metricas: MetricaDashboard[];
-  /** Fecha de la última edición por sección del Resumen (id de SECCIONES_HOME_ADMIN). */
   actualizaciones: Partial<Record<string, string>>;
 }
 
@@ -195,7 +185,6 @@ const FORMATO_FECHA_CORTA = new Intl.DateTimeFormat("es-HN", {
   timeZone: "America/Tegucigalpa",
 });
 
-/** Métricas del Resumen General y fecha de última edición por sección. */
 export async function obtenerResumenAdmin(): Promise<ResumenAdmin> {
   return leer<ResumenAdmin>({ metricas: METRICAS_DASHBOARD, actualizaciones: {} }, async () => {
     const supabase = await createSupabaseServerClient();

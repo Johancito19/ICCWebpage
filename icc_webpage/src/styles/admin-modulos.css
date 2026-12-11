@@ -1,6 +1,3 @@
-/* Estilos Panel Admin Módulos (Valeria) - Prefijo: .admm- */
-
-/* Noticias */
 .am-noticias-page {
   padding: 1.5rem;
   color: #071b55;
@@ -806,7 +803,6 @@
   }
 }
 
-/* Áreas */
 .admm-areas-page {
   display: flex;
   flex-direction: column;
@@ -1333,7 +1329,6 @@
   }
 }
 
-/* Usuarios */
 .uax-page {
   width: 100%;
   color: #061b55;

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import { conBase } from "@/lib/imagenes";
 
 type MenuMovilProps = {
   navigation: ReadonlyArray<{ label: string; href: string }>;
@@ -100,7 +101,7 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
             >
               <Image
                 className="pub-brand-emblem"
-                src="/img/publico/emblema-unicah-blanco.svg"
+                src={conBase("/img/publico/emblema-unicah-blanco.svg")}
                 alt=""
                 width={40}
                 height={40}

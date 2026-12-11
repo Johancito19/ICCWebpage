@@ -7,7 +7,6 @@ interface ModalReemplazarFotoProps {
   nombreNoticia: string;
   fotografiaActual: string;
   onCerrar: () => void;
-  /** Recibe el archivo elegido. Si devuelve false, el modal queda abierto. */
   onGuardar: (archivo: File) => void | boolean | Promise<boolean>;
   guardando?: boolean;
 }
@@ -20,7 +19,6 @@ export default function ModalReemplazarFoto({
   onGuardar,
   guardando = false,
 }: ModalReemplazarFotoProps) {
-  // El padre monta el modal solo cuando está abierto, así empieza vacío.
   const [archivo, setArchivo] = useState<File | null>(null);
 
   if (!abierto) return null;

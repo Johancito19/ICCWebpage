@@ -12,7 +12,7 @@ const TIPOS_PERMITIDOS = [
   "image/svg+xml",
   "application/pdf",
 ];
-const TAMANO_MAXIMO = 10 * 1024 * 1024; // 10 MB (igual que el bucket)
+const TAMANO_MAXIMO = 10 * 1024 * 1024;
 
 export type CarpetaPortal =
   | "hero"
@@ -23,14 +23,6 @@ export type CarpetaPortal =
   | "junta"
   | "documentos";
 
-/**
- * Sube un archivo al bucket "portal" desde el navegador del panel y devuelve
- * su URL pública. Las políticas de Storage solo permiten subir a usuarios
- * activos del panel.
- *
- *   const r = await subirArchivoPortal(archivo, "noticias");
- *   if (r.ok) setNoticia({ ...noticia, fotografia: r.url });
- */
 export async function subirArchivoPortal(
   archivo: File,
   carpeta: CarpetaPortal

@@ -7,11 +7,6 @@ interface ModalDocenteProps {
   abierto: boolean;
   docenteEditar: PerfilDocenteAdmin | null;
   onCerrar: () => void;
-  /**
-   * Recibe el docente, la foto elegida (si hay) y su texto alternativo.
-   * Si devuelve false el modal queda abierto. El padre monta el modal solo
-   * cuando está abierto.
-   */
   onGuardar: (
     docente: PerfilDocenteAdmin,
     archivoFoto: File | null,

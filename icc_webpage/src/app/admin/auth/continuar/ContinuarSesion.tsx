@@ -7,10 +7,6 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
 const ENLACE_INVALIDO = "/admin/login?motivo=enlace";
 
-/**
- * Lee la sesión que Supabase manda después de "#" (#access_token=…&refresh_token=…),
- * la guarda en cookies y continúa a la página indicada en ?next=.
- */
 export default function ContinuarSesion() {
   useEffect(() => {
     const hash = new URLSearchParams(window.location.hash.slice(1));
@@ -24,7 +20,6 @@ export default function ContinuarSesion() {
       return;
     }
 
-    // Cliente propio: sin detección automática para no procesar el enlace dos veces.
     const supabase = createBrowserClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       isSingleton: false,
       auth: { detectSessionInUrl: false },

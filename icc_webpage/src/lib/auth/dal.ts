@@ -13,7 +13,6 @@ import {
 
 export type { RolAdmin } from "./session";
 
-/** Sesión del panel, igual venga de Supabase o del modo demo. */
 export interface SesionAdmin {
   sub: string;
   email: string;
@@ -22,13 +21,6 @@ export interface SesionAdmin {
   origen: "supabase" | "demo";
 }
 
-/**
- * Lee la sesión del panel en servidor. Memoizado por petición.
- *
- * - Con Supabase configurado: valida el usuario con Supabase Auth y exige
- *   un perfil con estado "activo" en la tabla `perfiles`.
- * - Sin Supabase (solo desarrollo): usa la cookie firmada del modo demo.
- */
 export const getAdminSession = cache(async (): Promise<SesionAdmin | null> => {
   if (supabaseConfigurado()) {
     const supabase = await createSupabaseServerClient();
@@ -69,10 +61,6 @@ export const getAdminSession = cache(async (): Promise<SesionAdmin | null> => {
   };
 });
 
-/**
- * Exige sesión válida del panel. Usar en layouts protegidos, páginas y
- * Server Actions del panel.
- */
 export async function requireAdminSession(): Promise<SesionAdmin> {
   const session = await getAdminSession();
   if (!session) {
@@ -81,7 +69,6 @@ export async function requireAdminSession(): Promise<SesionAdmin> {
   return session;
 }
 
-/** Exige rol de Coordinador (usuarios, contenido institucional, borrar). */
 export async function requireCoordinador(): Promise<SesionAdmin> {
   const session = await requireAdminSession();
   if (session.rol !== "COORDINADOR") {
@@ -89,10 +76,6 @@ export async function requireCoordinador(): Promise<SesionAdmin> {
   }
   return session;
 }
-
-/* ------------------------------------------------------------------ */
-/* Modo demo (sin Supabase)                                            */
-/* ------------------------------------------------------------------ */
 
 export async function setDemoSessionCookie(
   user: Pick<SesionAdmin, "sub" | "email" | "nombre" | "rol">,

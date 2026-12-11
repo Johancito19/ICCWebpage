@@ -14,8 +14,6 @@ import {
   obtenerIndicadores,
 } from "@/lib/data/publico";
 
-// Respaldo: la página se regenera como máximo cada 5 minutos. Los cambios
-// hechos desde el panel la regeneran de inmediato (revalidatePath).
 export const revalidate = 300;
 
 export default async function HomePublico() {

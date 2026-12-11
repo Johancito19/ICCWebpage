@@ -37,7 +37,6 @@ export default function GestorAreas({
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
   const ocupado = pendiente || subiendo;
 
-  /** Sube el archivo a Storage (si Supabase está activo). Devuelve URL, nombre o null si falla. */
   const prepararArchivo = async (
     archivo: File,
     carpeta: CarpetaPortal
@@ -218,7 +217,6 @@ export default function GestorAreas({
         </button>
       </div>
 
-      {/* PANEL 1: EXPLORA LA COMPUTACIÓN */}
       {tabActiva === "areas" && (
         <section className="admm-panel">
           <div className="admm-panel-header">
@@ -313,7 +311,6 @@ export default function GestorAreas({
         </section>
       )}
 
-      {/* PANEL 2: VINCULACIÓN EMPRESARIAL (visible debajo en Áreas y también en su pestaña) */}
       {(tabActiva === "areas" || tabActiva === "aliados") && (
         <section className="admm-panel">
           <div className="admm-panel-header">

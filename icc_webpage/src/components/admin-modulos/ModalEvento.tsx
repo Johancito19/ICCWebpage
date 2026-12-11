@@ -7,7 +7,6 @@ interface ModalEventoProps {
   abierto: boolean;
   eventoEditar: EventoAdmin | null;
   onCerrar: () => void;
-  /** Si devuelve false (error al guardar) el modal queda abierto. */
   onGuardar: (evento: EventoAdmin) => void | boolean | Promise<boolean>;
   guardando?: boolean;
 }

@@ -1,8 +1,3 @@
-/**
- * Conversión entre las filas de Supabase y los tipos que ya usan las
- * pantallas del panel (src/data/admin-*.ts). Así las páginas del admin no
- * necesitan cambiar su forma de trabajar.
- */
 import type {
   DatosCifrasEditor,
   DatosHeroEditor,
@@ -27,14 +22,10 @@ type Insert<T extends keyof Tablas> = Tablas[T]["Insert"];
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Los modales crean ids temporales ("noticia-1712…"); solo los UUID existen en BD. */
 export function esIdDeBaseDeDatos(id: string | number | undefined | null): id is string {
   return typeof id === "string" && UUID.test(id);
 }
 
-/* ---------- Fechas ---------- */
-
-/** "24/11/2026" → "2026-11-24" (acepta también ISO) */
 export function fechaAIso(fecha: string): string {
   const dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(fecha.trim());
   if (dmy) {

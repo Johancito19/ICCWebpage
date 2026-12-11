@@ -15,14 +15,12 @@ export default async function AdminDashboardPage() {
 
   return (
     <main className="adm-dashboard">
-      {/* Encabezado de bienvenida */}
       <div className="adm-dash-header">
         <div className="adm-dash-welcome">
           <h2 className="adm-dash-title">Bienvenido, {nombreCorto}.</h2>
         </div>
       </div>
 
-      {/* 3 Tarjetas de métricas superiores */}
       <section className="adm-metrics-grid" aria-label="Indicadores generales">
         {resumen.metricas.map((metrica) => (
           <article key={metrica.id} className="tarjeta adm-metric-card">
@@ -34,7 +32,6 @@ export default async function AdminDashboardPage() {
         ))}
       </section>
 
-      {/* Tarjeta de secciones administrables de Home */}
       <section className="tarjeta adm-sections-card">
         <div className="adm-sections-header">
           <div>

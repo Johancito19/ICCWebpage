@@ -7,7 +7,6 @@ interface ModalReemplazarFotoProps {
   abierto: boolean;
   fotoActual: DatosFotografiaPortada;
   onCerrar: () => void;
-  /** Recibe los datos y el archivo elegido (si se eligió uno). */
   onGuardar: (nuevaFoto: DatosFotografiaPortada, archivo: File | null) => void;
   guardando?: boolean;
 }
@@ -69,7 +68,6 @@ export default function ModalReemplazarFoto({
         </p>
 
         <form onSubmit={handleGuardar} className="adm-modal-photo-form">
-          {/* Bloque fotografía actual */}
           <div className="adm-current-photo-row">
             <div className="adm-current-photo-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" className="adm-photo-svg">
@@ -100,7 +98,6 @@ export default function ModalReemplazarFoto({
             </div>
           </div>
 
-          {/* Zona de carga */}
           <div className="adm-dropzone">
             <svg viewBox="0 0 24 24" fill="none" className="adm-upload-icon">
               <path
@@ -137,7 +134,6 @@ export default function ModalReemplazarFoto({
             </label>
           </div>
 
-          {/* Texto alternativo */}
           <div className="adm-form-group">
             <label htmlFor="texto-alt-foto" className="adm-label">
               Texto alternativo *
@@ -152,12 +148,10 @@ export default function ModalReemplazarFoto({
             />
           </div>
 
-          {/* Nota informativa */}
           <div className="adm-modal-info-note">
             La fotografía actual se conservará hasta que guardes el reemplazo.
           </div>
 
-          {/* Acciones inferiores */}
           <div className="adm-modal-photo-footer">
             <button
               type="button"

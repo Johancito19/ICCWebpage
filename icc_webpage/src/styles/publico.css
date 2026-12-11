@@ -416,7 +416,6 @@ html:has(.pub-mobile-menu[open]) {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("/img/publico/hero-icc.webp");
   background-position: center;
   background-size: cover;
 }
@@ -1018,7 +1017,6 @@ html:has(.pub-mobile-menu[open]) {
   transform: translate3d(0, 0, 0);
 }
 
-/* Momento 2: iluminación progresiva palabra por palabra (word-highlight) */
 .pub-wh-line {
   display: block;
 }
@@ -1303,7 +1301,6 @@ html:has(.pub-mobile-menu[open]) {
   will-change: transform, opacity;
 }
 
-/* Modo interactivo estilo Pachinko 777 + explosión circular controlado por scroll */
 .pub-perspective-runway[data-stage-mode="pachinko"] {
   height: 235svh;
   background-color: transparent;
@@ -1741,7 +1738,6 @@ html:has(.pub-mobile-menu[open]) {
   font-weight: 500;
 }
 
-/* Aliados reales (desde Supabase) */
 ul.pub-partnership-logos {
   margin: 0;
   padding: 0;

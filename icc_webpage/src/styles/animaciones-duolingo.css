@@ -1,8 +1,3 @@
-/* ==========================================================================
-   ANIMACIONES ESTILO DUOLINGO — ESCENAS ISOMÉTRICAS 3D LINELESS (ICC · UNICAH)
-   Layout alternado sobre blanco puro (#FFFFFF), sin cajas ni bordes.
-   ========================================================================== */
-
 .dl-page {
   min-height: 100svh;
   background: #ffffff;
@@ -105,7 +100,6 @@
   background: transparent;
 }
 
-/* Escena interactiva flotando directamente sobre #FFFFFF */
 .dl-scene {
   width: 100%;
   max-width: 520px;
@@ -134,10 +128,6 @@
   overflow: visible;
 }
 
-/* ==========================================================================
-   ANIMACIONES ORGÁNICAS DE ESCENA (estilo Lottie/Duolingo)
-   ========================================================================== */
-
 .dl-platform-float {
   transform-box: fill-box;
   transform-origin: center;
@@ -156,7 +146,6 @@
   animation: dlPlatformFloat 4.8s ease-in-out 0.6s infinite;
 }
 
-/* Líneas de código isométricas que aparecen progresivamente */
 .dl-code-bar-1 {
   transform-box: fill-box;
   transform-origin: left center;
@@ -187,7 +176,6 @@
   animation: dlProgressPulse 3.6s ease-in-out infinite;
 }
 
-/* Fichas / monedas 3D flotantes */
 .dl-coin-float-1 {
   transform-box: fill-box;
   transform-origin: center;
@@ -200,7 +188,6 @@
   animation: dlCoinFloat 3.1s ease-in-out 0.55s infinite;
 }
 
-/* Hitos dorados en ruta académica */
 .dl-milestone-1 {
   transform-box: fill-box;
   transform-origin: center;
@@ -219,14 +206,12 @@
   animation: dlMilestoneBob 2.8s ease-in-out 1s infinite;
 }
 
-/* Nubes de velocidad detrás del estudiante */
 .dl-puff-group {
   transform-box: fill-box;
   transform-origin: center;
   animation: dlPuffDrift 2.4s ease-in-out infinite;
 }
 
-/* Personajes lineless */
 .dl-char-bob {
   transform-box: fill-box;
   transform-origin: bottom center;
@@ -269,7 +254,6 @@
   animation: dlBlink 4.8s ease-in-out infinite;
 }
 
-/* Gráficas y onda de ciencia de datos */
 .dl-wave-line {
   stroke-dasharray: 240;
   stroke-dashoffset: 0;
@@ -294,7 +278,6 @@
   animation: dlChartBar 3.2s ease-in-out 0.8s infinite;
 }
 
-/* Destellos geométricos (sutiles en reposo, estallan al hacer clic) */
 .dl-sparks {
   transform-box: fill-box;
   transform-origin: center;
@@ -303,7 +286,6 @@
   transition: opacity 200ms ease, transform 250ms ease;
 }
 
-/* Reacción interactiva al hacer clic */
 .dl-scene.is-celebrating .dl-char-bob,
 .dl-scene.is-celebrating .dl-runner-leap,
 .dl-scene.is-celebrating .dl-walker-bob {
@@ -319,10 +301,6 @@
   opacity: 1;
   animation: dlSparkBurst 0.65s ease-out 2;
 }
-
-/* ==========================================================================
-   KEYFRAMES
-   ========================================================================== */
 
 @keyframes dlPlatformFloat {
   0%,
@@ -534,10 +512,6 @@
     transform: scale(1) rotate(0deg);
   }
 }
-
-/* ==========================================================================
-   RESPONSIVE Y ACCESIBILIDAD
-   ========================================================================== */
 
 @media (max-width: 56rem) {
   .dl-topbar {
