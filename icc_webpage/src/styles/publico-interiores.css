@@ -253,6 +253,22 @@
   text-align: center;
 }
 
+.pub-coord-portrait--photo {
+  position: relative;
+  min-height: 20rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pub-coord-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 0;
+}
+
 .pub-coord-monogram {
   display: grid;
   width: 6.5rem;
@@ -368,6 +384,21 @@
   justify-content: center;
   gap: 0.75rem;
   background-color: var(--color-surface);
+}
+
+.pub-doc-portrait--photo {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pub-doc-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 0;
 }
 
 .pub-doc-monogram {
@@ -559,6 +590,21 @@
   height: 10.5rem;
   place-items: center;
   background-color: var(--color-surface);
+}
+
+.pub-junta-portrait--photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.pub-junta-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 0;
 }
 
 .pub-junta-avatar {

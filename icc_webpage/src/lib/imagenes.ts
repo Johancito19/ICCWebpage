@@ -24,6 +24,12 @@ export function fuentesImagen(url: string): FuentesImagen {
   return { escritorio: url, tablet: url, movil: url };
 }
 
+export function esUrlImagen(url: string | null | undefined): url is string {
+  if (!url) return false;
+  const limpio = url.trim();
+  return /^(https?:|blob:|data:)/i.test(limpio) || limpio.startsWith("/");
+}
+
 const TITULOS_ACADEMICOS = /^(ing|m\.?sc|msc|dr|dra|lic|licda|mtr[oa]|ph\.?d|arq)\.?$/i;
 
 /** "M.Sc. María José López" → "ML" */

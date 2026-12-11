@@ -231,6 +231,8 @@ export function docenteDesdeDb(r: Row<"docentes">): PerfilDocenteAdmin {
     periodo: r.periodo ?? "",
     estadoTexto: !publicado ? "Borrador" : r.destacado ? "Destacada" : "Publicado",
     estadoTipo: publicado ? "publicado" : "neutral",
+    fotoUrl: r.foto_url ?? undefined,
+    fotoAlt: r.foto_alt ?? undefined,
   };
 }
 

@@ -427,6 +427,8 @@ export const obtenerDocentes = cache(() =>
               correo: coord.correo ?? "",
               whatsapp: coord.whatsapp ?? coordinacionAcademica.whatsapp,
               horario: coord.horario ?? "",
+              fotoUrl: coord.foto_url ?? null,
+              fotoAlt: coord.foto_alt ?? coord.nombre,
             }
           : null,
         claustro: lista
@@ -438,6 +440,8 @@ export const obtenerDocentes = cache(() =>
             cargo: d.cargo,
             especialidad: d.especialidad,
             correo: d.correo ?? "",
+            fotoUrl: d.foto_url ?? null,
+            fotoAlt: d.foto_alt ?? d.nombre,
           })),
       };
     }
@@ -448,7 +452,7 @@ export const obtenerJuntaAeicc = cache(() =>
   conRespaldo<ReadonlyArray<MiembroJuntaAeicc>>("junta_aeicc", juntaDirectivaAeicc, async () => {
     const { data, error } = await db()
       .from("junta_aeicc")
-      .select("cargo, nombre, anio_carrera, enfoque")
+      .select("cargo, nombre, anio_carrera, enfoque, foto_url")
       .eq("estado", "publicado")
       .order("orden");
     if (error) throw error;
@@ -456,6 +460,7 @@ export const obtenerJuntaAeicc = cache(() =>
       cargo: m.cargo,
       nombre: m.nombre,
       detalle: [m.anio_carrera, m.enfoque].filter(Boolean).join(" · "),
+      fotoUrl: m.foto_url ?? null,
     }));
   })
 );

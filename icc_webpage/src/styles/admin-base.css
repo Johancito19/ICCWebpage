@@ -1710,6 +1710,16 @@
   border-radius: 8px;
   background-color: var(--color-primary);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.adm-docente-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 0;
 }
 
 .adm-docente-info {
