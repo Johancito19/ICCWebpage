@@ -854,16 +854,6 @@
   cursor: wait;
 }
 
-.adm-submit-arrow {
-  transition: transform 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .adm-login-submit:hover:not(:disabled) .adm-submit-arrow {
-    transform: translateX(3px);
-  }
-}
-
 .adm-login-card-footer {
   display: flex;
   align-items: center;

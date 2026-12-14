@@ -88,7 +88,6 @@ export default async function DocentesPage() {
                       rel="noopener noreferrer"
                     >
                       Agendar asesoría
-                      <span className="pub-arrow" aria-hidden="true" />
                     </a>
                   )}
                 </div>

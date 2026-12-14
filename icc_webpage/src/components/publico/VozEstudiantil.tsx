@@ -52,7 +52,6 @@ export default function VozEstudiantil() {
               rel="noopener noreferrer"
             >
               Comparte tu idea
-              <span className="pub-arrow" aria-hidden="true" />
             </a>
           </div>
         </div>

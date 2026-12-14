@@ -435,31 +435,6 @@ export default function AdminLoginForm({
           className="btn-amarillo adm-login-submit"
         >
           <span>{pending ? "Ingresando..." : "Iniciar sesión"}</span>
-          {!pending && (
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="adm-submit-arrow"
-              aria-hidden="true"
-            >
-              <path
-                d="M5 12h14"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="m13 6 6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          )}
         </button>
       </form>
 

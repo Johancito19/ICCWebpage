@@ -129,8 +129,8 @@ export const HERO_EDITOR_INICIAL: DatosHeroEditor = {
   antetitulo: "Ingeniería en Ciencias de la Computación",
   subtitulo: "Programa, conecta y construye en UNICAH.",
   titular: "Construye el futuro desde Honduras",
-  botonPrimario: "Únete ahora",
-  botonSecundario: "Conoce ICC",
+  botonPrimario: "Conoce ICC",
+  botonSecundario: "Ver plan de estudio",
 };
 
 export const CIFRAS_EDITOR_INICIAL: DatosCifrasEditor = {

@@ -52,7 +52,6 @@ export default function GaleriaAreas({ areas }: { areas: AreaHome[] }) {
                     scroll={false}
                   >
                     {titulo}
-                    <span className="pub-arrow" aria-hidden="true" />
                   </Link>
                 </h3>
               </li>

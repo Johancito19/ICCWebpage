@@ -73,9 +73,9 @@ const HERO_ESTATICO: HeroPublicoDatos = {
   titular: HERO_EDITOR_INICIAL.titular,
   subtitulo: HERO_EDITOR_INICIAL.subtitulo,
   botonPrimario: HERO_EDITOR_INICIAL.botonPrimario,
-  botonPrimarioHref: "/academico",
+  botonPrimarioHref: "/nosotros",
   botonSecundario: HERO_EDITOR_INICIAL.botonSecundario,
-  botonSecundarioHref: "/nosotros",
+  botonSecundarioHref: "/academico",
   imagenUrl: null,
 };
 
@@ -88,14 +88,16 @@ export const obtenerHero = cache(() =>
       .maybeSingle();
     if (error) throw error;
     if (!data) return null;
+    const esHeroAnterior =
+      data.boton_primario.trim().toLowerCase() === "únete ahora";
     return {
       antetitulo: data.antetitulo,
       titular: data.titular,
       subtitulo: data.subtitulo,
-      botonPrimario: data.boton_primario,
-      botonPrimarioHref: data.boton_primario_href,
-      botonSecundario: data.boton_secundario,
-      botonSecundarioHref: data.boton_secundario_href,
+      botonPrimario: esHeroAnterior ? HERO_ESTATICO.botonPrimario : data.boton_primario,
+      botonPrimarioHref: esHeroAnterior ? HERO_ESTATICO.botonPrimarioHref : data.boton_primario_href,
+      botonSecundario: esHeroAnterior ? HERO_ESTATICO.botonSecundario : data.boton_secundario,
+      botonSecundarioHref: esHeroAnterior ? HERO_ESTATICO.botonSecundarioHref : data.boton_secundario_href,
       imagenUrl: data.imagen_url,
     };
   })

@@ -57,7 +57,16 @@ export async function obtenerHeroAdmin(): Promise<DatosHeroEditor> {
       .eq("id", 1)
       .maybeSingle();
     if (error) throw error;
-    return data ? heroDesdeDb(data) : HERO_EDITOR_INICIAL;
+    if (!data) return HERO_EDITOR_INICIAL;
+    const hero = heroDesdeDb(data);
+    if (hero.botonPrimario.trim().toLowerCase() === "únete ahora") {
+      return {
+        ...hero,
+        botonPrimario: HERO_EDITOR_INICIAL.botonPrimario,
+        botonSecundario: HERO_EDITOR_INICIAL.botonSecundario,
+      };
+    }
+    return hero;
   });
 }
 

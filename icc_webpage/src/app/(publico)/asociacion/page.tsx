@@ -66,7 +66,6 @@ export default async function AsociacionPage() {
 
             <Link className="pub-int-link" href="/#voz-estudiantil" scroll={false}>
               Participar en Voz Estudiantil
-              <span className="pub-arrow" aria-hidden="true" />
             </Link>
           </div>
         </div>

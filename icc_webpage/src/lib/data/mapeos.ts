@@ -69,7 +69,9 @@ export function heroADb(h: DatosHeroEditor): Insert<"contenido_hero"> {
     subtitulo: h.subtitulo.trim(),
     titular: h.titular.trim(),
     boton_primario: h.botonPrimario.trim(),
+    boton_primario_href: "/nosotros",
     boton_secundario: h.botonSecundario.trim(),
+    boton_secundario_href: "/academico",
   };
 }
 
