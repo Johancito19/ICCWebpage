@@ -16,6 +16,7 @@ import {
   guardarPlanEstudios,
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal, type CarpetaPortal } from "@/lib/supabase/subir";
+import { esUrlImagen } from "@/lib/imagenes";
 
 const CLASE_BADGE_DOCENTE: Record<TipoEstadoSeccion, string> = {
   publicado: "adm-badge-publicado",
@@ -55,8 +56,6 @@ export default function GestorDocentes({
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
   const ocupado = pendiente || subiendo;
 
-  // Si ya estabas en esta página y llega "?nuevo=1" desde el Topbar, abrir el modal.
-  // (Patrón de React para ajustar estado cuando cambia una prop, sin efecto.)
   const [nuevoAnterior, setNuevoAnterior] = useState(abrirNuevo);
   if (abrirNuevo !== nuevoAnterior) {
     setNuevoAnterior(abrirNuevo);
@@ -66,12 +65,10 @@ export default function GestorDocentes({
     }
   }
 
-  // Limpia "?nuevo=1" de la URL (el modal ya se abrió con el estado inicial).
   useEffect(() => {
     if (abrirNuevo) router.replace("/admin/docentes");
   }, [abrirNuevo, router]);
 
-  /** Sube el archivo a Storage. Devuelve la URL, o null si falla o no hay Supabase. */
   const subir = async (archivo: File, carpeta: CarpetaPortal): Promise<string | null | false> => {
     if (!supabaseActivo) return null;
     setSubiendo(true);
@@ -95,19 +92,34 @@ export default function GestorDocentes({
     textoAlternativo: string
   ): Promise<boolean> => {
     let foto: { url: string; textoAlternativo: string } | null = null;
+    let docenteConFoto = docenteGuardado;
+
     if (archivoFoto) {
-      const url = await subir(archivoFoto, "docentes");
-      if (url === false) return false;
-      if (url) foto = { url, textoAlternativo };
+      if (supabaseActivo) {
+        const url = await subir(archivoFoto, "docentes");
+        if (url === false) return false;
+        if (url) {
+          foto = { url, textoAlternativo };
+          docenteConFoto = { ...docenteGuardado, fotoUrl: url, fotoAlt: textoAlternativo };
+        }
+      } else {
+        const preview = URL.createObjectURL(archivoFoto);
+        docenteConFoto = { ...docenteGuardado, fotoUrl: preview, fotoAlt: textoAlternativo };
+      }
     }
 
     return ejecutar(
-      () => guardarDocenteAccion(docenteGuardado, foto),
+      () => guardarDocenteAccion(docenteConFoto, foto),
       (guardado) =>
         setDocentes((prev) => {
-          const existe = prev.some((d) => d.id === docenteGuardado.id);
-          if (existe) return prev.map((d) => (d.id === docenteGuardado.id ? guardado : d));
-          return [...prev, guardado];
+          const base = guardado.esCoordinacion
+            ? prev.map((d) =>
+                d.id === docenteConFoto.id ? d : { ...d, esCoordinacion: false }
+              )
+            : prev;
+          const existe = base.some((d) => d.id === docenteConFoto.id);
+          if (existe) return base.map((d) => (d.id === docenteConFoto.id ? guardado : d));
+          return [...base, guardado];
         }),
       "Perfil docente guardado."
     );
@@ -166,7 +178,11 @@ export default function GestorDocentes({
           {docentes.map((docente) => (
             <article key={docente.id} className="adm-docente-row">
               <div className="adm-docente-left">
-                <div className="adm-docente-thumb" aria-hidden="true" />
+                <div className="adm-docente-thumb" aria-hidden="true">
+                  {esUrlImagen(docente.fotoUrl) && (
+                    <img src={docente.fotoUrl} alt="" />
+                  )}
+                </div>
                 <div className="adm-docente-info">
                   <h3 className="adm-docente-name">{docente.nombreCargo}</h3>
                   <p className="adm-docente-desc">

@@ -85,7 +85,6 @@ export default async function AcademicoPage() {
                 download={plan.nombreArchivo}
               >
                 Descargar documento oficial
-                <span className="pub-arrow" aria-hidden="true" />
               </a>
             </aside>
           </div>

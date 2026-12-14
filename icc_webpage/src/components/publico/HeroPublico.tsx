@@ -26,25 +26,19 @@ export default function HeroPublico({ hero }: { hero: HeroPublicoDatos }) {
       <div className="pub-container pub-hero-content">
         <div className="pub-hero-copy">
           <h1 className="pub-title" id="inicio">
-            <span className="pub-hero-line">
-              <span className="pub-hero-line-inner">{lineaUno}</span>
-            </span>
-            <span className="pub-hero-line">
-              <span className="pub-hero-line-inner pub-hero-line-inner--delay">{lineaDos}</span>
-            </span>
+            <span className="pub-hero-line">{lineaUno}</span>
+            <span className="pub-hero-line">{lineaDos}</span>
           </h1>
-          <p className="pub-hero-subtitle pub-hero-enter-subtitle">
+          <p className="pub-hero-subtitle">
             {hero.subtitulo}
           </p>
 
-          <div className="pub-hero-actions pub-hero-enter-actions">
+          <div className="pub-hero-actions">
             <Link className="btn-amarillo pub-hero-action" href={hero.botonPrimarioHref}>
               {hero.botonPrimario}
-              <span className="pub-arrow" aria-hidden="true" />
             </Link>
             <Link className="btn-outline pub-hero-action" href={hero.botonSecundarioHref}>
               {hero.botonSecundario}
-              <span className="pub-arrow" aria-hidden="true" />
             </Link>
           </div>
         </div>

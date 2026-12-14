@@ -5,6 +5,8 @@ export interface PerfilDocentePublico {
   cargo: string;
   especialidad: string;
   correo: string;
+  fotoUrl?: string | null;
+  fotoAlt?: string;
 }
 
 export interface CoordinacionAcademica {
@@ -16,6 +18,8 @@ export interface CoordinacionAcademica {
   correo: string;
   whatsapp: string;
   horario: string;
+  fotoUrl?: string | null;
+  fotoAlt?: string;
 }
 
 export const coordinacionAcademica: CoordinacionAcademica = {
@@ -85,6 +89,7 @@ export interface MiembroJuntaAeicc {
   cargo: string;
   nombre: string;
   detalle: string;
+  fotoUrl?: string | null;
 }
 
 export const juntaDirectivaAeicc: ReadonlyArray<MiembroJuntaAeicc> = [

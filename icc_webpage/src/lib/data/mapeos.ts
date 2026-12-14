@@ -35,7 +35,6 @@ export function fechaAIso(fecha: string): string {
   return fecha.trim();
 }
 
-/** "2026-11-24" → "24/11/2026" */
 export function isoAFecha(iso: string): string {
   const [a, m, d] = iso.split("-");
   return a && m && d ? `${d}/${m}/${a}` : iso;
@@ -52,8 +51,6 @@ export function slugificar(texto: string): string {
 }
 
 const vacioANull = (v: string | undefined | null) => (v && v.trim() ? v.trim() : null);
-
-/* ---------- Hero y cifras ---------- */
 
 export function heroDesdeDb(r: Row<"contenido_hero">): DatosHeroEditor {
   return {
@@ -72,7 +69,9 @@ export function heroADb(h: DatosHeroEditor): Insert<"contenido_hero"> {
     subtitulo: h.subtitulo.trim(),
     titular: h.titular.trim(),
     boton_primario: h.botonPrimario.trim(),
+    boton_primario_href: "/nosotros",
     boton_secundario: h.botonSecundario.trim(),
+    boton_secundario_href: "/academico",
   };
 }
 
@@ -91,8 +90,6 @@ export function cifrasDesdeDb(filas: Row<"indicadores">[]): DatosCifrasEditor {
 export function cifrasADb(c: DatosCifrasEditor) {
   return CLAVES_CIFRAS.map((clave) => ({ clave, valor: c[clave].trim() }));
 }
-
-/* ---------- Noticias ---------- */
 
 export function noticiaDesdeDb(r: Row<"noticias">): NoticiaAdmin {
   return {
@@ -124,8 +121,6 @@ export function noticiaADb(n: NoticiaAdmin): Insert<"noticias"> {
   };
 }
 
-/* ---------- Eventos ---------- */
-
 export function eventoDesdeDb(r: Row<"eventos">): EventoAdmin {
   return {
     id: r.id,
@@ -155,8 +150,6 @@ export function eventoADb(e: EventoAdmin): Insert<"eventos"> {
   };
 }
 
-/* ---------- Áreas ---------- */
-
 export function areaDesdeDb(r: Row<"areas">): AreaAdmin {
   return {
     id: r.id,
@@ -170,21 +163,20 @@ export function areaDesdeDb(r: Row<"areas">): AreaAdmin {
 }
 
 export function areaADb(a: AreaAdmin): Insert<"areas"> {
+  const titulo = a.nombre.trim();
   return {
-    slug: slugificar(a.nombre) || `area-${Date.now()}`,
-    titulo: a.nombre.trim(),
+    slug: slugificar(titulo) || `area-${Date.now()}`,
+    titulo,
+    titulo_detalle: titulo,
     descripcion: a.descripcion.trim(),
     tamano: a.tamano === "Principal (Col 2x)" ? "principal" : "secundaria",
     estado: a.estado === "Publicado" ? "publicado" : "borrador",
-    // "fotografia" en el panel puede ser un nombre descriptivo o una URL.
     imagen_url: /^(https?:)?\/\//.test(a.fotografia) || a.fotografia.startsWith("/")
       ? a.fotografia
       : undefined,
     imagen_alt: vacioANull(a.textoAlternativo),
   };
 }
-
-/* ---------- Aliados ---------- */
 
 export function aliadoDesdeDb(r: Row<"aliados">): AliadoAdmin {
   return {
@@ -205,9 +197,6 @@ export function aliadoADb(a: AliadoAdmin): Insert<"aliados"> {
   };
 }
 
-/* ---------- Docentes ---------- */
-
-/** El panel junta datos en un solo texto: "Nombre · Cargo" y "Especialidad · Jornada". */
 function separar(texto: string): [string, string] {
   const i = texto.indexOf(" · ");
   return i === -1 ? [texto.trim(), ""] : [texto.slice(0, i).trim(), texto.slice(i + 3).trim()];
@@ -222,24 +211,37 @@ export function docenteDesdeDb(r: Row<"docentes">): PerfilDocenteAdmin {
     periodo: r.periodo ?? "",
     estadoTexto: !publicado ? "Borrador" : r.destacado ? "Destacada" : "Publicado",
     estadoTipo: publicado ? "publicado" : "neutral",
+    esCoordinacion: r.es_coordinacion,
+    correo: r.correo ?? undefined,
+    whatsapp: r.whatsapp ?? undefined,
+    horario: r.horario ?? undefined,
+    descripcion: r.descripcion ?? undefined,
+    fotoUrl: r.foto_url ?? undefined,
+    fotoAlt: r.foto_alt ?? undefined,
   };
 }
 
 export function docenteADb(d: PerfilDocenteAdmin): Insert<"docentes"> {
   const [nombre, cargo] = separar(d.nombreCargo);
   const [especialidad, jornada] = separar(d.especialidadJornada);
+  const correo = vacioANull(d.correo)?.toLowerCase() ?? null;
+  const whatsappLimpio = d.whatsapp ? d.whatsapp.replace(/\D/g, "") : "";
   return {
     nombre,
     cargo,
     especialidad,
     jornada: vacioANull(jornada),
+    correo,
+    es_coordinacion: Boolean(d.esCoordinacion),
+    whatsapp: d.esCoordinacion ? vacioANull(whatsappLimpio) : null,
+    horario: d.esCoordinacion ? vacioANull(d.horario) : null,
+    descripcion: d.esCoordinacion ? vacioANull(d.descripcion) : null,
+    foto_alt: vacioANull(d.fotoAlt),
     periodo: vacioANull(d.periodo),
     destacado: d.estadoTexto === "Destacada",
     estado: d.estadoTipo === "publicado" ? "publicado" : "borrador",
   };
 }
-
-/* ---------- Junta AEICC ---------- */
 
 export function miembroJuntaDesdeDb(r: Row<"junta_aeicc">): MiembroJuntaAdmin {
   const publicado = r.estado === "publicado";
@@ -271,8 +273,6 @@ export function miembroJuntaADb(m: MiembroJuntaAdmin): Insert<"junta_aeicc"> {
     estado: m.estadoTipo === "publicado" ? "publicado" : "borrador",
   };
 }
-
-/* ---------- Usuarios ---------- */
 
 export type UsuarioPanel = UsuarioAdmin;
 

@@ -46,22 +46,16 @@ function db() {
   return createSupabasePublicClient();
 }
 
-/** "2026-11-24" → "24/11/2026" */
 function formatearFecha(fechaIso: string): string {
   const [anio, mes, dia] = fechaIso.split("-");
   return anio && mes && dia ? `${dia}/${mes}/${anio}` : fechaIso;
 }
 
 function hoyIso(): string {
-  // Fecha local de Honduras (UTC-6) para decidir qué eventos son próximos.
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Tegucigalpa" }).format(
     new Date()
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Home                                                                */
-/* ------------------------------------------------------------------ */
 
 export interface HeroPublicoDatos {
   antetitulo: string;
@@ -71,7 +65,6 @@ export interface HeroPublicoDatos {
   botonPrimarioHref: string;
   botonSecundario: string;
   botonSecundarioHref: string;
-  /** Foto subida desde el panel; null = la imagen del diseño (CSS). */
   imagenUrl: string | null;
 }
 
@@ -80,9 +73,9 @@ const HERO_ESTATICO: HeroPublicoDatos = {
   titular: HERO_EDITOR_INICIAL.titular,
   subtitulo: HERO_EDITOR_INICIAL.subtitulo,
   botonPrimario: HERO_EDITOR_INICIAL.botonPrimario,
-  botonPrimarioHref: "/academico",
+  botonPrimarioHref: "/nosotros",
   botonSecundario: HERO_EDITOR_INICIAL.botonSecundario,
-  botonSecundarioHref: "/nosotros",
+  botonSecundarioHref: "/academico",
   imagenUrl: null,
 };
 
@@ -95,14 +88,16 @@ export const obtenerHero = cache(() =>
       .maybeSingle();
     if (error) throw error;
     if (!data) return null;
+    const esHeroAnterior =
+      data.boton_primario.trim().toLowerCase() === "únete ahora";
     return {
       antetitulo: data.antetitulo,
       titular: data.titular,
       subtitulo: data.subtitulo,
-      botonPrimario: data.boton_primario,
-      botonPrimarioHref: data.boton_primario_href,
-      botonSecundario: data.boton_secundario,
-      botonSecundarioHref: data.boton_secundario_href,
+      botonPrimario: esHeroAnterior ? HERO_ESTATICO.botonPrimario : data.boton_primario,
+      botonPrimarioHref: esHeroAnterior ? HERO_ESTATICO.botonPrimarioHref : data.boton_primario_href,
+      botonSecundario: esHeroAnterior ? HERO_ESTATICO.botonSecundario : data.boton_secundario,
+      botonSecundarioHref: esHeroAnterior ? HERO_ESTATICO.botonSecundarioHref : data.boton_secundario_href,
       imagenUrl: data.imagen_url,
     };
   })
@@ -127,7 +122,6 @@ export const obtenerIndicadores = cache(() =>
 
 export interface AreaHome {
   id: string;
-  /** Ancla de la tarjeta en /academico ("area-software"). */
   ancla: string;
   titulo: string;
   pie: string;
@@ -138,7 +132,6 @@ export interface AreaHome {
   anchoTablet: number;
 }
 
-// Tamaños del diseño: la primera tarjeta es grande, las demás pequeñas.
 const DIMENSIONES_AREA = [
   { ancho: 588, alto: 416, anchoTablet: 704 },
   { ancho: 282, alto: 320, anchoTablet: 340 },
@@ -164,7 +157,7 @@ export const obtenerAreasHome = cache(() =>
       .from("areas")
       .select("id, slug, titulo, pie_foto, imagen_url, imagen_alt, tamano, orden")
       .eq("estado", "publicado")
-      .order("tamano") // 'principal' primero
+      .order("tamano")
       .order("orden");
     if (error) throw error;
     return (data ?? []).map((a, i) => ({
@@ -300,10 +293,6 @@ export const obtenerAliados = cache(() =>
   })
 );
 
-/* ------------------------------------------------------------------ */
-/* Páginas interiores                                                  */
-/* ------------------------------------------------------------------ */
-
 export const obtenerPrincipios = cache(() =>
   conRespaldo<ReadonlyArray<PrincipioInstitucional>>(
     "principios",
@@ -419,6 +408,8 @@ export const obtenerDocentes = cache(() =>
               correo: coord.correo ?? "",
               whatsapp: coord.whatsapp ?? coordinacionAcademica.whatsapp,
               horario: coord.horario ?? "",
+              fotoUrl: coord.foto_url ?? null,
+              fotoAlt: coord.foto_alt ?? coord.nombre,
             }
           : null,
         claustro: lista
@@ -430,6 +421,8 @@ export const obtenerDocentes = cache(() =>
             cargo: d.cargo,
             especialidad: d.especialidad,
             correo: d.correo ?? "",
+            fotoUrl: d.foto_url ?? null,
+            fotoAlt: d.foto_alt ?? d.nombre,
           })),
       };
     }
@@ -440,7 +433,7 @@ export const obtenerJuntaAeicc = cache(() =>
   conRespaldo<ReadonlyArray<MiembroJuntaAeicc>>("junta_aeicc", juntaDirectivaAeicc, async () => {
     const { data, error } = await db()
       .from("junta_aeicc")
-      .select("cargo, nombre, anio_carrera, enfoque")
+      .select("cargo, nombre, anio_carrera, enfoque, foto_url")
       .eq("estado", "publicado")
       .order("orden");
     if (error) throw error;
@@ -448,6 +441,7 @@ export const obtenerJuntaAeicc = cache(() =>
       cargo: m.cargo,
       nombre: m.nombre,
       detalle: [m.anio_carrera, m.enfoque].filter(Boolean).join(" · "),
+      fotoUrl: m.foto_url ?? null,
     }));
   })
 );

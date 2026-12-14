@@ -87,7 +87,6 @@ export default function QuienesSomos() {
 
           <Link className="pub-about-link" href="/nosotros">
             Conoce nuestra facultad
-            <span className="pub-arrow" aria-hidden="true" />
           </Link>
         </div>
       </div>

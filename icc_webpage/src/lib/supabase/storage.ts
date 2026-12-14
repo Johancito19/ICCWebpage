@@ -5,7 +5,6 @@ export function urlPublicaStorage(ruta: string): string {
   return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${limpia}`;
 }
 
-/** Ruta única para subir un archivo: "<carpeta>/<timestamp>-<nombre-limpio>". */
 export function rutaArchivoStorage(carpeta: string, nombreArchivo: string): string {
   const limpio = nombreArchivo
     .normalize("NFD")

@@ -9,13 +9,15 @@ import ModalAliado from "@/components/admin-modulos/ModalAliado";
 import { AvisoPanel, useAccionPanel } from "@/components/admin/AvisoPanel";
 import {
   eliminarAliado,
+  eliminarArea as eliminarAreaAccion,
   guardarAliado as guardarAliadoAccion,
   guardarArea as guardarAreaAccion,
   reordenarAreas,
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal, type CarpetaPortal } from "@/lib/supabase/subir";
+import { esUrlImagen } from "@/lib/imagenes";
 
-type TabAreas = "areas" | "docentes" | "plan" | "aliados";
+type TabAreas = "areas" | "aliados";
 
 interface GestorAreasProps {
   areasIniciales: AreaAdmin[];
@@ -40,7 +42,7 @@ export default function GestorAreas({
     archivo: File,
     carpeta: CarpetaPortal
   ): Promise<string | null> => {
-    if (!supabaseActivo) return archivo.name;
+    if (!supabaseActivo) return URL.createObjectURL(archivo);
     setSubiendo(true);
     const subida = await subirArchivoPortal(archivo, carpeta);
     setSubiendo(false);
@@ -122,6 +124,17 @@ export default function GestorAreas({
     );
   };
 
+  const eliminarArea = (area: AreaAdmin) => {
+    if (!window.confirm(`¿Eliminar el área "${area.nombre}"? Esta acción no se puede deshacer.`)) {
+      return;
+    }
+    ejecutar(
+      () => eliminarAreaAccion(area.id),
+      () => setAreas((prev) => prev.filter((item) => item.id !== area.id)),
+      "Área eliminada."
+    );
+  };
+
   const terminarReordenar = () => {
     ejecutar(
       () => reordenarAreas(areas.map((a) => a.id)),
@@ -193,22 +206,6 @@ export default function GestorAreas({
 
         <button
           type="button"
-          className={tabActiva === "docentes" ? "active" : ""}
-          onClick={() => setTabActiva("docentes")}
-        >
-          Docentes (24)
-        </button>
-
-        <button
-          type="button"
-          className={tabActiva === "plan" ? "active" : ""}
-          onClick={() => setTabActiva("plan")}
-        >
-          Plan de Estudios
-        </button>
-
-        <button
-          type="button"
           className={tabActiva === "aliados" ? "active" : ""}
           onClick={() => setTabActiva("aliados")}
         >
@@ -243,7 +240,15 @@ export default function GestorAreas({
                     : ""
                 }`}
               >
-                <div className="admm-area-image" />
+                <div className="admm-area-image">
+                  {esUrlImagen(area.fotografia) && (
+                    <img
+                      src={area.fotografia}
+                      alt={area.textoAlternativo || area.nombre}
+                      loading="lazy"
+                    />
+                  )}
+                </div>
 
                 <div className="admm-area-card-meta">
                   <span>{area.tamano}</span>
@@ -260,7 +265,12 @@ export default function GestorAreas({
                 </div>
 
                 <h3>{area.nombre}</h3>
-                <p className="admm-area-photo">Foto: {area.fotografia}</p>
+                <p className="admm-area-photo">
+                  Foto:{" "}
+                  {esUrlImagen(area.fotografia)
+                    ? area.textoAlternativo || "Fotografía cargada"
+                    : area.fotografia || "Sin fotografía"}
+                </p>
 
                 {reordenando ? (
                   <div style={{ display: "flex", gap: "8px" }}>
@@ -282,13 +292,25 @@ export default function GestorAreas({
                     </button>
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    className="admm-btn-secondary admm-btn-full"
-                    onClick={() => abrirEditarArea(area)}
-                  >
-                    Editar área y foto
-                  </button>
+                  <div style={{ display: "flex", gap: "8px" }}>
+                    <button
+                      type="button"
+                      className="admm-btn-secondary admm-btn-full"
+                      onClick={() => abrirEditarArea(area)}
+                    >
+                      Editar área y foto
+                    </button>
+                    {esCoordinador && (
+                      <button
+                        type="button"
+                        className="admm-btn-secondary"
+                        onClick={() => eliminarArea(area)}
+                        disabled={ocupado}
+                      >
+                        Eliminar
+                      </button>
+                    )}
+                  </div>
                 )}
               </article>
             ))}
@@ -357,25 +379,6 @@ export default function GestorAreas({
               );
             })}
           </div>
-        </section>
-      )}
-
-      {tabActiva === "docentes" && (
-        <section className="admm-panel admm-placeholder-panel">
-          <h2>Docentes</h2>
-          <p>
-            El módulo de docentes se encuentra en la sección correspondiente.
-          </p>
-        </section>
-      )}
-
-      {tabActiva === "plan" && (
-        <section className="admm-panel admm-placeholder-panel">
-          <h2>Plan de Estudios</h2>
-          <p>
-            El módulo del Plan de Estudios se encuentra en la sección
-            correspondiente.
-          </p>
         </section>
       )}
 

@@ -129,8 +129,8 @@ export const HERO_EDITOR_INICIAL: DatosHeroEditor = {
   antetitulo: "Ingeniería en Ciencias de la Computación",
   subtitulo: "Programa, conecta y construye en UNICAH.",
   titular: "Construye el futuro desde Honduras",
-  botonPrimario: "Únete ahora",
-  botonSecundario: "Conoce ICC",
+  botonPrimario: "Conoce ICC",
+  botonSecundario: "Ver plan de estudio",
 };
 
 export const CIFRAS_EDITOR_INICIAL: DatosCifrasEditor = {
@@ -154,6 +154,13 @@ export interface PerfilDocenteAdmin {
   periodo: string;
   estadoTexto: string;
   estadoTipo: TipoEstadoSeccion;
+  esCoordinacion?: boolean;
+  correo?: string;
+  whatsapp?: string;
+  horario?: string;
+  descripcion?: string;
+  fotoUrl?: string;
+  fotoAlt?: string;
 }
 
 export interface DocumentoPlanEstudios {
@@ -165,12 +172,18 @@ export interface DocumentoPlanEstudios {
 export const PERFILES_DOCENTES_ADMIN: PerfilDocenteAdmin[] = [
   {
     id: "doc-1",
-    nombreCargo: "Ing. Josué Daniel Mata · Coordinador Académico ICC",
+    nombreCargo: "Ing. Jocelynn Andrade · Coordinadora Académica ICC",
     especialidadJornada:
       "Ingeniería de Software y Arquitectura Web · Tiempo completo",
     periodo: "Activo · 2026",
     estadoTexto: "Destacada",
     estadoTipo: "publicado",
+    esCoordinacion: true,
+    correo: "coordinacion.icc@unicah.edu",
+    whatsapp: "50495000563",
+    horario: "Edificio de Ingenierías · Atención Lunes a Viernes, 08:00 – 17:00",
+    descripcion:
+      "Responsable de la dirección académica, actualización del plan de estudios y acompañamiento a estudiantes y docentes.",
   },
   {
     id: "doc-2",

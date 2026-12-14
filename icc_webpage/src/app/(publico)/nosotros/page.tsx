@@ -118,7 +118,6 @@ export default async function NosotrosPage() {
 
             <Link className="pub-int-link" href="/academico">
               Explorar plan de estudios
-              <span className="pub-arrow" aria-hidden="true" />
             </Link>
           </div>
 

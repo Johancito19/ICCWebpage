@@ -1,5 +1,3 @@
-﻿
-
 .am-noticias-page {
   padding: 1.5rem;
   color: #071b55;
@@ -228,6 +226,14 @@
   font-size: 0.6rem;
   font-weight: 600;
   overflow: hidden;
+}
+
+.am-publicacion-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
 }
 
 .am-publicacion-info {
@@ -944,6 +950,15 @@
   height: 60px;
   border-radius: 5px;
   background: #06184f;
+  overflow: hidden;
+}
+
+.admm-area-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
 }
 
 .admm-area-card-meta {

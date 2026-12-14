@@ -32,9 +32,9 @@ create table if not exists public.contenido_hero (
   titular                text not null,
   subtitulo              text not null,
   boton_primario         text not null,
-  boton_primario_href    text not null default '/academico',
+  boton_primario_href    text not null default '/nosotros',
   boton_secundario       text not null,
-  boton_secundario_href  text not null default '/nosotros',
+  boton_secundario_href  text not null default '/academico',
   imagen_url             text,
   imagen_alt             text,
   created_at             timestamptz not null default now(),
@@ -550,12 +550,20 @@ values (
   'Ingeniería en Ciencias de la Computación',
   'Construye el futuro desde Honduras',
   'Programa, conecta y construye en UNICAH.',
-  'Únete ahora', '/academico',
   'Conoce ICC', '/nosotros',
+  'Ver plan de estudio', '/academico',
   null,
   'Estudiantes de Ingeniería en Ciencias de la Computación en laboratorio UNICAH'
 )
 on conflict (id) do nothing;
+
+update public.contenido_hero
+   set boton_primario = 'Conoce ICC',
+       boton_primario_href = '/nosotros',
+       boton_secundario = 'Ver plan de estudio',
+       boton_secundario_href = '/academico'
+ where id = 1
+   and boton_primario = 'Únete ahora';
 
 insert into public.indicadores (clave, nombre, valor, sufijo, orden) values
   ('estudiantes',  'Estudiantes',  '420', '+', 1),
