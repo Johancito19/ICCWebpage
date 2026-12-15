@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Raleway } from "next/font/google";
+import RedirigirEnlaceAuth from "@/components/RedirigirEnlaceAuth";
 import "./globals.css";
 
 const raleway = Raleway({
@@ -20,7 +21,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={raleway.variable}>
-      <body>{children}</body>
+      <body>
+        <RedirigirEnlaceAuth />
+        {children}
+      </body>
     </html>
   );
 }
