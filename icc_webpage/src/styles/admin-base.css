@@ -2371,3 +2371,30 @@
     transition: none;
   }
 }
+
+html:has(.adm-shell) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.adm-docente-name,
+.adm-docente-desc,
+.adm-section-name,
+.adm-section-desc {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .adm-shell {
+    overflow-x: clip;
+  }
+
+  .adm-content :is(p, h2, h3, h4) {
+    overflow-wrap: anywhere;
+  }
+
+  .adm-docente-left,
+  .adm-asoc-intro-info {
+    align-self: stretch;
+  }
+}
