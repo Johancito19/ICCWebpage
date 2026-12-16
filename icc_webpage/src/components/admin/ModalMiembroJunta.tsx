@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 import { MiembroJuntaAdmin, TipoEstadoSeccion } from "@/data/admin-base";
 
 interface ModalMiembroJuntaProps {
@@ -41,16 +42,16 @@ export default function ModalMiembroJunta({
   );
   const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
 
-  if (!abierto) return null;
-
-  const handleSeleccionFoto = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const archivo = e.target.files?.[0];
-    if (archivo) {
+  const arrastre = useArrastrarArchivo({
+    aceptar: "image/png,image/jpeg,image/webp",
+    onArchivo: (archivo) => {
       setNombreFoto(archivo.name);
       setArchivoFoto(archivo);
       setFotoPreviewUrl(URL.createObjectURL(archivo));
-    }
-  };
+    },
+  });
+
+  if (!abierto) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,24 +201,29 @@ export default function ModalMiembroJunta({
 
           <div className="adm-form-group">
             <span className="adm-label">Fotografía del integrante *</span>
-            <div className="adm-file-upload-bar">
+            <div
+              className={`adm-file-upload-bar ${
+                arrastre.arrastrando ? "zona-arrastre-activa" : ""
+              }`}
+              {...arrastre.zonaProps}
+            >
               <div className="adm-file-upload-info">
                 <strong className="adm-file-upload-name">{nombreFoto}</strong>
                 <span className="adm-file-upload-hint">
-                  JPG, PNG o WEBP cuadrado · Máximo 10 MB
+                  Arrastra la foto aquí · JPG, PNG o WEBP cuadrado · Máximo 10 MB
                 </span>
               </div>
 
               <label className="adm-btn-secondary adm-file-upload-btn">
                 Subir fotografía
-                <input
-                  type="file"
-                  accept="image/png, image/jpeg, image/webp"
-                  onChange={handleSeleccionFoto}
-                  className="adm-file-hidden"
-                />
+                <input type="file" className="adm-file-hidden" {...arrastre.inputProps} />
               </label>
             </div>
+            {arrastre.error && (
+              <span className="zona-arrastre-error" role="alert">
+                {arrastre.error}
+              </span>
+            )}
           </div>
 
           <div className="adm-modal-footnotes">

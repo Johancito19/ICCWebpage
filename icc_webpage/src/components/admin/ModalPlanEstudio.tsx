@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 import { DocumentoPlanEstudios } from "@/data/admin-base";
 
 interface ModalPlanEstudioProps {
@@ -24,16 +25,15 @@ export default function ModalPlanEstudio({
   const [nombreDocumento, setNombreDocumento] = useState("");
   const [nombreArchivo, setNombreArchivo] = useState(planActual.nombreArchivo);
   const [archivo, setArchivo] = useState<File | null>(null);
-
-  if (!abierto) return null;
-
-  const handleSeleccionArchivo = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const seleccionado = e.target.files?.[0];
-    if (seleccionado) {
+  const arrastre = useArrastrarArchivo({
+    aceptar: "application/pdf",
+    onArchivo: (seleccionado) => {
       setNombreArchivo(seleccionado.name);
       setArchivo(seleccionado);
-    }
-  };
+    },
+  });
+
+  if (!abierto) return null;
 
   const handleGuardar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,7 +88,10 @@ export default function ModalPlanEstudio({
             />
           </div>
 
-          <div className="adm-dropzone">
+          <div
+            className={`adm-dropzone ${arrastre.arrastrando ? "zona-arrastre-activa" : ""}`}
+            {...arrastre.zonaProps}
+          >
             <svg viewBox="0 0 24 24" fill="none" className="adm-upload-icon">
               <path
                 d="M12 15V4M12 4L8 8M12 4L16 8"
@@ -111,15 +114,15 @@ export default function ModalPlanEstudio({
 
             <label className="adm-btn-secondary adm-dropzone-btn">
               Seleccionar Archivo
-              <input
-                type="file"
-                accept="application/pdf"
-                onChange={handleSeleccionArchivo}
-                className="adm-file-hidden"
-              />
+              <input type="file" className="adm-file-hidden" {...arrastre.inputProps} />
             </label>
             {archivo && (
               <span className="adm-dropzone-hint">Seleccionado: {archivo.name}</span>
+            )}
+            {arrastre.error && (
+              <span className="zona-arrastre-error" role="alert">
+                {arrastre.error}
+              </span>
             )}
           </div>
 

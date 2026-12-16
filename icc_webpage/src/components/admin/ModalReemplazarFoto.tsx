@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 import { DatosFotografiaPortada } from "@/data/admin-base";
 
 interface ModalReemplazarFotoProps {
@@ -21,16 +22,15 @@ export default function ModalReemplazarFoto({
   const [nombreArchivo, setNombreArchivo] = useState(fotoActual.nombreArchivo);
   const [archivo, setArchivo] = useState<File | null>(null);
   const [textoAlternativo, setTextoAlternativo] = useState("");
-
-  if (!abierto) return null;
-
-  const handleSeleccionArchivo = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const seleccionado = e.target.files?.[0];
-    if (seleccionado) {
+  const arrastre = useArrastrarArchivo({
+    aceptar: "image/png,image/jpeg,image/webp",
+    onArchivo: (seleccionado) => {
       setArchivo(seleccionado);
       setNombreArchivo(seleccionado.name);
-    }
-  };
+    },
+  });
+
+  if (!abierto) return null;
 
   const handleGuardar = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,7 +98,10 @@ export default function ModalReemplazarFoto({
             </div>
           </div>
 
-          <div className="adm-dropzone">
+          <div
+            className={`adm-dropzone ${arrastre.arrastrando ? "zona-arrastre-activa" : ""}`}
+            {...arrastre.zonaProps}
+          >
             <svg viewBox="0 0 24 24" fill="none" className="adm-upload-icon">
               <path
                 d="M12 15V4M12 4L8 8M12 4L16 8"
@@ -125,13 +128,17 @@ export default function ModalReemplazarFoto({
 
             <label className="adm-btn-secondary adm-dropzone-btn">
               Seleccionar fotografía
-              <input
-                type="file"
-                accept="image/png, image/jpeg, image/webp"
-                onChange={handleSeleccionArchivo}
-                className="adm-file-hidden"
-              />
+              <input type="file" className="adm-file-hidden" {...arrastre.inputProps} />
             </label>
+
+            {archivo && (
+              <span className="adm-dropzone-hint">Seleccionado: {archivo.name}</span>
+            )}
+            {arrastre.error && (
+              <span className="zona-arrastre-error" role="alert">
+                {arrastre.error}
+              </span>
+            )}
           </div>
 
           <div className="adm-form-group">

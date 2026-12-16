@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import type { MiembroJuntaAdmin, TipoEstadoSeccion } from "@/data/admin-base";
+import type { MiembroJuntaAdmin, TextoSeccion, TipoEstadoSeccion } from "@/data/admin-base";
 import ModalMiembroJunta from "@/components/admin/ModalMiembroJunta";
+import ModalTextoSeccion from "@/components/admin/ModalTextoSeccion";
 import { AvisoPanel, useAccionPanel } from "@/components/admin/AvisoPanel";
 import {
   eliminarMiembroJunta,
   guardarMiembroJunta,
+  guardarTextoSeccion,
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal } from "@/lib/supabase/subir";
 
@@ -19,6 +21,7 @@ const CLASE_BADGE: Record<TipoEstadoSeccion, string> = {
 
 interface GestorAsociacionProps {
   juntaInicial: MiembroJuntaAdmin[];
+  presentacionInicial: TextoSeccion;
   abrirNuevo: boolean;
   esCoordinador: boolean;
   supabaseActivo: boolean;
@@ -26,6 +29,7 @@ interface GestorAsociacionProps {
 
 export default function GestorAsociacion({
   juntaInicial,
+  presentacionInicial,
   abrirNuevo,
   esCoordinador,
   supabaseActivo,
@@ -38,6 +42,8 @@ export default function GestorAsociacion({
   const [miembroEditar, setMiembroEditar] = useState<MiembroJuntaAdmin | null>(
     null
   );
+  const [presentacion, setPresentacion] = useState<TextoSeccion>(presentacionInicial);
+  const [modalTextoAbierto, setModalTextoAbierto] = useState(false);
   const [subiendo, setSubiendo] = useState(false);
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
   const ocupado = pendiente || subiendo;
@@ -100,6 +106,13 @@ export default function GestorAsociacion({
     );
   };
 
+  const handleGuardarPresentacion = (texto: TextoSeccion) =>
+    ejecutar(
+      () => guardarTextoSeccion("asociacion", texto),
+      (guardado) => setPresentacion(guardado),
+      "Presentación de la Asociación publicada."
+    );
+
   const handleEliminarMiembro = (miembro: MiembroJuntaAdmin) => {
     if (!window.confirm(`¿Eliminar a "${miembro.nombre}" de la Junta Directiva?`)) return;
     ejecutar(
@@ -120,6 +133,27 @@ export default function GestorAsociacion({
 
   return (
     <main className="adm-asoc-page">
+      <section className="tarjeta adm-asoc-intro-card" aria-labelledby="asoc-intro-titulo">
+        <div className="adm-asoc-intro-info">
+          <span className="adm-asoc-role-kicker">Presentación · Página Asociación</span>
+          <h2 className="adm-docente-name" id="asoc-intro-titulo">
+            {presentacion.titulo}
+          </h2>
+          {presentacion.subtitulo && (
+            <p className="adm-asoc-intro-sub">{presentacion.subtitulo}</p>
+          )}
+          <p className="adm-docente-desc adm-asoc-intro-desc">{presentacion.descripcion}</p>
+        </div>
+
+        <button
+          type="button"
+          className="adm-btn-secondary adm-btn-edit"
+          onClick={() => setModalTextoAbierto(true)}
+        >
+          Editar texto
+        </button>
+      </section>
+
       <section className="tarjeta adm-docentes-card">
         <div className="adm-docentes-header">
           <div>
@@ -188,6 +222,18 @@ export default function GestorAsociacion({
           ))}
         </div>
       </section>
+
+      {modalTextoAbierto && (
+        <ModalTextoSeccion
+          etiqueta="ASOCIACIÓN ESTUDIANTIL"
+          titulo="Editar presentación"
+          descripcion="Texto que acompaña la fotografía en la página Asociación."
+          textoInicial={presentacion}
+          guardando={ocupado}
+          onCerrar={() => setModalTextoAbierto(false)}
+          onGuardar={handleGuardarPresentacion}
+        />
+      )}
 
       {modalMiembroAbierto && (
         <ModalMiembroJunta

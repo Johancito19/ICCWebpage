@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 
 interface ModalReemplazarFotoProps {
   abierto: boolean;
@@ -20,6 +21,10 @@ export default function ModalReemplazarFoto({
   guardando = false,
 }: ModalReemplazarFotoProps) {
   const [archivo, setArchivo] = useState<File | null>(null);
+  const arrastre = useArrastrarArchivo({
+    aceptar: "image/png,image/jpeg,image/webp",
+    onArchivo: setArchivo,
+  });
 
   if (!abierto) return null;
 
@@ -59,19 +64,26 @@ export default function ModalReemplazarFoto({
             <span>{nombreNoticia}</span>
           </div>
 
-          <div className="am-upload-box am-upload-large">
+          <div
+            className={`am-upload-box am-upload-large ${
+              arrastre.arrastrando ? "zona-arrastre-activa" : ""
+            }`}
+            {...arrastre.zonaProps}
+          >
             <div className="am-upload-icon">↑</div>
             <strong>Arrastra la fotografía aquí</strong>
             <small>JPG, PNG o WEBP · Máximo 10 MB</small>
 
             <label className="am-upload-button">
               Seleccionar fotografía
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
-              />
+              <input type="file" {...arrastre.inputProps} />
             </label>
+
+            {arrastre.error && (
+              <span className="zona-arrastre-error" role="alert">
+                {arrastre.error}
+              </span>
+            )}
           </div>
 
           <div className="am-info-box">

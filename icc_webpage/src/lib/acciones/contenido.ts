@@ -2,11 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import type {
+  ClaveSeccionTexto,
   DatosCifrasEditor,
   DatosHeroEditor,
   DocumentoPlanEstudios,
   MiembroJuntaAdmin,
   PerfilDocenteAdmin,
+  TextoSeccion,
 } from "@/data/admin-base";
 import type {
   AliadoAdmin,
@@ -148,6 +150,46 @@ export async function guardarFotoHero(foto: {
   if (error) return { ok: false, error: mensajeError(error) };
   revalidarSitio();
   return { ok: true, dato: undefined };
+}
+
+const CLAVES_SECCION_TEXTO: ClaveSeccionTexto[] = ["quienes_somos", "asociacion"];
+
+export async function guardarTextoSeccion(
+  clave: ClaveSeccionTexto,
+  texto: TextoSeccion
+): Promise<ResultadoAccion<TextoSeccion>> {
+  const sesion = await verificarSesion();
+  if (!sesion.ok) return sesion;
+  if (!CLAVES_SECCION_TEXTO.includes(clave)) {
+    return { ok: false, error: "Sección no válida." };
+  }
+
+  const limpio: TextoSeccion = {
+    titulo: texto.titulo.trim(),
+    subtitulo: texto.subtitulo.trim(),
+    descripcion: texto.descripcion.trim(),
+  };
+  if (!limpio.titulo || !limpio.descripcion) {
+    return { ok: false, error: "El título y la descripción no pueden quedar vacíos." };
+  }
+  if (!supabaseConfigurado()) return { ok: true, dato: limpio };
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase
+    .from("secciones_texto")
+    .upsert({ id: clave, ...limpio }, { onConflict: "id" });
+  if (error) {
+    if (error.code === "PGRST205" || error.code === "42P01") {
+      return {
+        ok: false,
+        error:
+          "Falta actualizar la base de datos: ejecuta supabase/schema.sql en Supabase para poder editar este texto.",
+      };
+    }
+    return { ok: false, error: mensajeError(error) };
+  }
+  revalidarSitio();
+  return { ok: true, dato: limpio };
 }
 
 export async function guardarCifras(

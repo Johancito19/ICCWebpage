@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 import { NoticiaAdmin, EstadoContenidoAdmin } from "@/data/admin-modulos";
 
 interface ModalNoticiaProps {
@@ -15,7 +16,6 @@ const ESTADO_INICIAL: NoticiaAdmin = {
   id: "",
   titulo: "",
   resumen: "",
-  contenido: "",
   categoria: "",
   fechaPublicacion: "",
   fotografia: "",
@@ -62,6 +62,13 @@ export default function ModalNoticia({
       : ESTADO_INICIAL
   );
   const [archivoFoto, setArchivoFoto] = useState<File | null>(null);
+  const arrastre = useArrastrarArchivo({
+    aceptar: "image/png,image/jpeg,image/webp",
+    onArchivo: (archivo) => {
+      setArchivoFoto(archivo);
+      setFormulario((prev) => ({ ...prev, fotografia: archivo.name }));
+    },
+  });
 
   if (!abierto) return null;
 
@@ -80,7 +87,6 @@ export default function ModalNoticia({
     if (
       !formulario.titulo.trim() ||
       !formulario.resumen.trim() ||
-      !formulario.contenido.trim() ||
       !formulario.categoria.trim() ||
       !formulario.fechaPublicacion
     ) {
@@ -97,12 +103,6 @@ export default function ModalNoticia({
 
     const ok = await onGuardar(noticiaGuardada, archivoFoto);
     if (ok !== false) onCerrar();
-  };
-
-  const handleFoto = (archivo?: File) => {
-    if (!archivo) return;
-    setArchivoFoto(archivo);
-    actualizarCampo("fotografia", archivo.name);
   };
 
   return (
@@ -158,21 +158,10 @@ export default function ModalNoticia({
             <label className="am-field">
               <span>Resumen *</span>
               <textarea
-                rows={3}
+                rows={4}
                 value={formulario.resumen}
                 onChange={(e) => actualizarCampo("resumen", e.target.value)}
-                placeholder="Escribe una breve introducción para la tarjeta de Home."
-                required
-              />
-            </label>
-
-            <label className="am-field">
-              <span>Contenido de la noticia *</span>
-              <textarea
-                rows={4}
-                value={formulario.contenido}
-                onChange={(e) => actualizarCampo("contenido", e.target.value)}
-                placeholder="Escribe aquí el contenido completo de la noticia."
+                placeholder="Escribe el texto que se mostrará debajo del título en Home."
                 required
               />
             </label>
@@ -210,23 +199,31 @@ export default function ModalNoticia({
             <div className="am-field">
               <span>Fotografía de portada *</span>
 
-              <div className="am-upload-box">
-                <div>
+              <div
+                className={`am-upload-box ${arrastre.arrastrando ? "zona-arrastre-activa" : ""}`}
+                {...arrastre.zonaProps}
+              >
+                <div className="am-upload-text">
                   <strong>
-                    {formulario.fotografia || "Ningún archivo seleccionado"}
+                    {archivoFoto?.name ||
+                      (formulario.fotografia
+                        ? formulario.fotografia.split("/").pop()
+                        : "") ||
+                      "Ningún archivo seleccionado"}
                   </strong>
-                  <small>JPG, PNG o WEBP · Máximo 10 MB</small>
+                  <small>Arrastra la imagen aquí · JPG, PNG o WEBP · Máximo 10 MB</small>
                 </div>
 
                 <label className="am-upload-button">
                   Subir fotografía
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={(e) => handleFoto(e.target.files?.[0])}
-                  />
+                  <input type="file" {...arrastre.inputProps} />
                 </label>
               </div>
+              {arrastre.error && (
+                <span className="zona-arrastre-error" role="alert">
+                  {arrastre.error}
+                </span>
+              )}
             </div>
 
             <label className="am-field">

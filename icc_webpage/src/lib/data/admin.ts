@@ -7,6 +7,9 @@ import {
   METRICAS_DASHBOARD,
   PERFILES_DOCENTES_ADMIN,
   PLAN_ESTUDIOS_VIGENTE,
+  TEXTOS_SECCION_INICIALES,
+  type ClaveSeccionTexto,
+  type TextoSeccion,
   type DatosCifrasEditor,
   type DatosFotografiaPortada,
   type DatosHeroEditor,
@@ -27,6 +30,8 @@ import {
   type NoticiaAdmin,
 } from "@/data/admin-modulos";
 import { requireAdminSession, requireCoordinador } from "@/lib/auth/dal";
+import { momentoEliminacionEvento } from "@/lib/eventos";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -90,6 +95,25 @@ export async function obtenerFotoHeroAdmin(): Promise<DatosFotografiaPortada> {
   });
 }
 
+export async function obtenerTextoSeccionAdmin(clave: ClaveSeccionTexto): Promise<TextoSeccion> {
+  const respaldo = TEXTOS_SECCION_INICIALES[clave];
+  return leer(respaldo, async () => {
+    try {
+      const supabase = await createSupabaseServerClient();
+      const { data, error } = await supabase
+        .from("secciones_texto")
+        .select("titulo, subtitulo, descripcion")
+        .eq("id", clave)
+        .maybeSingle();
+      if (error) throw error;
+      return data ?? respaldo;
+    } catch (error) {
+      console.error(`[datos] texto ${clave}: usando texto por defecto.`, error);
+      return respaldo;
+    }
+  });
+}
+
 export async function obtenerCifrasAdmin(): Promise<DatosCifrasEditor> {
   return leer(CIFRAS_EDITOR_INICIAL, async () => {
     const supabase = await createSupabaseServerClient();
@@ -111,8 +135,41 @@ export async function obtenerNoticiasAdmin(): Promise<NoticiaAdmin[]> {
   });
 }
 
+export function hoyHondurasIso(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Tegucigalpa" }).format(
+    new Date()
+  );
+}
+
+async function eliminarEventosVencidos(): Promise<void> {
+  try {
+    const admin = createSupabaseAdminClient();
+    const { data, error } = await admin
+      .from("eventos")
+      .select("id, fecha, hora")
+      .eq("estado", "publicado")
+      .lt("fecha", hoyHondurasIso());
+    if (error) throw error;
+
+    const ahora = Date.now();
+    const vencidos = (data ?? [])
+      .filter((e) => {
+        const limite = momentoEliminacionEvento(e.fecha, e.hora ? e.hora.slice(0, 5) : "");
+        return limite !== null && limite.getTime() <= ahora;
+      })
+      .map((e) => e.id);
+    if (vencidos.length === 0) return;
+
+    const { error: errorBorrado } = await admin.from("eventos").delete().in("id", vencidos);
+    if (errorBorrado) throw errorBorrado;
+  } catch (error) {
+    console.error("[eventos] No se pudieron eliminar los eventos finalizados.", error);
+  }
+}
+
 export async function obtenerEventosAdmin(): Promise<EventoAdmin[]> {
   return leer(EVENTOS_ADMIN, async () => {
+    await eliminarEventosVencidos();
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase.from("eventos").select("*").order("fecha");
     if (error) throw error;
@@ -197,9 +254,7 @@ const FORMATO_FECHA_CORTA = new Intl.DateTimeFormat("es-HN", {
 export async function obtenerResumenAdmin(): Promise<ResumenAdmin> {
   return leer<ResumenAdmin>({ metricas: METRICAS_DASHBOARD, actualizaciones: {} }, async () => {
     const supabase = await createSupabaseServerClient();
-    const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Tegucigalpa" }).format(
-      new Date()
-    );
+    const hoy = hoyHondurasIso();
 
     const ultima = async (
       tabla: "contenido_hero" | "indicadores" | "areas" | "noticias" | "eventos" | "aliados" | "junta_aeicc"

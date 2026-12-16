@@ -81,7 +81,34 @@ export const noticiasBreves: NoticiaPublica[] = [
 ];
 
 export const proximosEventos = [
-  { titulo: "Un primer paso en código", fecha: "00/00/0000", tipo: "Taller" },
-  { titulo: "Hablemos de tecnología", fecha: "00/00/0000", tipo: "Conversatorio" },
-  { titulo: "Ideas en comunidad", fecha: "00/00/0000", tipo: "Encuentro" },
+  {
+    titulo: "Un primer paso en código",
+    fechaIso: "2027-01-20",
+    hora: "09:00",
+    tipo: "Taller",
+    modalidad: "Presencial",
+    lugar: "Laboratorio 1",
+    descripcion: "Taller introductorio de programación dirigido a estudiantes.",
+    enlaceInscripcion: "",
+  },
+  {
+    titulo: "Hablemos de tecnología",
+    fechaIso: "2027-02-03",
+    hora: "14:00",
+    tipo: "Conversatorio",
+    modalidad: "Presencial",
+    lugar: "Auditorio",
+    descripcion: "Conversatorio académico sobre temas actuales de tecnología.",
+    enlaceInscripcion: "",
+  },
+  {
+    titulo: "Ideas en comunidad",
+    fechaIso: "2027-02-17",
+    hora: "10:00",
+    tipo: "Encuentro",
+    modalidad: "Presencial",
+    lugar: "Sala ICC",
+    descripcion: "Encuentro para compartir ideas y propuestas de la comunidad académica.",
+    enlaceInscripcion: "",
+  },
 ];

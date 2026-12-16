@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { conBase, esUrlImagen } from "@/lib/imagenes";
-import { obtenerJuntaAeicc } from "@/lib/data/publico";
+import { obtenerJuntaAeicc, obtenerTextoSeccion } from "@/lib/data/publico";
 
 export const revalidate = 300;
 
@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default async function AsociacionPage() {
-  const juntaDirectivaAeicc = await obtenerJuntaAeicc();
+  const [juntaDirectivaAeicc, presentacion] = await Promise.all([
+    obtenerJuntaAeicc(),
+    obtenerTextoSeccion("asociacion"),
+  ]);
 
   return (
     <>
@@ -51,16 +54,12 @@ export default async function AsociacionPage() {
 
           <div className="pub-editorial-copy">
             <h2 className="pub-int-heading" id="mision-aeicc-titulo">
-              Una comunidad organizada por estudiantes, para estudiantes.
+              {presentacion.titulo}
             </h2>
-            <p className="pub-editorial-sub">
-              Asociación de Estudiantes de ICC (AEICC)
-            </p>
-            <p>
-              Somos el puente entre el estudiantado y la Coordinación de Facultad.
-              Gestionamos espacios de aprendizaje extracurricular, tutorías de apoyo
-              para primer ingreso, hackathons anuales y proyectos de impacto comunitario.
-            </p>
+            {presentacion.subtitulo && (
+              <p className="pub-editorial-sub">{presentacion.subtitulo}</p>
+            )}
+            <p className="pub-texto-editable">{presentacion.descripcion}</p>
 
             <hr className="pub-int-divider" />
 

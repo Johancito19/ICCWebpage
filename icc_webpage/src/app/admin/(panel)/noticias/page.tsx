@@ -1,5 +1,5 @@
 import { getAdminSession } from "@/lib/auth/dal";
-import { obtenerEventosAdmin, obtenerNoticiasAdmin } from "@/lib/data/admin";
+import { hoyHondurasIso, obtenerEventosAdmin, obtenerNoticiasAdmin } from "@/lib/data/admin";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import GestorNoticias from "./GestorNoticias";
 
@@ -16,6 +16,7 @@ export default async function AdminNoticiasPage() {
       eventosIniciales={eventos}
       esCoordinador={sesion?.rol === "COORDINADOR"}
       supabaseActivo={supabaseConfigurado()}
+      hoy={hoyHondurasIso()}
     />
   );
 }
