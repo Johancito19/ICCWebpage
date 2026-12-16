@@ -163,6 +163,13 @@ export type DocumentoRow = Auditoria & {
   detalle: string | null;
 };
 
+export type SeccionTextoRow = Auditoria & {
+  id: "quienes_somos" | "asociacion";
+  titulo: string;
+  subtitulo: string;
+  descripcion: string;
+};
+
 export type SugerenciaRow = {
   id: string;
   nombre: string | null;
@@ -285,6 +292,7 @@ export type Database = {
       principios: Tabla<PrincipioRow, OpcionalesAuditoria | "orden">;
       datos_carrera: Tabla<DatoCarreraRow, OpcionalesAuditoria | "id" | "orden">;
       documentos: Tabla<DocumentoRow, OpcionalesAuditoria | "id" | "detalle">;
+      secciones_texto: Tabla<SeccionTextoRow, OpcionalesAuditoria | "subtitulo" | "descripcion">;
       sugerencias: Tabla<
         SugerenciaRow,
         "id" | "nombre" | "correo" | "leida" | "created_at"

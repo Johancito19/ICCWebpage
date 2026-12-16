@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ActualidadDatos, NoticiaPublica } from "@/lib/data/publico";
 import { fuentesImagen } from "@/lib/imagenes";
+import ProximosEventos from "./ProximosEventos";
 
 function FotoNoticia({ noticia }: { noticia: NoticiaPublica }) {
   const { alt, imagen, ancho, alto, anchoTablet, altoMovil } = noticia;
@@ -62,25 +63,7 @@ export default function ActualidadIcc({ actualidad }: { actualidad: ActualidadDa
 
           <aside className="pub-news-events" aria-labelledby="proximos-eventos">
             <h3 className="pub-news-events-title" id="proximos-eventos">Próximos eventos</h3>
-            <ul className="pub-event-list">
-              {proximosEventos.length === 0 && (
-                <li className="pub-event">
-                  <h4 className="pub-event-title">Pronto anunciaremos nuevos eventos.</h4>
-                </li>
-              )}
-              {proximosEventos.map(({ id, titulo, fecha }) => (
-                <li className="pub-event" key={id}>
-                  <p className="pub-event-date">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
-                      <rect x="2" y="3.5" width="12" height="10.5" rx="1.5" />
-                      <path d="M5 2v3m6-3v3M2 7h12m-9 3h.5m2.5 0h.5m2.5 0h.5M5 12h.5M8 12h.5" />
-                    </svg>
-                    {fecha}
-                  </p>
-                  <h4 className="pub-event-title">{titulo}</h4>
-                </li>
-              ))}
-            </ul>
+            <ProximosEventos eventos={proximosEventos} />
           </aside>
         </div>
       </div>

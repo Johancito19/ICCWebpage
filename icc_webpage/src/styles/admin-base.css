@@ -1204,9 +1204,14 @@
 .adm-modal-photo-card {
   width: 100%;
   max-width: 540px;
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.75rem 2rem;
   border-radius: 14px;
   box-shadow: 0 18px 44px rgba(0, 20, 82, 0.25);
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .adm-modal-photo-header {
@@ -1497,6 +1502,42 @@
   font-size: 0.78rem;
   padding: 0.5rem 1.1rem;
   border-radius: var(--radius-pill);
+}
+
+.adm-preview-about-box {
+  background-color: #f6f8fb;
+  border: 1px solid #edf1f5;
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.adm-preview-kicker-dark {
+  color: var(--color-primary);
+}
+
+.adm-preview-about-heading {
+  font-size: 1.05rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  overflow-wrap: anywhere;
+}
+
+.adm-preview-about-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.adm-preview-about-desc {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6b7280;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .adm-preview-stats-box {
@@ -1817,6 +1858,60 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+.adm-asoc-page > .adm-docentes-card {
+  flex: 1;
+  height: auto;
+}
+
+.adm-asoc-intro-card {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #edf1f5;
+}
+
+.adm-asoc-intro-card .adm-btn-edit {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.adm-asoc-intro-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.adm-asoc-intro-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.adm-asoc-intro-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .adm-asoc-intro-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .adm-asoc-intro-card .adm-btn-edit {
+    align-self: flex-end;
+  }
 }
 
 .adm-asoc-avatar {
@@ -1903,5 +1998,376 @@
 @media (prefers-reduced-motion: reduce) {
   .adm-aviso {
     animation: none;
+  }
+}
+
+.adm-dropzone,
+.adm-file-upload-bar,
+.am-upload-box,
+.admm-upload-box,
+.admm-logo-upload {
+  transition:
+    border-color var(--m-out) var(--m-ease),
+    background-color var(--m-out) var(--m-ease),
+    box-shadow var(--m-out) var(--m-ease);
+}
+
+.adm-dropzone.zona-arrastre-activa,
+.adm-file-upload-bar.zona-arrastre-activa,
+.am-upload-box.zona-arrastre-activa,
+.admm-upload-box.zona-arrastre-activa,
+.admm-logo-upload.zona-arrastre-activa {
+  border-color: var(--color-primary);
+  border-style: dashed;
+  background-color: #eef3ff;
+  box-shadow: 0 0 0 3px rgba(0, 32, 128, 0.12);
+}
+
+.zona-arrastre-error,
+.adm-form-error {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--color-error);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.adm-file-upload-info,
+.am-upload-text {
+  min-width: 0;
+}
+
+.adm-file-upload-name,
+.am-upload-text strong {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .adm-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .adm-modal-photo-card {
+    max-height: calc(100dvh - 1.5rem);
+    padding: 1.25rem 1.15rem;
+  }
+
+  .adm-modal-photo-card .adm-hero-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-file-upload-bar,
+  .am-upload-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adm-file-upload-btn,
+  .am-upload-button {
+    text-align: center;
+  }
+
+  .adm-modal-photo-footer .adm-modal-btn {
+    flex: 1;
+  }
+}
+
+.adm-menu-toggle,
+.adm-sidebar-close,
+.adm-sidebar-backdrop,
+.adm-sidebar-public-link {
+  display: none;
+}
+
+.adm-menu-toggle,
+.adm-sidebar-close {
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.adm-menu-toggle svg,
+.adm-sidebar-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.adm-menu-toggle {
+  border: 1px solid #e2e8f0;
+  background-color: var(--color-white);
+  color: var(--color-primary-dark);
+}
+
+.adm-menu-toggle:hover {
+  background-color: #f8fafc;
+}
+
+.adm-sidebar-close {
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.adm-sidebar-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.adm-menu-toggle:focus-visible,
+.adm-sidebar-close:focus-visible,
+.adm-sidebar-public-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .adm-shell {
+    display: block;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .adm-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: min(300px, 86vw);
+    height: 100dvh;
+    padding-bottom: max(0.95rem, env(safe-area-inset-bottom));
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s linear 0.28s;
+  }
+
+  .adm-sidebar.adm-sidebar-abierto {
+    transform: none;
+    visibility: visible;
+    box-shadow: 0 0 40px rgba(15, 23, 42, 0.28);
+    transition:
+      transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s;
+  }
+
+  .adm-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    padding: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s;
+  }
+
+  .adm-shell-menu-abierto .adm-sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  html:has(.adm-shell-menu-abierto),
+  html:has(.adm-shell .adm-modal-backdrop),
+  html:has(.adm-shell .am-modal-backdrop),
+  html:has(.adm-shell .admm-modal-backdrop),
+  html:has(.adm-shell .uax-modal-overlay) {
+    overflow: hidden;
+  }
+
+  .adm-sidebar-close {
+    display: inline-flex;
+  }
+
+  .adm-sidebar-public-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.75rem;
+    padding: 0.58rem 0.78rem;
+    border-radius: var(--radius-card);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+
+  .adm-sidebar-public-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .adm-main {
+    height: auto;
+    overflow: visible;
+  }
+
+  .adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    gap: 0.85rem;
+    padding: 0.65rem 1.25rem;
+  }
+
+  .adm-menu-toggle {
+    display: inline-flex;
+  }
+
+  .adm-topbar-left {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .adm-topbar-title {
+    min-width: 0;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .adm-topbar-right {
+    flex-shrink: 0;
+  }
+
+  .adm-search-box {
+    display: none;
+  }
+
+  .adm-content {
+    overflow: visible;
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .adm-dashboard,
+  .adm-docentes-grid,
+  .adm-docentes-card,
+  .adm-plan-card,
+  .adm-asoc-page {
+    height: auto;
+  }
+
+  .adm-sections-card,
+  .adm-sections-list,
+  .adm-plan-card {
+    overflow: visible;
+  }
+
+  .adm-sections-list,
+  .adm-docentes-list {
+    padding-right: 0;
+    scrollbar-gutter: auto;
+  }
+
+  .adm-docentes-card,
+  .adm-docentes-list {
+    overflow: visible;
+  }
+
+  .adm-docente-actions,
+  .adm-section-actions {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .adm-topbar {
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .adm-topbar-left {
+    gap: 0.55rem;
+  }
+
+  .adm-topbar-title {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .adm-hero-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-topbar-btn-publica {
+    display: none;
+  }
+
+  .adm-topbar-btn-primary {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.74rem;
+  }
+
+  .adm-content {
+    padding: 0.85rem 0.85rem 1.25rem;
+  }
+
+  .adm-sections-header,
+  .adm-docentes-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .adm-docentes-card,
+  .adm-plan-card,
+  .adm-sections-card {
+    padding: 1rem;
+  }
+
+  .adm-docente-row {
+    padding: 0.9rem;
+  }
+
+  .adm-docente-actions,
+  .adm-section-actions {
+    justify-content: flex-start;
+    column-gap: 0.6rem;
+  }
+
+  .adm-docente-actions {
+    row-gap: 0.3rem;
+  }
+
+  .adm-docente-actions::after {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .adm-docente-actions > button {
+    order: 2;
+    flex: 1;
+  }
+
+  .adm-sections-header .adm-btn-preview {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-sidebar,
+  .adm-sidebar.adm-sidebar-abierto,
+  .adm-sidebar-backdrop {
+    transition: none;
   }
 }

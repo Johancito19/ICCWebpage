@@ -112,6 +112,29 @@ export interface DatosHeroEditor {
   botonSecundario: string;
 }
 
+export type ClaveSeccionTexto = "quienes_somos" | "asociacion";
+
+export interface TextoSeccion {
+  titulo: string;
+  subtitulo: string;
+  descripcion: string;
+}
+
+export const TEXTOS_SECCION_INICIALES: Record<ClaveSeccionTexto, TextoSeccion> = {
+  quienes_somos: {
+    titulo: "Estudia con gente que también quiere construir.",
+    subtitulo: "Facultad de Ingeniería en Ciencias de la Computación",
+    descripcion:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis. Aenean euismod, nibh in facilisis viverra, lorem ipsum dolor sit amet.",
+  },
+  asociacion: {
+    titulo: "Una comunidad organizada por estudiantes, para estudiantes.",
+    subtitulo: "Asociación de Estudiantes de ICC (AEICC)",
+    descripcion:
+      "Somos el puente entre el estudiantado y la Coordinación de Facultad. Gestionamos espacios de aprendizaje extracurricular, tutorías de apoyo para primer ingreso, hackathons anuales y proyectos de impacto comunitario.",
+  },
+};
+
 export interface DatosCifrasEditor {
   estudiantes: string;
   docentes: string;

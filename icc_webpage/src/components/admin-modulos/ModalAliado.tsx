@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 import { AliadoAdmin } from "@/data/admin-modulos";
 
 interface ModalAliadoProps {
@@ -21,6 +22,14 @@ export default function ModalAliado({
   const [nombre, setNombre] = useState("");
   const [logo, setLogo] = useState("");
   const [archivoLogo, setArchivoLogo] = useState<File | null>(null);
+  const arrastre = useArrastrarArchivo({
+    aceptar: "image/png,image/svg+xml",
+    tamanoMaximoMb: 2,
+    onArchivo: (file) => {
+      setLogo(file.name);
+      setArchivoLogo(file);
+    },
+  });
 
   if (!abierto) return null;
 
@@ -78,29 +87,27 @@ export default function ModalAliado({
             />
           </div>
 
-          <div className="admm-logo-upload">
+          <div
+            className={`admm-logo-upload ${arrastre.arrastrando ? "zona-arrastre-activa" : ""}`}
+            {...arrastre.zonaProps}
+          >
             <div className="admm-logo-upload-icon">↑</div>
             <strong>Arrastra el logo del aliado</strong>
             <small>PNG con fondo transparente o SVG · Máximo 2 MB</small>
 
             <label className="admm-upload-button">
               Seleccionar logo
-              <input
-                type="file"
-                accept="image/png,image/svg+xml"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) {
-                    setLogo(file.name);
-                    setArchivoLogo(file);
-                  }
-                }}
-              />
+              <input type="file" {...arrastre.inputProps} />
             </label>
 
             {logo && (
               <span className="admm-selected-file">
                 Archivo seleccionado: {logo}
+              </span>
+            )}
+            {arrastre.error && (
+              <span className="zona-arrastre-error" role="alert">
+                {arrastre.error}
               </span>
             )}
           </div>

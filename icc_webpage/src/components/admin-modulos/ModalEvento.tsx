@@ -251,8 +251,9 @@ export default function ModalEvento({
             <div className="am-info-box">
               <strong>Visible en la agenda al publicar</strong>
               <small>
-                Home muestra los próximos 3 eventos. También puedes guardar este
-                evento como borrador.
+                Home muestra automáticamente los 3 eventos más próximos. Cuando
+                este evento pase, saldrá de Home y se eliminará del panel 72
+                horas después. También puedes guardarlo como borrador.
               </small>
             </div>
 

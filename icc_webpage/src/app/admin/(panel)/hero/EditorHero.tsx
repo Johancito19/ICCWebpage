@@ -5,16 +5,23 @@ import type {
   DatosHeroEditor,
   DatosCifrasEditor,
   DatosFotografiaPortada,
+  TextoSeccion,
 } from "@/data/admin-base";
 import ModalReemplazarFoto from "@/components/admin/ModalReemplazarFoto";
 import { AvisoPanel, useAccionPanel } from "@/components/admin/AvisoPanel";
-import { guardarCifras, guardarFotoHero, guardarHero } from "@/lib/acciones/contenido";
+import {
+  guardarCifras,
+  guardarFotoHero,
+  guardarHero,
+  guardarTextoSeccion,
+} from "@/lib/acciones/contenido";
 import { subirArchivoPortal } from "@/lib/supabase/subir";
 
 interface EditorHeroProps {
   heroInicial: DatosHeroEditor;
   cifrasIniciales: DatosCifrasEditor;
   fotoInicial: DatosFotografiaPortada;
+  quienesInicial: TextoSeccion;
   supabaseActivo: boolean;
 }
 
@@ -22,27 +29,40 @@ export default function EditorHero({
   heroInicial,
   cifrasIniciales,
   fotoInicial,
+  quienesInicial,
   supabaseActivo,
 }: EditorHeroProps) {
   const [hero, setHero] = useState<DatosHeroEditor>(heroInicial);
   const [cifras, setCifras] = useState<DatosCifrasEditor>(cifrasIniciales);
+  const [quienes, setQuienes] = useState<TextoSeccion>(quienesInicial);
   const [fotoPortada, setFotoPortada] = useState<DatosFotografiaPortada>(fotoInicial);
   const [modalFotoAbierto, setModalFotoAbierto] = useState(false);
   const [subiendoFoto, setSubiendoFoto] = useState(false);
   const { ejecutar, pendiente, aviso, mostrarError, cerrarAviso } = useAccionPanel();
 
   const camposVacios = Object.values(hero).some((v) => !v.trim());
+  const quienesIncompleto = !quienes.titulo.trim() || !quienes.descripcion.trim();
 
   const handleGuardar = () => {
     if (camposVacios) {
       mostrarError("Completa todos los textos y botones de portada antes de guardar.");
       return;
     }
+    if (quienesIncompleto) {
+      mostrarError("Completa el título y la descripción de la sección Quiénes somos.");
+      return;
+    }
     ejecutar(async () => {
       const rHero = await guardarHero(hero);
       if (!rHero.ok) return rHero;
-      return guardarCifras(cifras);
-    }, undefined, "Hero y cifras publicados en Home.");
+      const rCifras = await guardarCifras(cifras);
+      if (!rCifras.ok) return rCifras;
+      return guardarTextoSeccion("quienes_somos", quienes);
+    }, undefined, "Hero, Quiénes somos y cifras publicados en Home.");
+  };
+
+  const handleQuienesChange = (campo: keyof TextoSeccion, valor: string) => {
+    setQuienes((prev) => ({ ...prev, [campo]: valor }));
   };
 
   const handleGuardarFoto = async (
@@ -163,6 +183,54 @@ export default function EditorHero({
         <hr className="adm-hero-divider" />
 
         <div className="adm-hero-block">
+          <h2 className="adm-hero-section-title">Sección Quiénes somos</h2>
+          <p className="adm-hero-subhint">
+            Texto que acompaña la fotografía de estudiantes en Home
+          </p>
+
+          <div className="adm-form-group">
+            <label htmlFor="quienes-titulo" className="adm-label">
+              Título de la sección
+            </label>
+            <input
+              id="quienes-titulo"
+              type="text"
+              className="input-base adm-login-input"
+              value={quienes.titulo}
+              onChange={(e) => handleQuienesChange("titulo", e.target.value)}
+            />
+          </div>
+
+          <div className="adm-form-group">
+            <label htmlFor="quienes-subtitulo" className="adm-label">
+              Subtítulo
+            </label>
+            <input
+              id="quienes-subtitulo"
+              type="text"
+              className="input-base adm-login-input"
+              value={quienes.subtitulo}
+              onChange={(e) => handleQuienesChange("subtitulo", e.target.value)}
+            />
+          </div>
+
+          <div className="adm-form-group">
+            <label htmlFor="quienes-descripcion" className="adm-label">
+              Descripción
+            </label>
+            <textarea
+              id="quienes-descripcion"
+              rows={4}
+              className="input-base adm-login-input adm-textarea"
+              value={quienes.descripcion}
+              onChange={(e) => handleQuienesChange("descripcion", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <hr className="adm-hero-divider" />
+
+        <div className="adm-hero-block">
           <h2 className="adm-hero-section-title">Cifras clave</h2>
           <p className="adm-hero-subhint">
             Indicadores numéricos mostrados en la franja azul institucional
@@ -262,6 +330,15 @@ export default function EditorHero({
               {hero.botonSecundario}
             </span>
           </div>
+        </div>
+
+        <div className="adm-preview-about-box">
+          <span className="adm-preview-kicker adm-preview-kicker-dark">— Quiénes somos</span>
+          <h4 className="adm-preview-about-heading">{quienes.titulo}</h4>
+          {quienes.subtitulo && (
+            <span className="adm-preview-about-sub">{quienes.subtitulo}</span>
+          )}
+          <p className="adm-preview-about-desc">{quienes.descripcion}</p>
         </div>
 
         <div className="adm-preview-stats-box">

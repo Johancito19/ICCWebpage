@@ -4,7 +4,6 @@ export interface NoticiaAdmin {
   id: string;
   titulo: string;
   resumen: string;
-  contenido: string;
   categoria: string;
   fechaPublicacion: string;
   fotografia: string;
@@ -32,8 +31,6 @@ export const NOTICIAS_ADMIN: NoticiaAdmin[] = [
     titulo: "Llevamos años formando profesionales especializados",
     resumen:
       "Conoce la formación de profesionales en Ingeniería en Ciencias de la Computación.",
-    contenido:
-      "La carrera de Ingeniería en Ciencias de la Computación presenta su propuesta de formación profesional. Conoce más sobre nuestra comunidad académica, proyectos y oportunidades.",
     categoria: "Institucional",
     fechaPublicacion: "18/11/2026",
     fotografia: "",
@@ -46,8 +43,6 @@ export const NOTICIAS_ADMIN: NoticiaAdmin[] = [
     titulo: "Aprender haciendo: nuevos talleres prácticos",
     resumen:
       "Estudiantes participan en experiencias prácticas de aprendizaje.",
-    contenido:
-      "La Ingeniería en Ciencias de la Computación continúa promoviendo el aprendizaje práctico mediante talleres, actividades y proyectos colaborativos.",
     categoria: "Académica",
     fechaPublicacion: "15/11/2026",
     fotografia: "",
@@ -60,8 +55,6 @@ export const NOTICIAS_ADMIN: NoticiaAdmin[] = [
     titulo: "Conversaciones sobre el futuro de la IA en Honduras",
     resumen:
       "Un espacio académico para dialogar sobre inteligencia artificial.",
-    contenido:
-      "La comunidad académica participa en espacios de discusión relacionados con la inteligencia artificial, sus oportunidades y desafíos para Honduras.",
     categoria: "Tecnología",
     fechaPublicacion: "12/11/2026",
     fotografia: "",
@@ -74,8 +67,6 @@ export const NOTICIAS_ADMIN: NoticiaAdmin[] = [
     titulo: "Convocatoria Hackathon ICC 2026",
     resumen:
       "Invitación a participar en una nueva actividad de innovación.",
-    contenido:
-      "La carrera prepara una convocatoria para estudiantes interesados en desarrollar soluciones tecnológicas e innovadoras.",
     categoria: "Eventos",
     fechaPublicacion: "20/11/2026",
     fotografia: "",
@@ -91,7 +82,7 @@ export const EVENTOS_ADMIN: EventoAdmin[] = [
     nombre: "Un primer paso en código",
     tipo: "Taller",
     modalidad: "Presencial",
-    fecha: "24/11/2026",
+    fecha: "20/01/2027",
     hora: "09:00",
     lugar: "Laboratorio 1",
     descripcion:
@@ -104,7 +95,7 @@ export const EVENTOS_ADMIN: EventoAdmin[] = [
     nombre: "Hablemos de tecnología",
     tipo: "Conversatorio",
     modalidad: "Presencial",
-    fecha: "02/12/2026",
+    fecha: "03/02/2027",
     hora: "14:00",
     lugar: "Auditorio",
     descripcion:
@@ -117,7 +108,7 @@ export const EVENTOS_ADMIN: EventoAdmin[] = [
     nombre: "Ideas en comunidad",
     tipo: "Encuentro",
     modalidad: "Presencial",
-    fecha: "10/12/2026",
+    fecha: "17/02/2027",
     hora: "10:00",
     lugar: "Sala ICC",
     descripcion:

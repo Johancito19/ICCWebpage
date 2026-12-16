@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useArrastrarArchivo } from "@/components/admin/useArrastrarArchivo";
 import {
   AreaAdmin,
   EstadoModulo,
@@ -33,6 +34,10 @@ export default function ModalArea({
   const [textoAlternativo, setTextoAlternativo] = useState(
     areaEditar?.textoAlternativo ?? ""
   );
+  const arrastre = useArrastrarArchivo({
+    aceptar: "image/png,image/jpeg,image/webp",
+    onArchivo: setArchivoFoto,
+  });
 
   if (!abierto) return null;
 
@@ -130,28 +135,29 @@ export default function ModalArea({
 
           <div className="admm-form-group">
             <label>Fotografía del área *</label>
-            <div className="admm-upload-box">
+            <div
+              className={`admm-upload-box ${arrastre.arrastrando ? "zona-arrastre-activa" : ""}`}
+              {...arrastre.zonaProps}
+            >
               <div>
                 <strong>
                   {archivoFoto?.name ||
                     (fotografia ? fotografia.split("/").pop() : "") ||
                     "Ningún archivo seleccionado"}
                 </strong>
-                <small>JPG, PNG o WEBP · Máximo 10 MB</small>
+                <small>Arrastra la foto aquí · JPG, PNG o WEBP · Máximo 10 MB</small>
               </div>
 
               <label className="admm-upload-button">
                 {areaEditar ? "Cambiar fotografía" : "Subir fotografía"}
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) setArchivoFoto(file);
-                  }}
-                />
+                <input type="file" {...arrastre.inputProps} />
               </label>
             </div>
+            {arrastre.error && (
+              <span className="zona-arrastre-error" role="alert">
+                {arrastre.error}
+              </span>
+            )}
           </div>
 
           <div className="admm-form-group">

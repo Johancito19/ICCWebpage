@@ -9,7 +9,9 @@ export interface UsuarioSidebar {
 }
 
 interface SidebarProps {
+  abierto: boolean;
   onAbrirModalSalir: () => void;
+  onCerrar: () => void;
   usuario: UsuarioSidebar;
 }
 
@@ -21,7 +23,12 @@ function obtenerIniciales(nombre: string): string {
   return iniciales.toUpperCase();
 }
 
-export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
+export default function Sidebar({
+  abierto,
+  onAbrirModalSalir,
+  onCerrar,
+  usuario,
+}: SidebarProps) {
   const pathname = usePathname();
   const esCoordinador = usuario.rol === "COORDINADOR";
 
@@ -31,7 +38,11 @@ export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
   };
 
   return (
-    <aside className="adm-sidebar">
+    <aside
+      id="adm-sidebar"
+      className={`adm-sidebar${abierto ? " adm-sidebar-abierto" : ""}`}
+      aria-label="Menú del panel"
+    >
       <div className="adm-sidebar-header">
         <div className="adm-logo-group">
           <img
@@ -49,11 +60,32 @@ export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
           <span className="adm-sidebar-title">ICC / UNICAH</span>
           <span className="adm-sidebar-subtitle">PANEL ADMIN</span>
         </div>
+        <button
+          type="button"
+          id="adm-sidebar-close"
+          className="adm-sidebar-close"
+          aria-label="Cerrar menú"
+          onClick={onCerrar}
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M5 5L15 15M15 5L5 15"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
       </div>
 
       <div className="adm-sidebar-section">
         <span className="adm-sidebar-label">GESTIÓN DE PÁGINA</span>
-        <nav className="adm-nav">
+        <nav
+          className="adm-nav"
+          onClick={(evento) => {
+            if ((evento.target as HTMLElement).closest("a")) onCerrar();
+          }}
+        >
           <Link
             href="/admin"
             className={`adm-nav-link ${esActivo("/admin", true) ? "adm-nav-link-active" : ""}`}
@@ -167,6 +199,18 @@ export default function Sidebar({ onAbrirModalSalir, usuario }: SidebarProps) {
       </div>
 
       <div className="adm-sidebar-footer">
+        <Link href="/" className="adm-sidebar-public-link" onClick={onCerrar}>
+          <svg viewBox="0 0 20 20" fill="none" className="adm-nav-icon" aria-hidden="true">
+            <path
+              d="M11 3.5H16.5V9M16.5 3.5L9 11M8 4.5H5C4.17 4.5 3.5 5.17 3.5 6V15C3.5 15.83 4.17 16.5 5 16.5H14C14.83 16.5 15.5 15.83 15.5 15V12"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>Ver página pública</span>
+        </Link>
         <div className="adm-user-card">
           <div className="adm-user-info">
             <div className="adm-user-avatar">{obtenerIniciales(usuario.nombre)}</div>

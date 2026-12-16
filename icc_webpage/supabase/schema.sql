@@ -203,6 +203,16 @@ create table if not exists public.documentos (
   updated_by      uuid references auth.users (id) on delete set null
 );
 
+create table if not exists public.secciones_texto (
+  id           text primary key check (id in ('quienes_somos', 'asociacion')),
+  titulo       text not null,
+  subtitulo    text not null default '',
+  descripcion  text not null default '',
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  updated_by   uuid references auth.users (id) on delete set null
+);
+
 create table if not exists public.sugerencias (
   id          uuid primary key default gen_random_uuid(),
   nombre      text check (nombre is null or char_length(nombre) <= 120),
@@ -302,7 +312,7 @@ begin
   foreach t in array array[
     'perfiles', 'contenido_hero', 'indicadores', 'areas', 'noticias',
     'eventos', 'aliados', 'docentes', 'junta_aeicc', 'principios',
-    'datos_carrera', 'documentos'
+    'datos_carrera', 'documentos', 'secciones_texto'
   ] loop
     execute format('drop trigger if exists %I on public.%I', 'trg_' || t || '_updated_at', t);
     execute format(
@@ -396,6 +406,7 @@ alter table public.junta_aeicc     enable row level security;
 alter table public.principios      enable row level security;
 alter table public.datos_carrera   enable row level security;
 alter table public.documentos      enable row level security;
+alter table public.secciones_texto enable row level security;
 alter table public.sugerencias     enable row level security;
 alter table public.bitacora        enable row level security;
 
@@ -474,6 +485,19 @@ begin
   end loop;
 end $$;
 
+drop policy if exists secciones_texto_lectura on public.secciones_texto;
+drop policy if exists secciones_texto_crear   on public.secciones_texto;
+drop policy if exists secciones_texto_editar  on public.secciones_texto;
+drop policy if exists secciones_texto_borrar  on public.secciones_texto;
+create policy secciones_texto_lectura on public.secciones_texto for select to anon, authenticated
+  using (true);
+create policy secciones_texto_crear on public.secciones_texto for insert to authenticated
+  with check ((select public.es_admin()));
+create policy secciones_texto_editar on public.secciones_texto for update to authenticated
+  using ((select public.es_admin())) with check ((select public.es_admin()));
+create policy secciones_texto_borrar on public.secciones_texto for delete to authenticated
+  using ((select public.es_coordinador()));
+
 drop policy if exists perfiles_lectura on public.perfiles;
 drop policy if exists perfiles_editar  on public.perfiles;
 create policy perfiles_lectura on public.perfiles for select to authenticated
@@ -503,13 +527,15 @@ grant usage on schema public to anon, authenticated;
 grant select on
   public.contenido_hero, public.indicadores, public.areas, public.noticias,
   public.eventos, public.aliados, public.docentes, public.junta_aeicc,
-  public.principios, public.datos_carrera, public.documentos
+  public.principios, public.datos_carrera, public.documentos,
+  public.secciones_texto
 to anon, authenticated;
 
 grant insert, update, delete on
   public.contenido_hero, public.indicadores, public.areas, public.noticias,
   public.eventos, public.aliados, public.docentes, public.junta_aeicc,
-  public.principios, public.datos_carrera, public.documentos
+  public.principios, public.datos_carrera, public.documentos,
+  public.secciones_texto
 to authenticated;
 
 grant select, update on public.perfiles to authenticated;
@@ -710,6 +736,17 @@ insert into public.datos_carrera (etiqueta, valor, orden) values
   ('Modalidad',         'Presencial · Campus UNICAH',               3),
   ('Plan vigente',      'Edición oficial 2026',                     4)
 on conflict (etiqueta) do nothing;
+
+insert into public.secciones_texto (id, titulo, subtitulo, descripcion) values
+  ('quienes_somos',
+   'Estudia con gente que también quiere construir.',
+   'Facultad de Ingeniería en Ciencias de la Computación',
+   'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna fermentum iaculis. Aenean euismod, nibh in facilisis viverra, lorem ipsum dolor sit amet.'),
+  ('asociacion',
+   'Una comunidad organizada por estudiantes, para estudiantes.',
+   'Asociación de Estudiantes de ICC (AEICC)',
+   'Somos el puente entre el estudiantado y la Coordinación de Facultad. Gestionamos espacios de aprendizaje extracurricular, tutorías de apoyo para primer ingreso, hackathons anuales y proyectos de impacto comunitario.')
+on conflict (id) do nothing;
 
 insert into public.documentos (clave, etiqueta, nombre_archivo, archivo_url, detalle) values
   ('plan_estudios', 'Documento PDF Oficial', 'plan-estudios-icc-unicah.pdf',

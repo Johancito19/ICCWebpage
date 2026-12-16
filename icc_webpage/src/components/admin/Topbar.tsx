@@ -63,13 +63,36 @@ const CONFIG_POR_RUTA: Record<string, TopbarConfig> = {
   },
 };
 
-export default function Topbar() {
+interface TopbarProps {
+  menuAbierto: boolean;
+  onAbrirMenu: () => void;
+}
+
+export default function Topbar({ menuAbierto, onAbrirMenu }: TopbarProps) {
   const pathname = usePathname();
   const config = CONFIG_POR_RUTA[pathname] ?? CONFIG_POR_RUTA["/admin"];
 
   return (
     <header className="adm-topbar">
       <div className="adm-topbar-left">
+        <button
+          type="button"
+          id="adm-menu-toggle"
+          className="adm-menu-toggle"
+          aria-label="Abrir menú"
+          aria-controls="adm-sidebar"
+          aria-expanded={menuAbierto}
+          onClick={onAbrirMenu}
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M3 5.5H17M3 10H17M3 14.5H17"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
         <h1 className="adm-topbar-title">{config.titulo}</h1>
       </div>
 
@@ -97,7 +120,7 @@ export default function Topbar() {
           />
         </div>
 
-        <Link href="/" className="adm-btn-secondary adm-topbar-btn">
+        <Link href="/" className="adm-btn-secondary adm-topbar-btn adm-topbar-btn-publica">
           Ver página pública
         </Link>
 

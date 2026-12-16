@@ -12,17 +12,19 @@ import {
   obtenerAreasHome,
   obtenerHero,
   obtenerIndicadores,
+  obtenerTextoSeccion,
 } from "@/lib/data/publico";
 
 export const revalidate = 300;
 
 export default async function HomePublico() {
-  const [hero, indicadores, areas, actualidad, aliados] = await Promise.all([
+  const [hero, indicadores, areas, actualidad, aliados, quienesSomos] = await Promise.all([
     obtenerHero(),
     obtenerIndicadores(),
     obtenerAreasHome(),
     obtenerActualidad(),
     obtenerAliados(),
+    obtenerTextoSeccion("quienes_somos"),
   ]);
 
   return (
@@ -31,7 +33,7 @@ export default async function HomePublico() {
 
       <AccesosRapidos />
 
-      <QuienesSomos />
+      <QuienesSomos texto={quienesSomos} />
 
       <PerspectivaIcc items={indicadores} />
 

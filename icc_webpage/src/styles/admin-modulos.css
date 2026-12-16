@@ -296,6 +296,45 @@
   background: #fff3d5;
 }
 
+.am-status-home {
+  color: #0b2d82;
+  background: #e6ecfa;
+}
+
+.am-status-ended {
+  color: #5b6474;
+  background: #eceff4;
+}
+
+.am-modalidad-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: #e6ecfa;
+  color: #0b2d82;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.am-panel-hint {
+  margin: 0.3rem 0 0;
+  color: #808895;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.am-agenda-empty {
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px dashed #dce3ef;
+  border-radius: 0.5rem;
+  color: #808895;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
 .am-publicacion-actions {
   display: flex;
   flex-direction: column;
@@ -397,6 +436,7 @@
 }
 
 .am-agenda-edit {
+  display: block;
   margin-top: 0.6rem;
   border: none;
   background: transparent;
@@ -1883,5 +1923,35 @@
 @media (max-width: 500px) {
   .uax-intro h2 {
     font-size: 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .am-publicaciones-list,
+  .am-agenda-list {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    scrollbar-gutter: auto;
+  }
+
+  .uax-table-scroll {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .am-noticias-page {
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .am-tab {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .am-toolbar > button {
+    width: 100%;
   }
 }

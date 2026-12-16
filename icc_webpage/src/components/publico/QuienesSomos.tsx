@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import type { TextoSeccion } from "@/data/admin-base";
 import { conBase } from "@/lib/imagenes";
 
-export default function QuienesSomos() {
+export default function QuienesSomos({ texto }: { texto: TextoSeccion }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -74,16 +75,10 @@ export default function QuienesSomos() {
 
         <div className="pub-about-copy">
           <h2 className="pub-section-title" id="nosotros-titulo">
-            Estudia con gente que también quiere construir.
+            {texto.titulo}
           </h2>
-          <p className="pub-about-subtitle">
-            Facultad de Ingeniería en Ciencias de la Computación
-          </p>
-          <p className="pub-about-description">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget
-            magna fermentum iaculis. Aenean euismod, nibh in facilisis viverra, lorem ipsum
-            dolor sit amet.
-          </p>
+          {texto.subtitulo && <p className="pub-about-subtitle">{texto.subtitulo}</p>}
+          <p className="pub-about-description pub-texto-editable">{texto.descripcion}</p>
 
           <Link className="pub-about-link" href="/nosotros">
             Conoce nuestra facultad

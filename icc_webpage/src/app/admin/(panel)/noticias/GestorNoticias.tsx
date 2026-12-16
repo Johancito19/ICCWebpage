@@ -14,6 +14,8 @@ import {
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal } from "@/lib/supabase/subir";
 import { esUrlImagen } from "@/lib/imagenes";
+import { fechaAIso } from "@/lib/data/mapeos";
+import { momentoEliminacionEvento } from "@/lib/eventos";
 import "@/styles/admin-modulos.css";
 
 type FiltroNoticias = "todas" | "destacadas" | "eventos";
@@ -23,6 +25,23 @@ interface GestorNoticiasProps {
   eventosIniciales: EventoAdmin[];
   esCoordinador: boolean;
   supabaseActivo: boolean;
+  hoy: string;
+}
+
+const NOTICIAS_EN_HOME = 3;
+const EVENTOS_EN_HOME = 3;
+
+function fechaCorta(fecha: Date): string {
+  return new Intl.DateTimeFormat("es-HN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "America/Tegucigalpa",
+  }).format(fecha);
+}
+
+function claveEvento(evento: EventoAdmin): string {
+  return `${fechaAIso(evento.fecha)} ${evento.hora || "99:99"}`;
 }
 
 function reemplazarOAgregar<T extends { id: string }>(
@@ -41,6 +60,7 @@ export default function GestorNoticias({
   eventosIniciales,
   esCoordinador,
   supabaseActivo,
+  hoy,
 }: GestorNoticiasProps) {
   const [noticias, setNoticias] = useState<NoticiaAdmin[]>(noticiasIniciales);
   const [eventos, setEventos] = useState<EventoAdmin[]>(eventosIniciales);
@@ -190,6 +210,32 @@ export default function GestorNoticias({
 
   const termino = busqueda.toLowerCase();
 
+  const idsNoticiasEnHome = new Set(
+    noticias
+      .filter((n) => n.estado === "publicado")
+      .sort(
+        (a, b) =>
+          Number(b.destacada) - Number(a.destacada) ||
+          fechaAIso(b.fechaPublicacion).localeCompare(fechaAIso(a.fechaPublicacion))
+      )
+      .slice(0, NOTICIAS_EN_HOME)
+      .map((n) => n.id)
+  );
+
+  const eventoFinalizado = (evento: EventoAdmin) => fechaAIso(evento.fecha) < hoy;
+
+  const eventosEnHome = eventos
+    .filter((e) => e.estado === "publicado" && !eventoFinalizado(e))
+    .sort((a, b) => claveEvento(a).localeCompare(claveEvento(b)))
+    .slice(0, EVENTOS_EN_HOME);
+  const idsEventosEnHome = new Set(eventosEnHome.map((e) => e.id));
+
+  const avisoEliminacion = (evento: EventoAdmin): string | null => {
+    if (evento.estado !== "publicado" || !eventoFinalizado(evento)) return null;
+    const limite = momentoEliminacionEvento(fechaAIso(evento.fecha), evento.hora);
+    return limite ? `Se elimina el ${fechaCorta(limite)}` : null;
+  };
+
   const noticiasFiltradas = noticias.filter((noticia) => {
     const coincideBusqueda =
       noticia.titulo.toLowerCase().includes(termino) ||
@@ -204,12 +250,19 @@ export default function GestorNoticias({
 
   const eventosFiltrados =
     filtro === "eventos"
-      ? eventos.filter(
-          (evento) =>
-            evento.nombre.toLowerCase().includes(termino) ||
-            evento.tipo.toLowerCase().includes(termino) ||
-            evento.lugar.toLowerCase().includes(termino)
-        )
+      ? eventos
+          .filter(
+            (evento) =>
+              evento.nombre.toLowerCase().includes(termino) ||
+              evento.tipo.toLowerCase().includes(termino) ||
+              evento.modalidad.toLowerCase().includes(termino) ||
+              evento.lugar.toLowerCase().includes(termino)
+          )
+          .sort(
+            (a, b) =>
+              Number(eventoFinalizado(a)) - Number(eventoFinalizado(b)) ||
+              claveEvento(a).localeCompare(claveEvento(b))
+          )
       : [];
 
   const publicacionesVisibles = filtro !== "eventos" ? noticiasFiltradas : [];
@@ -270,6 +323,11 @@ export default function GestorNoticias({
                     ? "Noticias destacadas en Home"
                     : "Publicaciones visibles en Home ICC"}
                 </h2>
+                <p className="am-panel-hint">
+                  {filtro === "eventos"
+                    ? "Puedes agendar todos los eventos que necesites. Home muestra automáticamente los 3 más próximos."
+                    : "Puedes publicar todas las noticias que necesites. Home muestra la destacada y las más recientes (3 en total)."}
+                </p>
               </div>
 
               <span className="am-order-label">Orden: Destacada primero</span>
@@ -318,6 +376,10 @@ export default function GestorNoticias({
                           ? "Publicado"
                           : "Borrador"}
                       </span>
+
+                      {idsNoticiasEnHome.has(noticia.id) && (
+                        <span className="am-status am-status-home">En Home</span>
+                      )}
                     </div>
 
                     <div className="am-publicacion-actions">
@@ -370,24 +432,34 @@ export default function GestorNoticias({
                       <p>
                         {evento.tipo} · {evento.lugar}
                       </p>
-                      <span className="am-publicacion-categoria">
-                        {evento.modalidad}
-                      </span>
+                      <span className="am-modalidad-chip">{evento.modalidad}</span>
                     </div>
 
                     <div className="am-publicacion-meta">
-                      <span
-                        className={`am-status ${
-                          evento.estado === "publicado"
-                            ? "am-status-published"
-                            : "am-status-draft"
-                        }`}
-                      >
-                        ●{" "}
-                        {evento.estado === "publicado"
-                          ? "Publicado"
-                          : "Borrador"}
-                      </span>
+                      {eventoFinalizado(evento) ? (
+                        <span className="am-status am-status-ended">● Finalizado</span>
+                      ) : (
+                        <span
+                          className={`am-status ${
+                            evento.estado === "publicado"
+                              ? "am-status-published"
+                              : "am-status-draft"
+                          }`}
+                        >
+                          ●{" "}
+                          {evento.estado === "publicado"
+                            ? "Publicado"
+                            : "Borrador"}
+                        </span>
+                      )}
+
+                      {idsEventosEnHome.has(evento.id) && (
+                        <span className="am-status am-status-home">En Home</span>
+                      )}
+
+                      {avisoEliminacion(evento) && (
+                        <span className="am-date">{avisoEliminacion(evento)}</span>
+                      )}
                     </div>
 
                     <div className="am-publicacion-actions">
@@ -432,31 +504,34 @@ export default function GestorNoticias({
             </div>
 
             <p className="am-agenda-description">
-              Se muestran los 3 eventos más próximos en la columna derecha de
-              Actualidad ICC.
+              Home muestra automáticamente los 3 eventos publicados más
+              próximos. Cuando un evento pasa, sale de Home, entra el siguiente
+              y se elimina del panel 72 horas después.
             </p>
 
             <div className="am-agenda-list">
-              {eventos.slice(0, 3).map((evento) => (
+              {eventosEnHome.length === 0 && (
+                <p className="am-agenda-empty">
+                  No hay eventos próximos publicados. Home mostrará
+                  &laquo;Pronto anunciaremos nuevos eventos&raquo;.
+                </p>
+              )}
+              {eventosEnHome.map((evento) => (
                 <article key={evento.id} className="am-agenda-card">
                   <div className="am-agenda-card-top">
-                    <span>{evento.fecha}</span>
-
-                    <span
-                      className={`am-status ${
-                        evento.estado === "publicado"
-                          ? "am-status-published"
-                          : "am-status-draft"
-                      }`}
-                    >
-                      ● {evento.estado === "publicado" ? "Visible" : "Borrador"}
+                    <span>
+                      {evento.fecha}
+                      {evento.hora ? ` · ${evento.hora}` : ""}
                     </span>
+
+                    <span className="am-status am-status-published">● Visible</span>
                   </div>
 
                   <h3>{evento.nombre}</h3>
                   <p>
                     {evento.tipo} · {evento.lugar}
                   </p>
+                  <span className="am-modalidad-chip">{evento.modalidad}</span>
 
                   <button
                     type="button"

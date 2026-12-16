@@ -3,7 +3,12 @@ import { cache } from "react";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { inicialesNombre } from "@/lib/imagenes";
-import { HERO_EDITOR_INICIAL } from "@/data/admin-base";
+import {
+  HERO_EDITOR_INICIAL,
+  TEXTOS_SECCION_INICIALES,
+  type ClaveSeccionTexto,
+  type TextoSeccion,
+} from "@/data/admin-base";
 import {
   areasEspecializacion,
   indicadoresIcc,
@@ -103,6 +108,18 @@ export const obtenerHero = cache(() =>
   })
 );
 
+export const obtenerTextoSeccion = cache((clave: ClaveSeccionTexto) =>
+  conRespaldo<TextoSeccion>(`texto ${clave}`, TEXTOS_SECCION_INICIALES[clave], async () => {
+    const { data, error } = await db()
+      .from("secciones_texto")
+      .select("titulo, subtitulo, descripcion")
+      .eq("id", clave)
+      .maybeSingle();
+    if (error) throw error;
+    return data;
+  })
+);
+
 export interface IndicadorPublico {
   nombre: string;
   valor: string;
@@ -188,7 +205,13 @@ export interface EventoPublico {
   id: string;
   titulo: string;
   fecha: string;
+  fechaIso: string;
+  hora: string;
   tipo: string;
+  modalidad: string;
+  lugar: string;
+  descripcion: string;
+  enlaceInscripcion: string;
 }
 
 export interface ActualidadDatos {
@@ -217,7 +240,11 @@ const ACTUALIDAD_ESTATICA: ActualidadDatos = {
     imagen: `/img/publico/${n.archivo}.webp`,
     ...DIM_BREVE,
   })),
-  eventos: proximosEventos.map((e) => ({ id: e.titulo, ...e })),
+  eventos: proximosEventos.map((e) => ({
+    id: e.titulo,
+    ...e,
+    fecha: formatearFecha(e.fechaIso),
+  })),
 };
 
 export const obtenerActualidad = cache(() =>
@@ -233,10 +260,11 @@ export const obtenerActualidad = cache(() =>
         .limit(3),
       cliente
         .from("eventos")
-        .select("id, nombre, tipo, fecha")
+        .select("id, nombre, tipo, modalidad, fecha, hora, lugar, descripcion, enlace_inscripcion")
         .eq("estado", "publicado")
         .gte("fecha", hoyIso())
         .order("fecha")
+        .order("hora", { ascending: true, nullsFirst: false })
         .limit(3),
     ]);
     if (noticias.error) throw noticias.error;
@@ -263,7 +291,13 @@ export const obtenerActualidad = cache(() =>
         id: e.id,
         titulo: e.nombre,
         fecha: formatearFecha(e.fecha),
+        fechaIso: e.fecha,
+        hora: e.hora ? e.hora.slice(0, 5) : "",
         tipo: e.tipo,
+        modalidad: e.modalidad,
+        lugar: e.lugar,
+        descripcion: e.descripcion,
+        enlaceInscripcion: e.enlace_inscripcion ?? "",
       })),
     };
   })
