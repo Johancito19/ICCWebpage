@@ -13,6 +13,18 @@ import {
 } from "@/lib/acciones/contenido";
 import { subirArchivoPortal } from "@/lib/supabase/subir";
 
+function nombreFotografia(valor: string): string {
+  const texto = valor.trim();
+  if (!texto) return "Sin fotografía asignada";
+  if (!/^https?:\/\//i.test(texto) && !texto.startsWith("/")) return texto;
+  const archivo = texto.split(/[?#]/)[0].split("/").pop() ?? "";
+  let nombre = archivo;
+  try {
+    nombre = decodeURIComponent(archivo);
+  } catch {}
+  return nombre.replace(/^\d{10,}-/, "") || "Fotografía cargada";
+}
+
 const CLASE_BADGE: Record<TipoEstadoSeccion, string> = {
   publicado: "adm-badge-publicado",
   pendiente: "adm-badge-pendiente",
@@ -185,7 +197,7 @@ export default function GestorAsociacion({
                   <h3 className="adm-docente-name">{miembro.nombre}</h3>
                   <p className="adm-docente-desc">
                     {miembro.anioCarrera} · {miembro.enfoque} · Foto:{" "}
-                    {miembro.fotografia}
+                    {nombreFotografia(miembro.fotografia)}
                   </p>
                 </div>
               </div>
