@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import HeroInterior from "@/components/publico/HeroInterior";
+import JsonLd from "@/components/publico/JsonLd";
 import { conBase } from "@/lib/imagenes";
 import {
   obtenerAreasDetalle,
   obtenerDatosCarrera,
   obtenerPlanEstudios,
 } from "@/lib/data/publico";
+import { esquemaProgramaAcademico } from "@/lib/jsonld";
 import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -35,6 +37,9 @@ export default async function AcademicoPage() {
   ]);
   return (
     <>
+      <JsonLd
+        data={esquemaProgramaAcademico(plan, areasLaboratoriosDetalle)}
+      />
       <HeroInterior
         breadcrumb={[
           { label: "Inicio", href: "/" },

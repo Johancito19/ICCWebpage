@@ -3,6 +3,7 @@ import AccesosRapidos from "@/components/publico/AccesosRapidos";
 import ActualidadIcc from "@/components/publico/ActualidadIcc";
 import GaleriaAreas from "@/components/publico/GaleriaAreas";
 import HeroPublico from "@/components/publico/HeroPublico";
+import JsonLd from "@/components/publico/JsonLd";
 import PerspectivaIcc from "@/components/publico/PerspectivaIcc";
 import QuienesSomos from "@/components/publico/QuienesSomos";
 import Vinculacion from "@/components/publico/Vinculacion";
@@ -15,6 +16,7 @@ import {
   obtenerIndicadores,
   obtenerTextoSeccion,
 } from "@/lib/data/publico";
+import { esquemaActualidadHome } from "@/lib/jsonld";
 import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -47,8 +49,11 @@ export default async function HomePublico() {
     obtenerTextoSeccion("quienes_somos"),
   ]);
 
+  const jsonActualidad = esquemaActualidadHome(actualidad);
+
   return (
     <>
+      {jsonActualidad && <JsonLd data={jsonActualidad} />}
       <HeroPublico hero={hero} />
 
       <AccesosRapidos />

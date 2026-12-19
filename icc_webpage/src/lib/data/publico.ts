@@ -195,6 +195,7 @@ export interface NoticiaPublica {
   resumen: string;
   alt: string;
   imagen: string;
+  fechaIso?: string;
   ancho: number;
   alto: number;
   anchoTablet: number;
@@ -281,6 +282,7 @@ export const obtenerActualidad = cache(() =>
       resumen: n.resumen,
       alt: n.imagen_alt ?? "",
       imagen: n.imagen_url ?? imagenRespaldo[i] ?? imagenRespaldo[0],
+      fechaIso: n.fecha_publicacion,
       ...(i === 0 ? DIM_DESTACADA : DIM_BREVE),
     }));
 

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import HeroInterior from "@/components/publico/HeroInterior";
+import JsonLd from "@/components/publico/JsonLd";
 import { obtenerDocentes } from "@/lib/data/publico";
 import { conBase, esUrlImagen } from "@/lib/imagenes";
+import { esquemaClaustroDocentes } from "@/lib/jsonld";
 import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -27,6 +29,9 @@ export default async function DocentesPage() {
 
   return (
     <>
+      <JsonLd
+        data={esquemaClaustroDocentes(coordinacionAcademica, claustroDocentes)}
+      />
       <HeroInterior
         breadcrumb={[
           { label: "Inicio", href: "/" },

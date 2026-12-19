@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import JsonLd from "@/components/publico/JsonLd";
 import { conBase } from "@/lib/imagenes";
+import { esquemaBreadcrumbs } from "@/lib/jsonld";
 
 type BreadcrumbItem = {
   label: string;
@@ -41,6 +43,7 @@ export default function HeroInterior({
       <div className="pub-container pub-int-hero-inner">
         {hasBreadcrumb && breadcrumb ? (
           <div className="pub-int-hero-top">
+            <JsonLd data={esquemaBreadcrumbs(breadcrumb)} />
             <nav className="pub-int-breadcrumb" aria-label="Ruta de navegación">
               <ol>
                 {breadcrumb.map((item, idx) => {

@@ -37,7 +37,7 @@ export default function ProximosEventos({ eventos }: { eventos: EventoPublico[] 
           <li className="pub-event pub-event--interactivo" key={evento.id}>
             <p className="pub-event-date">
               <IconoCalendario />
-              {evento.fecha}
+              <time dateTime={evento.fechaIso}>{evento.fecha}</time>
               {evento.hora && <span className="pub-event-hour">· {horaLegible(evento.hora)}</span>}
             </p>
             <h4 className="pub-event-title">

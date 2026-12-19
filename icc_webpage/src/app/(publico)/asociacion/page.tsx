@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
+import JsonLd from "@/components/publico/JsonLd";
 import { conBase, esUrlImagen } from "@/lib/imagenes";
 import { obtenerJuntaAeicc, obtenerTextoSeccion } from "@/lib/data/publico";
+import { esquemaAsociacionEstudiantil } from "@/lib/jsonld";
 import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -31,6 +33,12 @@ export default async function AsociacionPage() {
 
   return (
     <>
+      <JsonLd
+        data={esquemaAsociacionEstudiantil(
+          juntaDirectivaAeicc,
+          presentacion.descripcion
+        )}
+      />
       <HeroInterior
         breadcrumb={[
           { label: "Inicio", href: "/" },
