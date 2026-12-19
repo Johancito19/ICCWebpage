@@ -8,7 +8,11 @@ import EscenaDatosRedes from "@/components/animaciones/EscenaDatosRedes";
 export const metadata: Metadata = {
   title: "Animaciones ICC · UNICAH",
   description:
-    "Escenas vectoriales isométricas 3D lineless inspiradas en duolingo.com con la estética institucional de ICC · UNICAH.",
+    "Vista previa interna de escenas vectoriales animadas de ICC · UNICAH.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AnimacionesPage() {
