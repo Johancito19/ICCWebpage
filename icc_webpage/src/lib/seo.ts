@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 const ES_GITHUB_PAGES = process.env.GITHUB_PAGES === "true";
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
 
@@ -87,3 +89,69 @@ export const SITIO_SEO = {
     "https://www.linkedin.com/school/universidad-cat%C3%B3lica-de-honduras-%27nuestra-se%C3%B1ora-reina-de-la-paz%27/",
   ],
 } as const;
+
+export interface OpcionesMetadataPagina {
+  /** Título corto de la sección (se combina con el template "%s | ICC · UNICAH"). */
+  titulo?: string;
+  /** Título completo exacto (para la portada principal "/"). */
+  tituloAbsoluto?: string;
+  descripcion: string;
+  ruta: string;
+  imagenOg?: string;
+  imagenAlt?: string;
+  palabrasClave?: string[];
+}
+
+export function construirMetadataPagina({
+  titulo,
+  tituloAbsoluto,
+  descripcion,
+  ruta,
+  imagenOg = "/img/publico/hero-icc.webp",
+  imagenAlt = "Facultad de Ingeniería en Ciencias de la Computación · UNICAH",
+  palabrasClave,
+}: OpcionesMetadataPagina): Metadata {
+  const canonica = urlAbsoluta(ruta);
+  const urlImagen = urlAbsoluta(imagenOg);
+  const tituloSocial =
+    tituloAbsoluto ?? `${titulo} | ${SITIO_SEO.nombreCorto}`;
+
+  return {
+    ...(tituloAbsoluto
+      ? { title: { absolute: tituloAbsoluto } }
+      : titulo
+        ? { title: titulo }
+        : {}),
+    description: descripcion,
+    ...(palabrasClave ? { keywords: palabrasClave } : {}),
+    alternates: {
+      canonical: canonica,
+      languages: {
+        "es-HN": canonica,
+        es: canonica,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: SITIO_SEO.locale,
+      siteName: `${SITIO_SEO.nombreFacultad} · ${SITIO_SEO.siglasUniversidad}`,
+      url: canonica,
+      title: tituloSocial,
+      description: descripcion,
+      images: [
+        {
+          url: urlImagen,
+          width: 1200,
+          height: 630,
+          alt: imagenAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tituloSocial,
+      description: descripcion,
+      images: [urlImagen],
+    },
+  };
+}

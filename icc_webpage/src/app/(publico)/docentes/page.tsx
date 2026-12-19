@@ -2,14 +2,24 @@ import type { Metadata } from "next";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { obtenerDocentes } from "@/lib/data/publico";
 import { conBase, esUrlImagen } from "@/lib/imagenes";
+import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Docentes | Portal ICC · UNICAH",
-  description:
-    "Conoce a la Coordinación Académica y al claustro docente de la Facultad de Ingeniería en Ciencias de la Computación en UNICAH.",
-};
+export const metadata: Metadata = construirMetadataPagina({
+  titulo: "Claustro Docente y Coordinación Académica",
+  descripcion:
+    "Conoce a la Coordinación Académica y al claustro de catedráticos especialistas en ingeniería de software, inteligencia artificial y redes en ICC · UNICAH.",
+  ruta: "/docentes",
+  imagenOg: "/img/publico/noticia-proyecto.webp",
+  imagenAlt:
+    "Coordinación Académica y claustro docente de Ingeniería en Ciencias de la Computación UNICAH",
+  palabrasClave: [
+    "docentes Ingeniería en Ciencias de la Computación UNICAH",
+    "coordinación académica ICC UNICAH",
+    "catedráticos computación UNICAH",
+  ],
+});
 
 export default async function DocentesPage() {
   const { coordinacion: coordinacionAcademica, claustro: claustroDocentes } =

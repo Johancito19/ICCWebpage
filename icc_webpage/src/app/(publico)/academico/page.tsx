@@ -7,14 +7,25 @@ import {
   obtenerDatosCarrera,
   obtenerPlanEstudios,
 } from "@/lib/data/publico";
+import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Académico y Plan de Estudios | Portal ICC · UNICAH",
-  description:
-    "Consulta el plan de estudios vigente, datos generales de la carrera y las áreas de especialización y laboratorios de ICC · UNICAH.",
-};
+export const metadata: Metadata = construirMetadataPagina({
+  titulo: "Plan de Estudios y Laboratorios",
+  descripcion:
+    "Descarga el pensum y plan de estudios oficial de Ingeniería en Ciencias de la Computación en UNICAH. Laboratorios de software, ciencia de datos, IA y redes.",
+  ruta: "/academico",
+  imagenOg: "/img/publico/area-software.webp",
+  imagenAlt:
+    "Estudiantes desarrollando software en los laboratorios de ICC · UNICAH",
+  palabrasClave: [
+    "plan de estudios Ingeniería en Ciencias de la Computación UNICAH",
+    "pensum ICC UNICAH PDF",
+    "laboratorios de computación UNICAH",
+    "desarrollo de software ciencia de datos redes",
+  ],
+});
 
 export default async function AcademicoPage() {
   const [areasLaboratoriosDetalle, datosGeneralesCarrera, plan] = await Promise.all([

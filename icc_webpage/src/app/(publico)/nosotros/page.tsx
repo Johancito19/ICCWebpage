@@ -6,14 +6,24 @@ import { conBase } from "@/lib/imagenes";
 import PerspectivaIcc from "@/components/publico/PerspectivaIcc";
 import type { PrincipioInstitucional } from "@/data/interiores";
 import { obtenerIndicadores, obtenerPrincipios } from "@/lib/data/publico";
+import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Nosotros | Portal ICC · UNICAH",
-  description:
-    "Historia, misión, visión, valores y cifras de la Facultad de Ingeniería en Ciencias de la Computación en la Universidad Católica de Honduras.",
-};
+export const metadata: Metadata = construirMetadataPagina({
+  titulo: "Nosotros · Historia, Misión y Visión",
+  descripcion:
+    "Conoce la historia, misión, visión, valores e indicadores de la Facultad de Ingeniería en Ciencias de la Computación de la Universidad Católica de Honduras.",
+  ruta: "/nosotros",
+  imagenOg: "/img/publico/quienes-somos.webp",
+  imagenAlt:
+    "Comunidad académica de Ingeniería en Ciencias de la Computación en UNICAH",
+  palabrasClave: [
+    "Facultad de Ingeniería en Ciencias de la Computación UNICAH",
+    "misión y visión ICC UNICAH",
+    "estudiar computación en UNICAH",
+  ],
+});
 
 function IconoPrincipio({ id }: { id: PrincipioInstitucional["id"] }) {
   if (id === "mision") {

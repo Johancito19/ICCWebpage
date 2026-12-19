@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import AccesosRapidos from "@/components/publico/AccesosRapidos";
 import ActualidadIcc from "@/components/publico/ActualidadIcc";
 import GaleriaAreas from "@/components/publico/GaleriaAreas";
@@ -14,8 +15,27 @@ import {
   obtenerIndicadores,
   obtenerTextoSeccion,
 } from "@/lib/data/publico";
+import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = construirMetadataPagina({
+  tituloAbsoluto:
+    "Ingeniería en Ciencias de la Computación (ICC) | UNICAH Honduras",
+  descripcion:
+    "Estudia Ingeniería en Ciencias de la Computación en la Universidad Católica de Honduras (UNICAH). Plan de estudios, laboratorios de software, IA, datos y redes.",
+  ruta: "/",
+  imagenOg: "/img/publico/hero-icc.webp",
+  imagenAlt:
+    "Estudiantes de Ingeniería en Ciencias de la Computación en laboratorio UNICAH",
+  palabrasClave: [
+    "Ingeniería en Ciencias de la Computación",
+    "ICC UNICAH",
+    "carrera de computación en Honduras",
+    "Universidad Católica de Honduras",
+    "ingeniería en sistemas y software UNICAH",
+  ],
+});
 
 export default async function HomePublico() {
   const [hero, indicadores, areas, actualidad, aliados, quienesSomos] = await Promise.all([

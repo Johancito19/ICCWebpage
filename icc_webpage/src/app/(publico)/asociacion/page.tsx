@@ -4,14 +4,24 @@ import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
 import { conBase, esUrlImagen } from "@/lib/imagenes";
 import { obtenerJuntaAeicc, obtenerTextoSeccion } from "@/lib/data/publico";
+import { construirMetadataPagina } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Asociación de Estudiantes (AEICC) | Portal ICC · UNICAH",
-  description:
-    "Conoce la Asociación de Estudiantes de Ingeniería en Ciencias de la Computación (AEICC) y su Junta Directiva vigente en UNICAH.",
-};
+export const metadata: Metadata = construirMetadataPagina({
+  titulo: "Asociación de Estudiantes (AEICC)",
+  descripcion:
+    "Conoce la Asociación de Estudiantes de Ingeniería en Ciencias de la Computación (AEICC), su Junta Directiva vigente, tutorías, hackathons y vida estudiantil.",
+  ruta: "/asociacion",
+  imagenOg: "/img/publico/noticia-equipo.webp",
+  imagenAlt:
+    "Asociación de Estudiantes de Ingeniería en Ciencias de la Computación AEICC · UNICAH",
+  palabrasClave: [
+    "AEICC UNICAH",
+    "Asociación de Estudiantes Ingeniería en Ciencias de la Computación",
+    "vida estudiantil computación UNICAH",
+  ],
+});
 
 export default async function AsociacionPage() {
   const [juntaDirectivaAeicc, presentacion] = await Promise.all([
