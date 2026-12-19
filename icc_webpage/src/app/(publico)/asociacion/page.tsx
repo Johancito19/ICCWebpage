@@ -97,7 +97,14 @@ export default async function AsociacionPage() {
 
             <hr className="pub-int-divider" />
 
-            <Link className="pub-int-link" href="/#voz-estudiantil" scroll={false}>
+            <Link
+              className="pub-int-link"
+              href="/#voz-estudiantil"
+              scroll={false}
+              data-seo-evento="participacion_voz_estudiantil"
+              data-seo-ubicacion="asociacion_editorial"
+              data-seo-etiqueta="Participar en Voz Estudiantil"
+            >
               Participar en Voz Estudiantil
             </Link>
           </div>

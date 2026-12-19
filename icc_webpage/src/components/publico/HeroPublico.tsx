@@ -45,10 +45,22 @@ export default function HeroPublico({ hero }: { hero: HeroPublicoDatos }) {
           </p>
 
           <div className="pub-hero-actions">
-            <Link className="btn-amarillo pub-hero-action" href={hero.botonPrimarioHref}>
+            <Link
+              className="btn-amarillo pub-hero-action"
+              href={hero.botonPrimarioHref}
+              data-seo-evento="clic_cta_hero"
+              data-seo-ubicacion="hero_primario"
+              data-seo-etiqueta={hero.botonPrimario}
+            >
               {hero.botonPrimario}
             </Link>
-            <Link className="btn-outline pub-hero-action" href={hero.botonSecundarioHref}>
+            <Link
+              className="btn-outline pub-hero-action"
+              href={hero.botonSecundarioHref}
+              data-seo-evento="clic_cta_hero"
+              data-seo-ubicacion="hero_secundario"
+              data-seo-etiqueta={hero.botonSecundario}
+            >
               {hero.botonSecundario}
             </Link>
           </div>

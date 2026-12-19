@@ -111,6 +111,9 @@ export default function PieDePagina() {
                   href={GMAIL_REGISTRO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-seo-evento="contacto_coordinacion"
+                  data-seo-ubicacion="footer_correo"
+                  data-seo-etiqueta="registroscj@unicah.edu"
                 >
                   registroscj@unicah.edu
                 </a>
@@ -121,6 +124,9 @@ export default function PieDePagina() {
                   href="https://wa.me/50495000563"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-seo-evento="contacto_coordinacion"
+                  data-seo-ubicacion="footer_whatsapp"
+                  data-seo-etiqueta="+504 9500-0563"
                 >
                   +504 9500-0563
                 </a>
@@ -159,6 +165,9 @@ export default function PieDePagina() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={nombre}
+                    data-seo-evento="clic_red_social"
+                    data-seo-ubicacion="footer_redes"
+                    data-seo-etiqueta={nombre}
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
                       <path d={icono} />

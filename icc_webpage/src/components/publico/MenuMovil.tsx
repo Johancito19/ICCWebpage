@@ -145,6 +145,9 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
               href="https://registro.app.unicah.net/#/registrarcuenta"
               target="_blank"
               rel="noopener noreferrer"
+              data-seo-evento="clic_admisiones"
+              data-seo-ubicacion="menu_movil"
+              data-seo-etiqueta="Admisiones"
               onClick={closeMenu}
             >
               Admisiones

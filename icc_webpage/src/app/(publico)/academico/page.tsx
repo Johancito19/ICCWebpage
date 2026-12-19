@@ -99,6 +99,9 @@ export default async function AcademicoPage() {
                 className="pub-int-link"
                 href={conBase(plan.url)}
                 download={plan.nombreArchivo}
+                data-seo-evento="descarga_plan_estudios"
+                data-seo-ubicacion="academico_tarjeta_pdf"
+                data-seo-etiqueta={plan.nombreArchivo}
               >
                 Descargar documento oficial
               </a>

@@ -104,6 +104,9 @@ export default async function DocentesPage() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-seo-evento="contacto_coordinacion"
+                      data-seo-ubicacion="docentes_whatsapp_asesoria"
+                      data-seo-etiqueta={coordinacionAcademica.nombre}
                     >
                       Agendar asesoría
                     </a>

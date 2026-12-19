@@ -37,7 +37,14 @@ export default function Vinculacion({ aliados = [] }: { aliados?: AliadoPublico[
               <li key={aliado.id}>
                 <span>
                   {aliado.sitioWeb ? (
-                    <a href={aliado.sitioWeb} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={aliado.sitioWeb}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-seo-evento="clic_aliado_vinculacion"
+                      data-seo-ubicacion="home_vinculacion"
+                      data-seo-etiqueta={aliado.nombre}
+                    >
                       {contenido}
                     </a>
                   ) : (

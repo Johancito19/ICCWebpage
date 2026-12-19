@@ -50,6 +50,9 @@ export default function VozEstudiantil() {
               href={GMAIL_COMPOSE_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-seo-evento="participacion_voz_estudiantil"
+              data-seo-ubicacion="home_voz_estudiantil"
+              data-seo-etiqueta="Comparte tu idea"
             >
               Comparte tu idea
             </a>

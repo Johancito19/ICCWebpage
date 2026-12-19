@@ -124,6 +124,9 @@ export default function EncabezadoPublico() {
             href="https://registro.app.unicah.net/#/registrarcuenta"
             target="_blank"
             rel="noopener noreferrer"
+            data-seo-evento="clic_admisiones"
+            data-seo-ubicacion="encabezado"
+            data-seo-etiqueta="Admisiones"
           >
             Admisiones
           </a>
