@@ -8,6 +8,7 @@ import "./globals.css";
 const raleway = Raleway({
   subsets: ["latin"],
   weight: ["400", "600"],
+  display: "swap",
   variable: "--font-raleway",
 });
 

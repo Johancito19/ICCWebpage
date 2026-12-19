@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import HeroInterior from "@/components/publico/HeroInterior";
 import JsonLd from "@/components/publico/JsonLd";
-import { conBase } from "@/lib/imagenes";
+import { conBase, fuentesImagen } from "@/lib/imagenes";
 import {
   obtenerAreasDetalle,
   obtenerDatosCarrera,
@@ -129,26 +129,39 @@ export default async function AcademicoPage() {
           </div>
 
           <ul className="pub-labs-list">
-            {areasLaboratoriosDetalle.map((area) => (
-              <li key={area.id} id={`area-${area.id}`}>
-                <article className="pub-lab-card">
-                  <div className="pub-lab-media">
-                    <Image
-                      src={conBase(area.imagen)}
-                      alt={area.alt}
-                      width={440}
-                      height={270}
-                      unoptimized
-                    />
-                  </div>
+            {areasLaboratoriosDetalle.map((area) => {
+              const fuentes = fuentesImagen(area.imagen);
+              return (
+                <li key={area.id} id={`area-${area.id}`}>
+                  <article className="pub-lab-card">
+                    <div className="pub-lab-media">
+                      <picture>
+                        {fuentes.esResponsiva && (
+                          <>
+                            <source media="(width < 40rem)" srcSet={fuentes.movil} />
+                            <source media="(width < 64rem)" srcSet={fuentes.tablet} />
+                          </>
+                        )}
+                        <Image
+                          src={fuentes.escritorio}
+                          alt={area.alt}
+                          width={440}
+                          height={270}
+                          loading="lazy"
+                          decoding="async"
+                          unoptimized
+                        />
+                      </picture>
+                    </div>
 
-                  <div className="pub-lab-body">
-                    <h3 className="pub-lab-title">{area.titulo}</h3>
-                    <p className="pub-lab-desc">{area.descripcion}</p>
-                  </div>
-                </article>
-              </li>
-            ))}
+                    <div className="pub-lab-body">
+                      <h3 className="pub-lab-title">{area.titulo}</h3>
+                      <p className="pub-lab-desc">{area.descripcion}</p>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

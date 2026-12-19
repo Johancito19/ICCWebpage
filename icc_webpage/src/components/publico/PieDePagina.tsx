@@ -93,6 +93,8 @@ export default function PieDePagina() {
                 alt=""
                 width={88}
                 height={88}
+                loading="lazy"
+                decoding="async"
                 unoptimized
               />
               <div>

@@ -10,22 +10,39 @@ export interface FuentesImagen {
   escritorio: string;
   tablet: string;
   movil: string;
+  esResponsiva: boolean;
 }
 
 const PATRON_LOCAL = /^\/img\/publico\/([^/]+)\.webp$/;
 
+const IMAGENES_CON_VARIANTES = new Set([
+  "area-datos",
+  "area-redes",
+  "area-software",
+  "noticia-encuentro",
+  "noticia-equipo",
+  "noticia-proyecto",
+  "quienes-somos",
+]);
+
 export function fuentesImagen(url: string): FuentesImagen {
   const local = PATRON_LOCAL.exec(url);
-  if (local && !local[1].endsWith("-tablet") && !local[1].endsWith("-movil")) {
+  if (local && IMAGENES_CON_VARIANTES.has(local[1])) {
     const base = `/img/publico/${local[1]}`;
     return {
       escritorio: conBase(`${base}.webp`),
       tablet: conBase(`${base}-tablet.webp`),
       movil: conBase(`${base}-movil.webp`),
+      esResponsiva: true,
     };
   }
   const resuelta = conBase(url);
-  return { escritorio: resuelta, tablet: resuelta, movil: resuelta };
+  return {
+    escritorio: resuelta,
+    tablet: resuelta,
+    movil: resuelta,
+    esResponsiva: false,
+  };
 }
 
 export function esUrlImagen(url: string | null | undefined): url is string {

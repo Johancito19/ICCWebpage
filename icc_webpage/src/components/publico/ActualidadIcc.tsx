@@ -22,7 +22,15 @@ function FotoNoticia({ noticia }: { noticia: NoticiaPublica }) {
           width={anchoTablet}
           height={alto}
         />
-        <Image src={fuentes.escritorio} alt={alt} width={ancho} height={alto} unoptimized />
+        <Image
+          src={fuentes.escritorio}
+          alt={alt}
+          width={ancho}
+          height={alto}
+          loading="lazy"
+          decoding="async"
+          unoptimized
+        />
       </picture>
     </figure>
   );

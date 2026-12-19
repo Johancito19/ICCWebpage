@@ -40,6 +40,8 @@ export default function GaleriaAreas({ areas }: { areas: AreaHome[] }) {
                       alt={alt}
                       width={ancho}
                       height={alto}
+                      loading="lazy"
+                      decoding="async"
                       unoptimized
                     />
                   </picture>

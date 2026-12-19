@@ -64,6 +64,9 @@ export default async function DocentesPage() {
                     className="pub-coord-photo"
                     src={conBase(coordinacionAcademica.fotoUrl)}
                     alt={coordinacionAcademica.fotoAlt || coordinacionAcademica.nombre}
+                    width={360}
+                    height={360}
+                    decoding="async"
                   />
                 ) : (
                   <>
@@ -135,7 +138,10 @@ export default async function DocentesPage() {
                           className="pub-doc-photo"
                           src={conBase(docente.fotoUrl!)}
                           alt={docente.fotoAlt || docente.nombre}
+                          width={380}
+                          height={210}
                           loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <>

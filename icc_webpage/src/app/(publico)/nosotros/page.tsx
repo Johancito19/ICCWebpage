@@ -137,6 +137,8 @@ export default async function NosotrosPage() {
               alt="Estudiantes de Ingeniería en Ciencias de la Computación trabajando en laboratorio UNICAH."
               width={532}
               height={420}
+              loading="lazy"
+              decoding="async"
               unoptimized
             />
             <figcaption>

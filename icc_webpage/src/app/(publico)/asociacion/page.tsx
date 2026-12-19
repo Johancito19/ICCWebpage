@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroInterior from "@/components/publico/HeroInterior";
 import JsonLd from "@/components/publico/JsonLd";
-import { conBase, esUrlImagen } from "@/lib/imagenes";
+import { conBase, esUrlImagen, fuentesImagen } from "@/lib/imagenes";
 import { obtenerJuntaAeicc, obtenerTextoSeccion } from "@/lib/data/publico";
 import { esquemaAsociacionEstudiantil } from "@/lib/jsonld";
 import { construirMetadataPagina } from "@/lib/seo";
@@ -58,13 +58,29 @@ export default async function AsociacionPage() {
       <section className="pub-section" aria-labelledby="mision-aeicc-titulo">
         <div className="pub-container pub-editorial-split">
           <figure className="pub-editorial-figure">
-            <Image
-              src={conBase("/img/publico/noticia-equipo.webp")}
-              alt="Estudiantes colaboran con sus computadoras en jornadas de trabajo en equipo."
-              width={588}
-              height={420}
-              unoptimized
-            />
+            <picture>
+              <source
+                media="(width < 40rem)"
+                srcSet={fuentesImagen("/img/publico/noticia-equipo.webp").movil}
+                width={346}
+                height={240}
+              />
+              <source
+                media="(width < 64rem)"
+                srcSet={fuentesImagen("/img/publico/noticia-equipo.webp").tablet}
+                width={704}
+                height={420}
+              />
+              <Image
+                src={conBase("/img/publico/noticia-equipo.webp")}
+                alt="Estudiantes colaboran con sus computadoras en jornadas de trabajo en equipo."
+                width={588}
+                height={420}
+                loading="lazy"
+                decoding="async"
+                unoptimized
+              />
+            </picture>
             <figcaption>
               Estudiantes organizando talleres y actividades colaborativas en UNICAH
             </figcaption>
@@ -122,7 +138,10 @@ export default async function AsociacionPage() {
                           className="pub-junta-photo"
                           src={conBase(miembro.fotoUrl!)}
                           alt={miembro.nombre}
+                          width={300}
+                          height={168}
                           loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div className="pub-junta-avatar">

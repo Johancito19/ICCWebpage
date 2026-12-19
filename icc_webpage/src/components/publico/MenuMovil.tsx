@@ -105,7 +105,8 @@ export default function MenuMovil({ navigation }: MenuMovilProps) {
                 alt=""
                 width={40}
                 height={40}
-                loading="eager"
+                fetchPriority="low"
+                decoding="async"
                 unoptimized
               />
               <span className="pub-brand-text">

@@ -19,6 +19,19 @@
   background-size: cover;
 }
 
+.pub-int-hero-bg picture {
+  display: contents;
+}
+
+.pub-int-hero-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
 .pub-int-hero-scrim {
   position: absolute;
   inset: 0;
@@ -722,6 +735,10 @@
   position: relative;
   min-height: 17rem;
   overflow: hidden;
+}
+
+.pub-lab-media picture {
+  display: contents;
 }
 
 .pub-lab-media img {

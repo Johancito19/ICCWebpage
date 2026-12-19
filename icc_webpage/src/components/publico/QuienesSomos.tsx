@@ -68,6 +68,8 @@ export default function QuienesSomos({ texto }: { texto: TextoSeccion }) {
               alt="Cuatro estudiantes conversan alrededor de una mesa con una computadora portátil."
               width={588}
               height={480}
+              loading="lazy"
+              decoding="async"
               unoptimized
             />
           </picture>

@@ -21,7 +21,14 @@ export default function Vinculacion({ aliados = [] }: { aliados?: AliadoPublico[
         <ul className="pub-partnership-logos">
           {aliados.map((aliado) => {
             const contenido = aliado.logoUrl ? (
-              <img src={aliado.logoUrl} alt={aliado.nombre} loading="lazy" />
+              <img
+                src={aliado.logoUrl}
+                alt={aliado.nombre}
+                width={160}
+                height={48}
+                loading="lazy"
+                decoding="async"
+              />
             ) : (
               aliado.nombre
             );

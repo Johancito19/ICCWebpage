@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { HeroPublicoDatos } from "@/lib/data/publico";
-import { conBase } from "@/lib/imagenes";
+import { fuentesImagen } from "@/lib/imagenes";
 
 function dividirTitular(titular: string): [string, string] {
   const palabras = titular.trim().split(/\s+/);
@@ -10,18 +10,29 @@ function dividirTitular(titular: string): [string, string] {
 
 export default function HeroPublico({ hero }: { hero: HeroPublicoDatos }) {
   const [lineaUno, lineaDos] = dividirTitular(hero.titular);
+  const fuentes = fuentesImagen(hero.imagenUrl ?? "/img/publico/hero-icc.webp");
 
   return (
     <section className="pub-hero pub-section--dark" aria-labelledby="inicio">
-      <div
-        className="pub-hero-bg"
-        aria-hidden="true"
-        style={{
-          backgroundImage: `url("${encodeURI(
-            conBase(hero.imagenUrl ?? "/img/publico/hero-icc.webp")
-          )}")`,
-        }}
-      />
+      <div className="pub-hero-bg" aria-hidden="true">
+        <picture>
+          {fuentes.esResponsiva && (
+            <>
+              <source media="(width < 40rem)" srcSet={fuentes.movil} />
+              <source media="(width < 64rem)" srcSet={fuentes.tablet} />
+            </>
+          )}
+          <img
+            className="pub-hero-bg-img"
+            src={fuentes.escritorio}
+            alt=""
+            width={1440}
+            height={800}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
       <div className="pub-hero-scrim" aria-hidden="true" />
       <div className="pub-container pub-hero-content">
         <div className="pub-hero-copy">
