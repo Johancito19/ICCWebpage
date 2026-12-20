@@ -5,6 +5,14 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { clearDemoSessionCookie, setDemoSessionCookie } from "@/lib/auth/dal";
 import { sanitizeAdminRedirect } from "@/lib/auth/session";
+import {
+  formatearEspera,
+  obtenerIpCliente,
+  registrarIntentoFallido,
+  reiniciarLimiteTasa,
+  verificarLimiteTasa,
+} from "@/lib/seguridad/rate-limit";
+import { validarCorreo } from "@/lib/seguridad/validacion";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { COOKIE_SESION_TEMPORAL } from "@/lib/supabase/cookies";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -17,7 +25,9 @@ export interface LoginActionState {
   };
 }
 
-const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const VENTANA_LOGIN_MS = 15 * 60 * 1000;
+const MAX_FALLOS_CUENTA = 5;
+const MAX_INTENTOS_IP = 20;
 
 const USUARIO_PRUEBAS = {
   correo: "admin@unicah.edu",
@@ -46,9 +56,43 @@ export async function iniciarSesionAdmin(
   const mantenerSesion = formData.get("mantenerSesion") === "on";
   const destino = sanitizeAdminRedirect(String(formData.get("next") ?? ""));
 
+  const ip = await obtenerIpCliente();
+  const claveIp = `login:ip:${ip}`;
+  const claveCuenta = `login:acct:${ip}:${correo || "vacio"}`;
+
+  const limiteIp = verificarLimiteTasa(claveIp, MAX_INTENTOS_IP, VENTANA_LOGIN_MS, true);
+  if (!limiteIp.permitido) {
+    return {
+      error: `Demasiados intentos desde esta conexión. Espera ${formatearEspera(
+        limiteIp.reintentarEnSegundos
+      )} e intenta nuevamente.`,
+    };
+  }
+
+  const limiteCuenta = verificarLimiteTasa(
+    claveCuenta,
+    MAX_FALLOS_CUENTA,
+    VENTANA_LOGIN_MS,
+    false
+  );
+  if (!limiteCuenta.permitido) {
+    return {
+      error: `Demasiados intentos fallidos. Espera ${formatearEspera(
+        limiteCuenta.reintentarEnSegundos
+      )} antes de volver a intentar.`,
+    };
+  }
+
+  if (password.length > 128) {
+    registrarIntentoFallido(claveCuenta, VENTANA_LOGIN_MS);
+    return {
+      error: "Usuario o contraseña incorrectos. Verifica tus datos e intenta nuevamente.",
+    };
+  }
+
   if (supabaseConfigurado()) {
     const fieldErrors: LoginActionState["fieldErrors"] = {};
-    if (!CORREO_VALIDO.test(correo)) {
+    if (!validarCorreo(correo)) {
       fieldErrors.correo = "Ingresa un correo institucional válido.";
     }
     if (!password) {
@@ -79,6 +123,7 @@ export async function iniciarSesionAdmin(
     });
 
     if (error) {
+      registrarIntentoFallido(claveCuenta, VENTANA_LOGIN_MS);
       return {
         error:
           "Usuario o contraseña incorrectos. Verifica tus datos e intenta nuevamente.",
@@ -89,6 +134,7 @@ export async function iniciarSesionAdmin(
 
     if (!perfil || perfil.estado !== "activo") {
       await supabase.auth.signOut();
+      registrarIntentoFallido(claveCuenta, VENTANA_LOGIN_MS);
       return {
         error:
           perfil?.estado === "suspendido"
@@ -97,6 +143,7 @@ export async function iniciarSesionAdmin(
       };
     }
 
+    reiniciarLimiteTasa(claveCuenta);
     redirect(destino);
   }
 
@@ -108,11 +155,16 @@ export async function iniciarSesionAdmin(
   }
 
   if (!esUsuarioPruebas(correo, password)) {
+    registrarIntentoFallido(claveCuenta, VENTANA_LOGIN_MS);
     return {
-      error: `Credenciales incorrectas. En modo de pruebas el usuario es ${USUARIO_PRUEBAS.correo}.`,
+      error:
+        process.env.NODE_ENV !== "production"
+          ? `Credenciales incorrectas. En modo de pruebas el usuario es ${USUARIO_PRUEBAS.correo}.`
+          : "Usuario o contraseña incorrectos. Verifica tus datos e intenta nuevamente.",
     };
   }
 
+  reiniciarLimiteTasa(claveCuenta);
   await setDemoSessionCookie(
     {
       sub: "admin-pruebas",

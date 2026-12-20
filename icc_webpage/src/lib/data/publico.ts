@@ -4,6 +4,10 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { inicialesNombre } from "@/lib/imagenes";
 import {
+  sanitizarUrlNavegacion,
+  sanitizarUrlRecurso,
+} from "@/lib/seguridad/validacion";
+import {
   HERO_EDITOR_INICIAL,
   TEXTOS_SECCION_INICIALES,
   type ClaveSeccionTexto,
@@ -100,10 +104,14 @@ export const obtenerHero = cache(() =>
       titular: data.titular,
       subtitulo: data.subtitulo,
       botonPrimario: esHeroAnterior ? HERO_ESTATICO.botonPrimario : data.boton_primario,
-      botonPrimarioHref: esHeroAnterior ? HERO_ESTATICO.botonPrimarioHref : data.boton_primario_href,
+      botonPrimarioHref: esHeroAnterior
+        ? HERO_ESTATICO.botonPrimarioHref
+        : sanitizarUrlNavegacion(data.boton_primario_href, HERO_ESTATICO.botonPrimarioHref),
       botonSecundario: esHeroAnterior ? HERO_ESTATICO.botonSecundario : data.boton_secundario,
-      botonSecundarioHref: esHeroAnterior ? HERO_ESTATICO.botonSecundarioHref : data.boton_secundario_href,
-      imagenUrl: data.imagen_url,
+      botonSecundarioHref: esHeroAnterior
+        ? HERO_ESTATICO.botonSecundarioHref
+        : sanitizarUrlNavegacion(data.boton_secundario_href, HERO_ESTATICO.botonSecundarioHref),
+      imagenUrl: sanitizarUrlRecurso(data.imagen_url),
     };
   })
 );
@@ -299,7 +307,7 @@ export const obtenerActualidad = cache(() =>
         modalidad: e.modalidad,
         lugar: e.lugar,
         descripcion: e.descripcion,
-        enlaceInscripcion: e.enlace_inscripcion ?? "",
+        enlaceInscripcion: sanitizarUrlNavegacion(e.enlace_inscripcion, ""),
       })),
     };
   })
@@ -323,8 +331,8 @@ export const obtenerAliados = cache(() =>
     return (data ?? []).map((a) => ({
       id: a.id,
       nombre: a.nombre,
-      logoUrl: a.logo_url,
-      sitioWeb: a.sitio_web,
+      logoUrl: sanitizarUrlRecurso(a.logo_url),
+      sitioWeb: a.sitio_web ? sanitizarUrlNavegacion(a.sitio_web, "") || null : null,
     }));
   })
 );
@@ -379,7 +387,7 @@ export const obtenerPlanEstudios = cache(() =>
       if (!data) return null;
       return {
         nombreArchivo: data.nombre_archivo,
-        url: data.archivo_url,
+        url: sanitizarUrlRecurso(data.archivo_url) ?? `/${documentoPlanEstudios.archivo}`,
         detalle: data.detalle ?? "",
       };
     }
@@ -444,7 +452,7 @@ export const obtenerDocentes = cache(() =>
               correo: coord.correo ?? "",
               whatsapp: coord.whatsapp ?? coordinacionAcademica.whatsapp,
               horario: coord.horario ?? "",
-              fotoUrl: coord.foto_url ?? null,
+              fotoUrl: sanitizarUrlRecurso(coord.foto_url),
               fotoAlt: coord.foto_alt ?? coord.nombre,
             }
           : null,
@@ -457,7 +465,7 @@ export const obtenerDocentes = cache(() =>
             cargo: d.cargo,
             especialidad: d.especialidad,
             correo: d.correo ?? "",
-            fotoUrl: d.foto_url ?? null,
+            fotoUrl: sanitizarUrlRecurso(d.foto_url),
             fotoAlt: d.foto_alt ?? d.nombre,
           })),
       };
@@ -477,7 +485,7 @@ export const obtenerJuntaAeicc = cache(() =>
       cargo: m.cargo,
       nombre: m.nombre,
       detalle: [m.anio_carrera, m.enfoque].filter(Boolean).join(" · "),
-      fotoUrl: m.foto_url ?? null,
+      fotoUrl: sanitizarUrlRecurso(m.foto_url),
     }));
   })
 );
