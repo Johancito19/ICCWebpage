@@ -546,12 +546,43 @@ grant select on public.bitacora to authenticated;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'portal', 'portal', true, 10485760,
-  array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml', 'application/pdf']
+  array['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'application/pdf']
 )
 on conflict (id) do update
   set public             = excluded.public,
       file_size_limit    = excluded.file_size_limit,
       allowed_mime_types = excluded.allowed_mime_types;
+
+-- Restricciones de seguridad en URLs a nivel de base de datos (bloquea javascript:, data:, //evil.com)
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'contenido_hero_urls_seguras') then
+    alter table public.contenido_hero
+      add constraint contenido_hero_urls_seguras check (
+        (imagen_url is null or imagen_url ~ '^https?://' or (imagen_url ~ '^/' and imagen_url !~ '^//'))
+        and (boton_primario_href ~ '^https?://' or (boton_primario_href ~ '^/' and boton_primario_href !~ '^//'))
+        and (boton_secundario_href ~ '^https?://' or (boton_secundario_href ~ '^/' and boton_secundario_href !~ '^//'))
+      );
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'eventos_enlace_seguro') then
+    alter table public.eventos
+      add constraint eventos_enlace_seguro check (
+        enlace_inscripcion is null or enlace_inscripcion ~ '^https?://'
+      );
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'aliados_urls_seguras') then
+    alter table public.aliados
+      add constraint aliados_urls_seguras check (
+        (logo_url is null or logo_url ~ '^https?://' or (logo_url ~ '^/' and logo_url !~ '^//'))
+        and (sitio_web is null or sitio_web ~ '^https?://')
+      );
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'documentos_url_segura') then
+    alter table public.documentos
+      add constraint documentos_url_segura check (
+        archivo_url ~ '^https?://' or (archivo_url ~ '^/' and archivo_url !~ '^//')
+      );
+  end if;
+end $$;
 
 drop policy if exists portal_lectura_panel on storage.objects;
 drop policy if exists portal_subir         on storage.objects;
