@@ -27,8 +27,13 @@ function redirigirALogin(request: NextRequest): NextResponse {
   return NextResponse.redirect(loginUrl);
 }
 
-function noIndexar(res: NextResponse): NextResponse {
+function asegurarRespuestaAdmin(res: NextResponse): NextResponse {
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.headers.set("Pragma", "no-cache");
+  res.headers.set("Referrer-Policy", "no-referrer");
+  res.headers.set("X-Frame-Options", "DENY");
+  res.headers.set("X-Content-Type-Options", "nosniff");
   return res;
 }
 
@@ -68,22 +73,22 @@ async function proxySupabase(request: NextRequest): Promise<NextResponse> {
     pathname === "/admin/activar" ||
     pathname.startsWith("/admin/auth/")
   ) {
-    return noIndexar(response);
+    return asegurarRespuestaAdmin(response);
   }
 
   if (!user) {
     const redirect = redirigirALogin(request);
     response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
-    return noIndexar(redirect);
+    return asegurarRespuestaAdmin(redirect);
   }
 
-  return noIndexar(response);
+  return asegurarRespuestaAdmin(response);
 }
 
 async function proxyDemo(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
   if (pathname === "/admin/activar" || pathname.startsWith("/admin/auth/")) {
-    return noIndexar(NextResponse.redirect(new URL("/admin/login", request.url)));
+    return asegurarRespuestaAdmin(NextResponse.redirect(new URL("/admin/login", request.url)));
   }
 
   const rawToken = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
@@ -94,20 +99,20 @@ async function proxyDemo(request: NextRequest): Promise<NextResponse> {
       const nextParam = sanitizeAdminRedirect(
         request.nextUrl.searchParams.get("next")
       );
-      return noIndexar(NextResponse.redirect(new URL(nextParam, request.url)));
+      return asegurarRespuestaAdmin(NextResponse.redirect(new URL(nextParam, request.url)));
     }
     const res = NextResponse.next();
     if (rawToken) res.cookies.delete(ADMIN_SESSION_COOKIE);
-    return noIndexar(res);
+    return asegurarRespuestaAdmin(res);
   }
 
   if (!session) {
     const res = redirigirALogin(request);
     if (rawToken) res.cookies.delete(ADMIN_SESSION_COOKIE);
-    return noIndexar(res);
+    return asegurarRespuestaAdmin(res);
   }
 
-  return noIndexar(NextResponse.next());
+  return asegurarRespuestaAdmin(NextResponse.next());
 }
 
 export async function proxy(request: NextRequest) {

@@ -12,6 +12,15 @@ const TIPOS_VALIDOS: ReadonlySet<string> = new Set([
   "email_change",
 ]);
 
+function redirigirSeguro(url: URL): NextResponse {
+  const res = NextResponse.redirect(url);
+  res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.headers.set("Pragma", "no-cache");
+  res.headers.set("Referrer-Policy", "no-referrer");
+  res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return res;
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
@@ -21,7 +30,7 @@ export async function GET(request: NextRequest) {
   const enlaceInvalido = new URL("/admin/login?motivo=enlace", request.url);
 
   if (!supabaseConfigurado() || searchParams.has("error") || searchParams.has("error_code")) {
-    return NextResponse.redirect(enlaceInvalido);
+    return redirigirSeguro(enlaceInvalido);
   }
 
   if (tokenHash && type && TIPOS_VALIDOS.has(type)) {
@@ -30,16 +39,16 @@ export async function GET(request: NextRequest) {
       type: type as EmailOtpType,
       token_hash: tokenHash,
     });
-    return NextResponse.redirect(error ? enlaceInvalido : new URL(destino, request.url));
+    return redirigirSeguro(error ? enlaceInvalido : new URL(destino, request.url));
   }
 
   if (code) {
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    return NextResponse.redirect(error ? enlaceInvalido : new URL(destino, request.url));
+    return redirigirSeguro(error ? enlaceInvalido : new URL(destino, request.url));
   }
 
   const continuar = new URL("/admin/auth/continuar", request.url);
   continuar.searchParams.set("next", destino);
-  return NextResponse.redirect(continuar);
+  return redirigirSeguro(continuar);
 }

@@ -35,9 +35,11 @@ export default function FormularioActivar({ correo }: { correo: string }) {
           name="password"
           type="password"
           minLength={10}
+          maxLength={128}
           required
           autoComplete="new-password"
           className="input-base adm-login-input"
+          placeholder="Mín. 10 caracteres, mayúscula, minúscula y número"
         />
       </div>
 
@@ -48,6 +50,7 @@ export default function FormularioActivar({ correo }: { correo: string }) {
           name="confirmar"
           type="password"
           minLength={10}
+          maxLength={128}
           required
           autoComplete="new-password"
           className="input-base adm-login-input"
